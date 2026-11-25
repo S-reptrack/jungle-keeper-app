@@ -190,7 +190,7 @@ const Navigation = () => {
         </div>
       </nav>
 
-      {isMobile && (
+      {isMobile && Capacitor.isNativePlatform() && (
         <Button
           onClick={handleNFCClick}
           size="icon"
