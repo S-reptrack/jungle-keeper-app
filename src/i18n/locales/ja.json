@@ -1261,4 +1261,22 @@
     "signInButton": "サインイン",
     "trialEndsOn": "Premium無料おためしは{{date}}に終了します",
     "backToApp": "アプリに戻る"
-  }}
+  },
+  "reproduction": {
+    "photos": {
+      "title": "写真",
+      "choose": "写真を選ぶ",
+      "take": "写真を撮る",
+      "add": "写真を追加",
+      "added": "写真を追加しました",
+      "deleted": "写真を削除しました",
+      "uploadError": "写真を保存できませんでした。接続を確認してもう一度お試しください。",
+      "deleteError": "写真を削除できませんでした。もう一度お試しください。",
+      "album": "繁殖フォトアルバム",
+      "albumEmpty": "まだ写真がありません。観察記録から追加してください。",
+      "albumHint": "写真は相手のアルバムにも表示されます。",
+      "withPartner": "{{name}} と",
+      "uploading": "写真を送信中…"
+    }
+  }
+}

@@ -13,3 +13,4 @@
 - Prices and payment price identifiers live in one file only, `src/lib/pricing.ts`; every screen imports them from there (they were duplicated before and drifted apart).
 - Calls to action that offer the paid plan point to the dedicated Premium page `/upgrade`, not to the settings tab (one clear place to compare plans and manage a subscription).
 - Legal and payment disclosures shown on the Premium page must stay visible next to the purchase buttons (app-store rules require them before a purchase).
+- Reproduction photos are one record per pair (`reproduction_photos`, matched through `src/lib/reproductionPhotos.ts`), never copied per animal, so both partners' albums always show the same pictures; a stored file is removed only when no record references it.

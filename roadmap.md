@@ -38,3 +38,8 @@
 - [x] Nouvelles polices : Sora (titres) et Manrope (texte)
 - [x] Langues réduites à 9 : fr, en, es, de, pt, nl, pl, ja, zh (retrait de it, hi, pa, ta, th, id, ru)
 - [x] Publier la refonte sur s-reptrack.app (publié le 27/10/2026 ; reste à la reprendre dans les versions iOS/Android)
+
+## 10. Photos de reproduction
+- [x] Ajouter des photos à une observation (accouplement, ponte…) à la création ou après coup
+- [x] Album photos de reproduction visible sur la fiche des deux animaux du couple
+- [ ] Vérifier un vrai ajout de photo à l'écran — bloqué : la session n'est pas conservée dans le navigateur de contrôle ; à essayer par l'utilisateur

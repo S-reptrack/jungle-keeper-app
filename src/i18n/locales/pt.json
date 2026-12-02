@@ -1302,4 +1302,22 @@
     "signInButton": "Iniciar sessão",
     "trialEndsOn": "O seu teste gratuito Premium termina em {{date}}",
     "backToApp": "Voltar à app"
-  }}
+  },
+  "reproduction": {
+    "photos": {
+      "title": "Fotos",
+      "choose": "Escolher fotos",
+      "take": "Tirar uma foto",
+      "add": "Adicionar fotos",
+      "added": "Fotos adicionadas",
+      "deleted": "Foto eliminada",
+      "uploadError": "Não foi possível guardar as fotos. Verifique a ligação e tente novamente.",
+      "deleteError": "Não foi possível eliminar a foto. Tente novamente.",
+      "album": "Álbum de fotos de reprodução",
+      "albumEmpty": "Ainda não há fotos. Adicione-as a partir de uma observação.",
+      "albumHint": "As fotos também aparecem no álbum do parceiro.",
+      "withPartner": "com {{name}}",
+      "uploading": "A enviar fotos…"
+    }
+  }
+}

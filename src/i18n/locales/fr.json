@@ -1444,6 +1444,21 @@
     "deleteError": "Erreur lors de la suppression"
   },
   "reproduction": {
+    "photos": {
+      "title": "Photos",
+      "choose": "Choisir des photos",
+      "take": "Prendre une photo",
+      "add": "Ajouter des photos",
+      "added": "Photos ajoutées",
+      "deleted": "Photo supprimée",
+      "uploadError": "Les photos n’ont pas pu être enregistrées. Vérifiez votre connexion et réessayez.",
+      "deleteError": "La photo n’a pas pu être supprimée. Réessayez.",
+      "album": "Album photos de reproduction",
+      "albumEmpty": "Aucune photo pour le moment. Ajoutez-en depuis une observation.",
+      "albumHint": "Les photos apparaissent aussi dans l’album du partenaire.",
+      "withPartner": "avec {{name}}",
+      "uploading": "Envoi des photos…"
+    },
     "addPartner": "Ajouter un partenaire",
     "matingObservedWith": "Accouplement observé avec",
     "selectObservedPartner": "Sélectionner le partenaire observé",

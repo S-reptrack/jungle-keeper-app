@@ -1438,6 +1438,21 @@
     "deleteError": "Error deleting"
   },
   "reproduction": {
+    "photos": {
+      "title": "Photos",
+      "choose": "Choose photos",
+      "take": "Take a photo",
+      "add": "Add photos",
+      "added": "Photos added",
+      "deleted": "Photo deleted",
+      "uploadError": "The photos could not be saved. Check your connection and try again.",
+      "deleteError": "The photo could not be deleted. Please try again.",
+      "album": "Breeding photo album",
+      "albumEmpty": "No photos yet. Add some from an observation.",
+      "albumHint": "Photos also appear in the partner’s album.",
+      "withPartner": "with {{name}}",
+      "uploading": "Uploading photos…"
+    },
     "addPartner": "Add a partner",
     "matingObservedWith": "Mating observed with",
     "selectObservedPartner": "Select observed partner",

@@ -1261,4 +1261,22 @@
     "signInButton": "登录",
     "trialEndsOn": "您的免费 Premium 试用将于 {{date}} 结束",
     "backToApp": "返回应用"
-  }}
+  },
+  "reproduction": {
+    "photos": {
+      "title": "照片",
+      "choose": "选择照片",
+      "take": "拍照",
+      "add": "添加照片",
+      "added": "照片已添加",
+      "deleted": "照片已删除",
+      "uploadError": "照片无法保存。请检查网络后重试。",
+      "deleteError": "照片无法删除，请重试。",
+      "album": "繁殖相册",
+      "albumEmpty": "暂无照片。请从观察记录中添加。",
+      "albumHint": "照片也会显示在配偶的相册中。",
+      "withPartner": "与 {{name}}",
+      "uploading": "正在上传照片…"
+    }
+  }
+}

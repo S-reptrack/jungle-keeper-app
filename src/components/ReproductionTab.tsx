@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Plus, Calendar, Eye, Trash2, CheckCircle } from "lucide-react";
+import { Plus, Calendar, Eye, Trash2, CheckCircle, ImagePlus, Images } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -46,6 +46,14 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { CloseHatchingDialog } from "./CloseHatchingDialog";
 import { getReproductionType } from "@/lib/reproductionTypes";
+import { PhotoLightbox } from "./PhotoLightbox";
+import { ReproductionPhotoPicker, ReproductionPhotoThumb } from "./ReproductionPhotos";
+import {
+  type ReproductionPhoto,
+  photoPartnerId,
+  photosForObservation,
+  reproductionPhotoPath,
+} from "@/lib/reproductionPhotos";
 
 interface ReproductionTabProps {
   reptileId: string;
@@ -118,6 +126,12 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
   const [dateInput, setDateInput] = useState("");
   const [selectedAction, setSelectedAction] = useState<string>("");
   const [selectedPartnerIds, setSelectedPartnerIds] = useState<string[]>([]);
+  const [photos, setPhotos] = useState<ReproductionPhoto[]>([]);
+  const [newFiles, setNewFiles] = useState<File[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [lightbox, setLightbox] = useState<{ photos: ReproductionPhoto[]; index: number } | null>(null);
+  const [addPhotosTo, setAddPhotosTo] = useState<Observation | null>(null);
+  const [extraFiles, setExtraFiles] = useState<File[]>([]);
   const [closeHatchingDialog, setCloseHatchingDialog] = useState<{
     open: boolean;
     observationId: string;
@@ -205,6 +219,17 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
 
       if (obsError) throw obsError;
       setObservations((obs as any) || []);
+
+      // Photos are shared by both animals of the pair
+      const { data: photoRows, error: photosError } = await supabase
+        .from("reproduction_photos")
+        .select("*")
+        .or(`reptile_id.eq.${reptileId},partner_id.eq.${reptileId}`)
+        .order("taken_at", { ascending: false })
+        .order("created_at", { ascending: false });
+
+      if (photosError) throw photosError;
+      setPhotos((photoRows as ReproductionPhoto[]) || []);
     } catch (error) {
       console.error("Error fetching data:", error);
       toast.error(t("reproduction.loadError"));
@@ -213,7 +238,88 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
     }
   };
 
+  const uploadPhotos = async (
+    userId: string,
+    files: File[],
+    partnerIds: string[],
+    action: string,
+    date: string,
+  ) => {
+    const timestamp = Date.now();
+    for (let i = 0; i < files.length; i++) {
+      const path = reproductionPhotoPath(userId, reptileId, files[i].name, timestamp, i);
+      const { error: uploadError } = await supabase.storage.from("reptile-images").upload(path, files[i]);
+      if (uploadError) throw uploadError;
+
+      const { error: dbError } = await supabase.from("reproduction_photos").insert(
+        partnerIds.map((partnerId) => ({
+          user_id: userId,
+          reptile_id: reptileId,
+          partner_id: partnerId,
+          action,
+          taken_at: date,
+          image_url: path,
+        })),
+      );
+      if (dbError) {
+        await supabase.storage.from("reptile-images").remove([path]);
+        throw dbError;
+      }
+    }
+  };
+
+  // The stored file is removed only once no album entry points to it any more
+  const removeUnusedFiles = async (paths: string[]) => {
+    const unique = [...new Set(paths)];
+    if (unique.length === 0) return;
+    const { data: stillUsed } = await supabase
+      .from("reproduction_photos")
+      .select("image_url")
+      .in("image_url", unique);
+    const used = new Set((stillUsed || []).map((row) => row.image_url));
+    const unused = unique.filter((path) => !used.has(path));
+    if (unused.length > 0) await supabase.storage.from("reptile-images").remove(unused);
+  };
+
+  const handleDeletePhoto = async (photo: ReproductionPhoto) => {
+    try {
+      const { error } = await supabase.from("reproduction_photos").delete().eq("id", photo.id);
+      if (error) throw error;
+      await removeUnusedFiles([photo.image_url]);
+      toast.success(t("reproduction.photos.deleted"));
+      setLightbox(null);
+      fetchData();
+    } catch (error) {
+      console.error("Error deleting reproduction photo:", error);
+      toast.error(t("reproduction.photos.deleteError"));
+    }
+  };
+
+  const handleAddPhotosToObservation = async () => {
+    if (!addPhotosTo || extraFiles.length === 0) return;
+    setUploading(true);
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) {
+        toast.error(t("testerFeedback.loginRequired"));
+        return;
+      }
+      await uploadPhotos(user.id, extraFiles, [addPhotosTo.partner_id], addPhotosTo.action, addPhotosTo.observation_date);
+      toast.success(t("reproduction.photos.added"));
+      setAddPhotosTo(null);
+      setExtraFiles([]);
+      fetchData();
+    } catch (error) {
+      console.error("Error adding reproduction photos:", error);
+      toast.error(t("reproduction.photos.uploadError"));
+      fetchData();
+    } finally {
+      setUploading(false);
+    }
+  };
+
   const onSubmit = async (data: ObservationValues) => {
+    setUploading(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
       
@@ -282,7 +388,22 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
         if (error2) throw error2;
       }
 
+      // Photos: when one partner was seen mating, they belong to that pair only
+      if (newFiles.length > 0) {
+        const photoPartnerIds =
+          data.action === "mating" && data.matingPartnerId && data.partnerIds.includes(data.matingPartnerId)
+            ? [data.matingPartnerId]
+            : data.partnerIds;
+        try {
+          await uploadPhotos(user.id, newFiles, photoPartnerIds, data.action, observationData.observation_date);
+        } catch (photoError) {
+          console.error("Error adding reproduction photos:", photoError);
+          toast.error(t("reproduction.photos.uploadError"));
+        }
+      }
+
       toast.success(t("reptile.reproduction.observationAdded"));
+      setNewFiles([]);
       form.reset();
       setDateInput("");
       setSelectedAction("");
@@ -292,6 +413,8 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
     } catch (error) {
       console.error("Error adding observation:", error);
       toast.error(t("reproduction.addError"));
+    } finally {
+      setUploading(false);
     }
   };
 
@@ -316,6 +439,21 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
 
       if (error2) throw error2;
 
+      // Remove the photos attached to this observation, on both animals
+      const attached = photosForObservation(photos, reptileId, {
+        partner_id: partnerId,
+        observation_date: observationDate,
+        action,
+      });
+      if (attached.length > 0) {
+        const { error: error3 } = await supabase
+          .from("reproduction_photos")
+          .delete()
+          .in("id", attached.map((photo) => photo.id));
+        if (error3) throw error3;
+        await removeUnusedFiles(attached.map((photo) => photo.image_url));
+      }
+
       toast.success(t("reproduction.observationDeleted"));
       fetchData();
     } catch (error) {
@@ -323,6 +461,12 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
       toast.error(t("reproduction.deleteError"));
     }
   };
+
+  const partnerNames = new Map<string, string>();
+  potentialPartners.forEach((partner) => partnerNames.set(partner.id, partner.name));
+  observations.forEach((obs) => {
+    if (obs.partner?.name) partnerNames.set(obs.partner_id, obs.partner.name);
+  });
 
   if (loading) {
     return (
@@ -739,6 +883,11 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                     )}
                   />
 
+                  <div className="space-y-2">
+                    <FormLabel>{t("reproduction.photos.title")}</FormLabel>
+                    <ReproductionPhotoPicker files={newFiles} onChange={setNewFiles} disabled={uploading} />
+                  </div>
+
                   <div className="flex gap-2 pt-4">
                     <Button
                       type="button"
@@ -748,8 +897,8 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                     >
                       {t("common.cancel")}
                     </Button>
-                    <Button type="submit" className="flex-1">
-                      {t("common.save")}
+                    <Button type="submit" className="flex-1" disabled={uploading}>
+                      {uploading && newFiles.length > 0 ? t("reproduction.photos.uploading") : t("common.save")}
                     </Button>
                   </div>
                 </form>
@@ -776,6 +925,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                 const isNotificationTime = daysRemaining !== null && obs.notification_days_before 
                   ? daysRemaining <= obs.notification_days_before && daysRemaining > 0
                   : false;
+                const obsPhotos = photosForObservation(photos, reptileId, obs);
 
                 return (
                   <Card key={obs.id} className={cn(
@@ -815,6 +965,33 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                         {obs.action === "birth" ? t("reproduction.birth") : t(`reptile.reproduction.actions.${obs.action}`)}
                       </p>
                       <p className="text-sm">{obs.notes}</p>
+
+                      {(obsPhotos.length > 0 || !readOnly) && (
+                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                          {obsPhotos.map((photo, index) => (
+                            <ReproductionPhotoThumb
+                              key={photo.id}
+                              photo={photo}
+                              onClick={() => setLightbox({ photos: obsPhotos, index })}
+                            />
+                          ))}
+                          {!readOnly && (
+                            <Button
+                              type="button"
+                              variant="outline"
+                              size="sm"
+                              className="min-h-[44px]"
+                              onClick={() => {
+                                setExtraFiles([]);
+                                setAddPhotosTo(obs);
+                              }}
+                            >
+                              <ImagePlus className="w-4 h-4 mr-2" />
+                              {t("reproduction.photos.add")}
+                            </Button>
+                          )}
+                        </div>
+                      )}
                       
                       {obs.action === "birth" && obs.closed && (
                         <div className="mt-3 pt-3 border-t border-border/50">
@@ -922,6 +1099,77 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
           )}
         </CardContent>
       </Card>
+
+      {(photos.length > 0 || observations.length > 0) && (
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-lg">
+              <Images className="w-5 h-5" />
+              {t("reproduction.photos.album")}
+            </CardTitle>
+            <p className="text-sm text-muted-foreground">{t("reproduction.photos.albumHint")}</p>
+          </CardHeader>
+          <CardContent>
+            {photos.length === 0 ? (
+              <p className="text-muted-foreground text-center py-6">{t("reproduction.photos.albumEmpty")}</p>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+                {photos.map((photo, index) => {
+                  const partnerName = partnerNames.get(photoPartnerId(photo, reptileId));
+                  return (
+                    <div key={photo.id} className="space-y-1">
+                      <ReproductionPhotoThumb
+                        photo={photo}
+                        className="w-full aspect-square"
+                        onClick={() => setLightbox({ photos, index })}
+                      />
+                      <p className="text-xs font-medium truncate">
+                        {photo.action === "birth" ? t("reproduction.birth") : t(`reptile.reproduction.actions.${photo.action}`)}
+                        {partnerName ? ` ${t("reproduction.photos.withPartner", { name: partnerName })}` : ""}
+                      </p>
+                      <p className="text-xs text-muted-foreground">
+                        {format(new Date(photo.taken_at), "dd MMM yyyy", { locale: dateLocale })}
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
+      <Dialog
+        open={addPhotosTo !== null}
+        onOpenChange={(isOpen) => {
+          if (!isOpen && !uploading) setAddPhotosTo(null);
+        }}
+      >
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle>{t("reproduction.photos.add")}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <ReproductionPhotoPicker files={extraFiles} onChange={setExtraFiles} disabled={uploading} />
+            <Button
+              type="button"
+              className="w-full"
+              disabled={uploading || extraFiles.length === 0}
+              onClick={handleAddPhotosToObservation}
+            >
+              {uploading ? t("reproduction.photos.uploading") : t("common.save")}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <PhotoLightbox
+        photos={lightbox?.photos ?? []}
+        initialIndex={lightbox?.index ?? 0}
+        open={lightbox !== null}
+        onClose={() => setLightbox(null)}
+        onDelete={readOnly ? undefined : (photo) => handleDeletePhoto(photo as ReproductionPhoto)}
+      />
 
       <CloseHatchingDialog
         open={closeHatchingDialog.open}

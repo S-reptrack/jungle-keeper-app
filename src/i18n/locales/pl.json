@@ -1302,4 +1302,22 @@
     "signInButton": "Zaloguj się",
     "trialEndsOn": "Twój bezpłatny okres próbny Premium kończy się {{date}}",
     "backToApp": "Wróć do aplikacji"
-  }}
+  },
+  "reproduction": {
+    "photos": {
+      "title": "Zdjęcia",
+      "choose": "Wybierz zdjęcia",
+      "take": "Zrób zdjęcie",
+      "add": "Dodaj zdjęcia",
+      "added": "Dodano zdjęcia",
+      "deleted": "Usunięto zdjęcie",
+      "uploadError": "Nie udało się zapisać zdjęć. Sprawdź połączenie i spróbuj ponownie.",
+      "deleteError": "Nie udało się usunąć zdjęcia. Spróbuj ponownie.",
+      "album": "Album zdjęć z rozrodu",
+      "albumEmpty": "Brak zdjęć. Dodaj je z poziomu obserwacji.",
+      "albumHint": "Zdjęcia pojawiają się także w albumie partnera.",
+      "withPartner": "z {{name}}",
+      "uploading": "Wysyłanie zdjęć…"
+    }
+  }
+}

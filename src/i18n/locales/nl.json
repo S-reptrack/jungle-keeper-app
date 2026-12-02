@@ -1302,4 +1302,22 @@
     "signInButton": "Inloggen",
     "trialEndsOn": "Uw gratis Premium-proefperiode eindigt op {{date}}",
     "backToApp": "Terug naar de app"
-  }}
+  },
+  "reproduction": {
+    "photos": {
+      "title": "Foto’s",
+      "choose": "Foto’s kiezen",
+      "take": "Foto maken",
+      "add": "Foto’s toevoegen",
+      "added": "Foto’s toegevoegd",
+      "deleted": "Foto verwijderd",
+      "uploadError": "De foto’s konden niet worden opgeslagen. Controleer je verbinding en probeer opnieuw.",
+      "deleteError": "De foto kon niet worden verwijderd. Probeer opnieuw.",
+      "album": "Fotoalbum voortplanting",
+      "albumEmpty": "Nog geen foto’s. Voeg ze toe vanuit een observatie.",
+      "albumHint": "De foto’s verschijnen ook in het album van de partner.",
+      "withPartner": "met {{name}}",
+      "uploading": "Foto’s uploaden…"
+    }
+  }
+}

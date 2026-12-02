@@ -400,6 +400,58 @@ export type Database = {
           },
         ]
       }
+      reproduction_photos: {
+        Row: {
+          action: string
+          caption: string | null
+          created_at: string
+          id: string
+          image_url: string
+          partner_id: string
+          reptile_id: string
+          taken_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          action?: string
+          caption?: string | null
+          created_at?: string
+          id?: string
+          image_url: string
+          partner_id: string
+          reptile_id: string
+          taken_at?: string
+          user_id: string
+        }
+        Update: {
+          action?: string
+          caption?: string | null
+          created_at?: string
+          id?: string
+          image_url?: string
+          partner_id?: string
+          reptile_id?: string
+          taken_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reproduction_photos_partner_id_fkey"
+            columns: ["partner_id"]
+            isOneToOne: false
+            referencedRelation: "reptiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reproduction_photos_reptile_id_fkey"
+            columns: ["reptile_id"]
+            isOneToOne: false
+            referencedRelation: "reptiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reptile_genealogy: {
         Row: {
           created_at: string
