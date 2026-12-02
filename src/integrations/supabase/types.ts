@@ -26,6 +26,7 @@ export type Database = {
           to_user_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           from_user_id: string
@@ -69,6 +70,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bowel_date: string
           consistency?: string
@@ -116,6 +118,7 @@ export type Database = {
           user_id: string
           vitamins: boolean
         }
+        ComputedFields: never
         Insert: {
           calcium?: boolean
           created_at?: string
@@ -163,6 +166,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           condition: string
           created_at?: string
@@ -205,6 +209,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           aoe_number?: string | null
           breeder_address?: string | null
@@ -245,6 +250,7 @@ export type Database = {
           is_active: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -273,6 +279,7 @@ export type Database = {
           stripe_coupon_id: string | null
           subscription_type: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -329,6 +336,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action: string
           closed?: boolean
@@ -401,6 +409,7 @@ export type Database = {
           reptile_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -445,6 +454,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -505,6 +515,7 @@ export type Database = {
           user_id: string
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           archive_notes?: string | null
           birth_date?: string | null
@@ -578,6 +589,7 @@ export type Database = {
           user_id: string
           weight: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -615,6 +627,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -655,6 +668,7 @@ export type Database = {
           session_duration: number | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           action_details?: Json | null
           action_type: string
@@ -685,6 +699,7 @@ export type Database = {
           rating: number
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -718,6 +733,7 @@ export type Database = {
           suspended_at: string | null
           trial_end_date: string | null
         }
+        ComputedFields: never
         Insert: {
           accepted_at?: string | null
           created_at?: string
@@ -751,6 +767,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -776,6 +793,7 @@ export type Database = {
           user_id: string
           weight: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -808,7 +826,10 @@ export type Database = {
         Returns: boolean
       }
       check_email_exists: { Args: { check_email: string }; Returns: boolean }
-      generate_referral_code: { Args: never; Returns: string }
+      generate_referral_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_referral_reward_count: {
         Args: { p_user_id: string }
         Returns: number
