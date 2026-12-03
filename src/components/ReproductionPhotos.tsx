@@ -24,7 +24,7 @@ export const ReproductionPhotoPicker = ({
   };
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-2 min-w-0">
       <input
         ref={galleryRef}
         type="file"
@@ -47,12 +47,12 @@ export const ReproductionPhotoPicker = ({
           e.target.value = "";
         }}
       />
-      <div className="flex gap-2">
-        <Button type="button" variant="outline" className="flex-1 min-h-[44px]" disabled={disabled} onClick={() => galleryRef.current?.click()}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <Button type="button" variant="outline" className="min-h-[44px] min-w-0" disabled={disabled} onClick={() => galleryRef.current?.click()}>
           <ImagePlus className="w-4 h-4 mr-2" />
           {t("reproduction.photos.choose")}
         </Button>
-        <Button type="button" variant="outline" className="flex-1 min-h-[44px]" disabled={disabled} onClick={() => cameraRef.current?.click()}>
+        <Button type="button" variant="outline" className="min-h-[44px] min-w-0" disabled={disabled} onClick={() => cameraRef.current?.click()}>
           <Camera className="w-4 h-4 mr-2" />
           {t("reproduction.photos.take")}
         </Button>

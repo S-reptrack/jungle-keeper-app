@@ -43,6 +43,7 @@ import { CalendarIcon } from "lucide-react";
 const localeMap: Record<string, any> = { fr, en: enUS, de, es, it, pt, nl, pl, ru, ja, zh: zhCN, hi, th, id: idLocale };
 import { cn } from "@/lib/utils";
 import { toast } from "sonner";
+import { prepareImageForUpload } from "@/lib/prepareImage";
 import { supabase } from "@/integrations/supabase/client";
 import { CloseHatchingDialog } from "./CloseHatchingDialog";
 import { getReproductionType } from "@/lib/reproductionTypes";
@@ -247,8 +248,9 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
   ) => {
     const timestamp = Date.now();
     for (let i = 0; i < files.length; i++) {
-      const path = reproductionPhotoPath(userId, reptileId, files[i].name, timestamp, i);
-      const { error: uploadError } = await supabase.storage.from("reptile-images").upload(path, files[i]);
+      const file = await prepareImageForUpload(files[i]);
+      const path = reproductionPhotoPath(userId, reptileId, file.name, timestamp, i);
+      const { error: uploadError } = await supabase.storage.from("reptile-images").upload(path, file, { contentType: file.type });
       if (uploadError) throw uploadError;
 
       const { error: dbError } = await supabase.from("reproduction_photos").insert(

@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { Camera, Plus, Trash2, Calendar, Crown, Lock } from "lucide-react";
 import { toast } from "sonner";
+import { prepareImageForUpload } from "@/lib/prepareImage";
 import { format } from "date-fns";
 import { fr, enUS, de, es, it, pt, nl, pl, ru, ja, zhCN, hi, th, id as idLocale } from "date-fns/locale";
 
@@ -91,11 +92,12 @@ export const PhotoHistoryTab = ({ reptileId }: PhotoHistoryTabProps) => {
     setUploading(true);
     try {
       // Upload to storage
-      const fileName = reptilePhotoPath(user.id, reptileId, selectedFile.name);
+      const photoFile = await prepareImageForUpload(selectedFile);
+      const fileName = reptilePhotoPath(user.id, reptileId, photoFile.name);
       
       const { error: uploadError } = await supabase.storage
         .from("reptile-images")
-        .upload(fileName, selectedFile);
+        .upload(fileName, photoFile, { contentType: photoFile.type });
 
       if (uploadError) throw uploadError;
 
