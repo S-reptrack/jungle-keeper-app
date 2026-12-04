@@ -62,6 +62,8 @@ Deno.serve(async (req) => {
       "referral_conversions",
       "referral_codes",
       "rodents",
+      "terrarium_readings",
+      "terrariums",
       "reptiles",
       "user_roles",
       "profiles",

@@ -45,6 +45,8 @@ import MorphCalculator from "./pages/MorphCalculator";
 import HealthDashboard from "./pages/HealthDashboard";
 import Register from "./pages/Register";
 import Upgrade from "./pages/Upgrade";
+import BulkFeeding from "./pages/BulkFeeding";
+import Terrariums from "./pages/Terrariums";
 import { PremiumFeatureGate } from "./components/PremiumFeatureGate";
 import { AuthProvider } from "./hooks/useAuth";
 import BiometricLockGate from "./components/BiometricLockGate";
@@ -97,6 +99,8 @@ const App = () => (
             <Route path="/for-sale" element={<TesterSuspensionGuard><MaintenanceGuard><ForSale /></MaintenanceGuard></TesterSuspensionGuard>} />
             <Route path="/transfers" element={<TesterSuspensionGuard><MaintenanceGuard><Transfers /></MaintenanceGuard></TesterSuspensionGuard>} />
             <Route path="/nfc" element={<TesterSuspensionGuard><MaintenanceGuard><PremiumFeatureGate featureName="NFC"><NFCReader /></PremiumFeatureGate></MaintenanceGuard></TesterSuspensionGuard>} />
+            <Route path="/bulk-feeding" element={<TesterSuspensionGuard><MaintenanceGuard><BulkFeeding /></MaintenanceGuard></TesterSuspensionGuard>} />
+            <Route path="/terrariums" element={<TesterSuspensionGuard><MaintenanceGuard><Terrariums /></MaintenanceGuard></TesterSuspensionGuard>} />
             <Route path="/cost-breakdown" element={<TesterSuspensionGuard><MaintenanceGuard><CostBreakdown /></MaintenanceGuard></TesterSuspensionGuard>} />
             <Route path="/analytics" element={<TesterSuspensionGuard><MaintenanceGuard><Analytics /></MaintenanceGuard></TesterSuspensionGuard>} />
             <Route path="/genealogy" element={<TesterSuspensionGuard><MaintenanceGuard><Genealogy /></MaintenanceGuard></TesterSuspensionGuard>} />

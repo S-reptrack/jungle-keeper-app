@@ -16,3 +16,6 @@
 - Reproduction photos are one record per pair (`reproduction_photos`, matched through `src/lib/reproductionPhotos.ts`), never copied per animal, so both partners' albums always show the same pictures; a stored file is removed only when no record references it.
 - Every photo sent to the `reptile-images` bucket goes through `prepareImageForUpload` (`src/lib/prepareImage.ts`) first, because phone originals exceed the bucket's size limit and the upload is then refused.
 - App Store review requests use the official native InAppReview sheet only on the signed-in iOS home screen after one calendar month since signup and the earliest recorded animal; claim one attempt per account in device storage before calling Apple, so no rating gating, repeated prompts, or browser/native confusion occurs.
+- The home "Aujourd'hui" panel and the multi-meal screen read one source, `useDailyTasks` with the rules in `src/lib/dailyTasks.ts`, so both always list the same animals as due.
+- Texts for the today panel, multi-meal entry and terrariums live in `src/lib/dailyI18n.ts` (9 languages), following the `breederI18n.ts` pattern rather than the locale JSON files.
+- Every new table holding user data is added to the `delete-account` table list and to `SHEETS` in `src/lib/exportExcel.ts`, so account deletion and the data download stay complete.

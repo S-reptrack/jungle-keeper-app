@@ -16,11 +16,14 @@ import { useFormerTesterLock } from "@/hooks/useFormerTesterLock";
 import { useAuth } from "@/hooks/useAuth";
 import { AuthForm } from "@/components/AuthForm";
 import { useAppStoreReview } from "@/hooks/useAppStoreReview";
+import TodayPanel from "@/components/TodayPanel";
+import { useQueryClient } from "@tanstack/react-query";
 
 const Index = () => {
   useAppStoreReview();
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const { user, loading: authLoading } = useAuth();
   const [rawReptiles, setReptiles] = useState<any[]>([]);
   const { filterVisible } = useFormerTesterLock();
@@ -78,6 +81,7 @@ const Index = () => {
 
   const fetchReptiles = async () => {
     try {
+      queryClient.invalidateQueries({ queryKey: ["daily-tasks"] });
       const { data: { user: authUser } } = await supabase.auth.getUser();
       if (!authUser) return;
 
@@ -334,6 +338,7 @@ const Index = () => {
         <TesterTrialBanner />
         <PremiumNudges />
         <OnboardingChecklist refreshKey={reptiles.length} />
+        <TodayPanel />
         
         {/* Stats Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
@@ -353,13 +358,13 @@ const Index = () => {
             title={t("stats.health")}
             value={stats.healthIssues.toString()}
             icon={Activity}
-            onClick={() => navigate("/health-reptiles")}
+            onClick={() => navigate("/health")}
           />
           <StatsCard
             title="Reproduction et Éclosion"
             value={stats.reproduction.toString()}
             icon={TrendingUp}
-            onClick={() => navigate("/reproduction-reptiles")}
+            onClick={() => navigate("/reproduction")}
           />
         </div>
 

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ListChecks } from "lucide-react";
+import { dailyT } from "@/lib/dailyI18n";
 import Navigation from "@/components/Navigation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -126,6 +127,10 @@ const FeedingsDue = () => {
           <p className="text-sm text-muted-foreground italic">
             ℹ️ {t("feedingSchedule.disclaimer")}
           </p>
+          <Button className="mt-4 min-h-[44px]" onClick={() => navigate("/bulk-feeding?due=1")}>
+            <ListChecks className="mr-2 h-4 w-4" />
+            {dailyT(i18n.language).logMeals}
+          </Button>
         </div>
 
         {loading ? (

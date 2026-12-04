@@ -53,3 +53,10 @@
 - [x] Inviter les utilisateurs iPhone ayant au moins un mois depuis l’inscription et le premier animal enregistré à laisser un avis avec la fenêtre officielle Apple
 - [x] Vérifier les dates, l’absence de relances répétées et l’absence de demande sur navigateur ou Android — 9 tests réussis ; contrôle connecté indisponible (session non conservée)
 - [ ] Vérifier la fenêtre Apple sur iPhone — nécessite une nouvelle version native ; TestFlight ne montre pas la demande réelle
+
+## 13. Accueil « Aujourd'hui », repas groupés et terrariums
+- [x] Accueil « Aujourd'hui » : repas à donner, soins à suivre, éclosions à surveiller, terrariums à vérifier
+- [x] Enregistrer plusieurs repas en une seule fois (gratuit)
+- [x] Suivi des terrariums : température, humidité, UVB, historique, animaux rattachés (Premium)
+- [x] Terrariums ajoutés à l'export Excel et à la suppression de compte
+- [ ] Vérifier les trois écrans dans l'application connectée (web puis iPhone/Android) — non contrôlé visuellement ; nécessite une nouvelle version native pour les mobiles

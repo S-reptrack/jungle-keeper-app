@@ -562,6 +562,7 @@ export type Database = {
           species: string
           status: string
           status_date: string | null
+          terrarium_id: string | null
           transferred_at: string | null
           updated_at: string
           user_id: string
@@ -592,6 +593,7 @@ export type Database = {
           species: string
           status?: string
           status_date?: string | null
+          terrarium_id?: string | null
           transferred_at?: string | null
           updated_at?: string
           user_id: string
@@ -621,12 +623,21 @@ export type Database = {
           species?: string
           status?: string
           status_date?: string | null
+          terrarium_id?: string | null
           transferred_at?: string | null
           updated_at?: string
           user_id?: string
           weight?: number | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "reptiles_terrarium_id_fkey"
+            columns: ["terrarium_id"]
+            isOneToOne: false
+            referencedRelation: "terrariums"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       rodents: {
         Row: {
@@ -709,6 +720,91 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      terrarium_readings: {
+        Row: {
+          created_at: string
+          humidity: number | null
+          id: string
+          measured_at: string
+          notes: string | null
+          temp_cold: number | null
+          temp_hot: number | null
+          terrarium_id: string
+          user_id: string
+          uvb_index: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          humidity?: number | null
+          id?: string
+          measured_at?: string
+          notes?: string | null
+          temp_cold?: number | null
+          temp_hot?: number | null
+          terrarium_id: string
+          user_id: string
+          uvb_index?: number | null
+        }
+        Update: {
+          created_at?: string
+          humidity?: number | null
+          id?: string
+          measured_at?: string
+          notes?: string | null
+          temp_cold?: number | null
+          temp_hot?: number | null
+          terrarium_id?: string
+          user_id?: string
+          uvb_index?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "terrarium_readings_terrarium_id_fkey"
+            columns: ["terrarium_id"]
+            isOneToOne: false
+            referencedRelation: "terrariums"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      terrariums: {
+        Row: {
+          created_at: string
+          humidity_max: number | null
+          humidity_min: number | null
+          id: string
+          name: string
+          notes: string | null
+          temp_max: number | null
+          temp_min: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          humidity_max?: number | null
+          humidity_min?: number | null
+          id?: string
+          name: string
+          notes?: string | null
+          temp_max?: number | null
+          temp_min?: number | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          humidity_max?: number | null
+          humidity_min?: number | null
+          id?: string
+          name?: string
+          notes?: string | null
+          temp_max?: number | null
+          temp_min?: number | null
+          user_id?: string
+        }
+        Relationships: []
       }
       tester_activity: {
         Row: {

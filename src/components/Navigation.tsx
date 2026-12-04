@@ -1,4 +1,4 @@
-import { Home, List, Tag, Settings, Waves, User, Shield, BarChart3, GitBranch, Bell, Dna, HeartPulse, BookOpen } from "lucide-react";
+import { Home, List, Tag, Settings, Waves, User, Shield, BarChart3, GitBranch, Bell, Dna, HeartPulse, BookOpen, Thermometer } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
@@ -21,6 +21,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Capacitor } from "@capacitor/core";
+import { dailyT } from "@/lib/dailyI18n";
 
 const isIOSWeb = (): boolean => {
   // Sur iOS natif (Capacitor), NFC fonctionne via le plugin Capawesome
@@ -32,7 +33,7 @@ const isIOSWeb = (): boolean => {
 const Navigation = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const isMobile = useIsMobile();
   
   const { user } = useAuth();
@@ -157,6 +158,10 @@ const Navigation = () => {
                     <DropdownMenuItem onClick={() => navigate("/health-dashboard")}>
                       <HeartPulse className="w-4 h-4 mr-2" />
                       {t("healthDashboard.title")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => navigate("/terrariums")}>
+                      <Thermometer className="w-4 h-4 mr-2" />
+                      {dailyT(i18n.language).terrariums}
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => navigate("/register")}>
                       <BookOpen className="w-4 h-4 mr-2" />
