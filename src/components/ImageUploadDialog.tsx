@@ -5,6 +5,10 @@ import { Upload, Camera as CameraIcon, Trash2 } from "lucide-react";
 import { Capacitor } from "@capacitor/core";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { prepareImageForUpload } from "@/lib/prepareImage";
+
+/** Largest file the photo storage accepts. */
+const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 
 interface ImageUploadDialogProps {
   open: boolean;
@@ -27,9 +31,18 @@ const ImageUploadDialog = ({
 }: ImageUploadDialogProps) => {
   const [uploading, setUploading] = useState(false);
 
-  const uploadFile = useCallback(async (file: File) => {
+  const uploadFile = useCallback(async (original: File) => {
     setUploading(true);
     try {
+      // Phone originals exceed the storage limit: shrink to a JPEG first.
+      const file = await prepareImageForUpload(original);
+      if (file.size > MAX_UPLOAD_BYTES) {
+        throw new Error("La photo est trop lourde pour être enregistrée. Essayez avec une autre photo.");
+      }
+      if (!['image/png', 'image/jpeg', 'image/jpg', 'image/webp'].includes(file.type)) {
+        throw new Error("Ce format de photo n'a pas pu être lu. Essayez avec une photo JPEG ou PNG.");
+      }
+
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) throw new Error("Vous devez être connecté pour uploader une image");
 
@@ -142,17 +155,6 @@ const ImageUploadDialog = ({
       // Reset input value so the same file can be re-selected
       event.target.value = '';
 
-      const validTypes = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
-      if (!validTypes.includes(file.type)) {
-        toast.error("Format d'image non supporté. Utilisez PNG, JPEG, JPG ou WEBP");
-        return;
-      }
-
-      if (file.size > 5242880) {
-        toast.error("L'image est trop grande. Maximum 5MB");
-        return;
-      }
-
       await uploadFile(file);
     } catch (error: any) {
       console.error('File select error:', error);
@@ -203,7 +205,7 @@ const ImageUploadDialog = ({
             <input
               id="file-upload"
               type="file"
-              accept="image/png,image/jpeg,image/jpg,image/webp"
+              accept="image/*"
               onChange={handleFileSelect}
               className="hidden"
             />
@@ -217,7 +219,7 @@ const ImageUploadDialog = ({
               onClick={handleTakePhoto}
             >
               <CameraIcon className="mr-2 h-4 w-4" />
-              Prendre une photo
+              {uploading ? "Enregistrement de la photo..." : "Prendre une photo"}
             </Button>
             <input
               id="camera-upload"
@@ -244,7 +246,7 @@ const ImageUploadDialog = ({
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Formats acceptés: PNG, JPEG, JPG, WEBP (max 5MB)
+            Les photos sont allégées automatiquement avant l'enregistrement.
           </p>
         </div>
       </DialogContent>
