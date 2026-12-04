@@ -20,3 +20,4 @@
 - Texts for the today panel, multi-meal entry and terrariums live in `src/lib/dailyI18n.ts` (9 languages), following the `breederI18n.ts` pattern rather than the locale JSON files.
 - Every new table holding user data is added to the `delete-account` table list and to `SHEETS` in `src/lib/exportExcel.ts`, so account deletion and the data download stay complete.
 - Keep the document viewport-bound, allow grid children to shrink, and contain wide tables in local scroll wrappers; navigation and page controls must fit without horizontal document scrolling.
+- Use `overflow-x: hidden` on the document and app root rather than `clip`, so horizontal offsets are clamped in iOS WebViews as well as desktop browsers.

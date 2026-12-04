@@ -74,3 +74,9 @@
 - [x] Adapter le menu aux petits téléphones et aux tablettes et empêcher le déplacement horizontal de la page.
 - [x] Vérifier les pages connectées sur 5 largeurs (320 à 1440 px), les 4 onglets administrateur et le menu des langues : aucun débordement de page, aucun déplacement horizontal ; 48 tests réussis.
 - [ ] Confirmer le résultat sur l’application iPhone/iPad native — nécessite une nouvelle version et un essai sur l’appareil.
+
+## 16. Débordement filmé dans TestFlight 1.0.15 (34)
+- [x] Comparer la vidéo avec l’écran connecté : la vidéo conserve les anciens onglets sur une ligne, la correction actuelle les affiche sur deux lignes sur iPhone.
+- [x] Renforcer la limitation horizontale à la racine de l’application et conserver `overflow-x: hidden` plutôt que `clip`.
+- [x] Vérifier les quatre onglets connectés à cinq largeurs de 320 à 1440 px : aucun débordement ni déplacement horizontal, aucune erreur d’exécution ; 48 tests réussis.
+- [ ] Confirmer sur iPhone avec une archive contenant les derniers fichiers — nécessite une nouvelle archive et un essai TestFlight.
