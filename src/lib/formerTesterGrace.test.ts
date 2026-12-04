@@ -14,4 +14,15 @@ describe("ancien testeur", () => {
   it("averti un mois avant", () => expect(getGracePhase(T, d("2027-02-10"))).toBe("warning"));
   it("délai d'une semaine", () => expect(getGracePhase(T, d("2027-03-05"))).toBe("buffer"));
   it("limité à 5 après le 8 mars 2027", () => expect(getGracePhase(T, d("2027-03-09"))).toBe("locked"));
+
+  it("termine l'accès complet le 15 janvier 2027 pour le testeur inscrit le 15 janvier 2026", () => {
+    const { graceEnd, bufferEnd } = getGraceDates("2026-01-15");
+    expect(graceEnd.toDateString()).toBe(new Date(2027, 0, 15).toDateString());
+    expect(bufferEnd.toDateString()).toBe(new Date(2027, 0, 22).toDateString());
+  });
+
+  it("avertit ce testeur 30 jours avant le 15 janvier 2027", () => {
+    expect(getGracePhase("2026-01-15", d("2026-12-15"))).toBe("grace");
+    expect(getGracePhase("2026-01-15", d("2026-12-16"))).toBe("warning");
+  });
 });

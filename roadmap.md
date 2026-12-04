@@ -42,4 +42,9 @@
 ## 10. Photos de reproduction
 - [x] Ajouter des photos à une observation (accouplement, ponte…) à la création ou après coup
 - [x] Album photos de reproduction visible sur la fiche des deux animaux du couple
-- [ ] Vérifier un vrai ajout de photo à l'écran — bloqué : la session n'est pas conservée dans le navigateur de contrôle ; à essayer par l'utilisateur
+- [x] Vérifier l’ajout de photos sur iPhone avec TestFlight — confirmé par l’utilisateur le 3 décembre 2026
+
+## 11. Fin de l’offre du testeur inscrit le 15 janvier 2026
+- [x] Fixer la fin de l’accès complet au 15 janvier 2027, avec le délai de sécurité de 7 jours déjà prévu
+- [x] Avertir 30 jours avant que Premium sera nécessaire pour continuer à voir tous ses animaux
+- [x] Vérifier que tous les animaux restent enregistrés et que seuls les 5 plus anciens restent visibles après le délai
