@@ -403,15 +403,15 @@ const TesterManagement = () => {
   };
 
   return (
-    <Card>
-      <CardHeader>
+    <Card className="min-w-0">
+      <CardHeader className="p-4 sm:p-6">
         <div className="flex items-center gap-2">
           <Users className="h-5 w-5 text-primary" />
           <CardTitle>{t("admin.testers.title")}</CardTitle>
         </div>
         <CardDescription>{t("admin.testers.description")}</CardDescription>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 p-4 pt-0 sm:p-6 sm:pt-0">
         <Tabs defaultValue="invite" className="w-full">
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="invite" className="flex items-center gap-2">
@@ -435,7 +435,7 @@ const TesterManagement = () => {
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && inviteTester()}
-                className="flex-1"
+                className="min-w-0 flex-1"
               />
               <Button onClick={inviteTester} disabled={inviting} variant="default">
                 {inviting ? (
@@ -458,10 +458,10 @@ const TesterManagement = () => {
                   {pendingInvitations.map((inv) => (
                     <div
                       key={inv.id}
-                      className="flex items-center justify-between p-2 bg-yellow-500/10 rounded-lg text-sm"
+                      className="flex items-center justify-between gap-2 p-2 bg-yellow-500/10 rounded-lg text-sm"
                     >
-                      <div className="flex items-center gap-2">
-                        <span>{inv.email}</span>
+                      <div className="flex min-w-0 flex-wrap items-center gap-2">
+                        <span className="min-w-0 break-all">{inv.email}</span>
                         <Badge variant="outline" className="text-xs bg-yellow-500/20">
                           En attente
                         </Badge>
@@ -492,7 +492,7 @@ const TesterManagement = () => {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 onKeyDown={(e) => e.key === "Enter" && addTester()}
-                className="flex-1"
+                className="min-w-0 flex-1"
               />
               <Button onClick={addTester} disabled={adding}>
                 {adding ? (
@@ -519,8 +519,8 @@ const TesterManagement = () => {
                   key={inv.id}
                   className="flex items-center justify-between p-2 bg-green-500/10 rounded-lg text-sm"
                 >
-                  <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-2">
-                    <span className="font-medium">{inv.email}</span>
+                  <div className="flex min-w-0 flex-col sm:flex-row sm:flex-wrap sm:items-center gap-1 sm:gap-2">
+                    <span className="min-w-0 break-all font-medium">{inv.email}</span>
                     <Badge variant="outline" className="text-xs bg-green-500/20 text-green-600 w-fit">
                       Acceptée
                     </Badge>
@@ -574,9 +574,9 @@ const TesterManagement = () => {
                     }`}
                   >
                     {/* Ligne 1 : Email + Badge statut */}
-                    <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <span className="text-sm font-semibold truncate">{tester.email}</span>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-2 min-w-0">
+                        <span className="w-full min-w-0 break-all text-sm font-semibold">{tester.email}</span>
                         {tester.suspended ? (
                           <Badge variant="destructive" className="text-xs shrink-0">
                             <Ban className="h-3 w-3 mr-1" />
@@ -618,7 +618,7 @@ const TesterManagement = () => {
                     </div>
 
                     {/* Ligne 2 : Infos date + activité */}
-                    <div className="flex items-center justify-between text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="text-muted-foreground">
                         Inscrit le {new Date(tester.created_at).toLocaleDateString("fr-FR")}
                       </span>

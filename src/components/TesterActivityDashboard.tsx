@@ -232,7 +232,7 @@ const TesterActivityDashboard = () => {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
               <div className="p-2 rounded-lg bg-green-500/10">
                 <Egg className="h-5 w-5 text-green-500" />
               </div>
@@ -246,7 +246,7 @@ const TesterActivityDashboard = () => {
 
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
               <div className="p-2 rounded-lg bg-orange-500/10">
                 <Utensils className="h-5 w-5 text-orange-500" />
               </div>
@@ -260,7 +260,7 @@ const TesterActivityDashboard = () => {
 
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
               <div className="p-2 rounded-lg bg-blue-500/10">
                 <Scale className="h-5 w-5 text-blue-500" />
               </div>
@@ -274,7 +274,7 @@ const TesterActivityDashboard = () => {
 
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
               <div className="p-2 rounded-lg bg-red-500/10">
                 <Heart className="h-5 w-5 text-red-500" />
               </div>
@@ -291,7 +291,7 @@ const TesterActivityDashboard = () => {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
               <div className="p-2 rounded-lg bg-pink-500/10">
                 <Egg className="h-5 w-5 text-pink-500" />
               </div>
@@ -305,7 +305,7 @@ const TesterActivityDashboard = () => {
 
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
               <div className="p-2 rounded-lg bg-primary/10">
                 <MessageSquare className="h-5 w-5 text-primary" />
               </div>
@@ -319,7 +319,7 @@ const TesterActivityDashboard = () => {
 
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
               <div className="p-2 rounded-lg bg-yellow-500/10">
                 <Star className="h-5 w-5 text-yellow-500" />
               </div>
@@ -335,7 +335,7 @@ const TesterActivityDashboard = () => {
 
         <Card>
           <CardContent className="p-4">
-            <div className="flex items-center gap-3">
+            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
               <div className="p-2 rounded-lg bg-purple-500/10">
                 <TrendingUp className="h-5 w-5 text-purple-500" />
               </div>
@@ -454,9 +454,9 @@ const TesterActivityDashboard = () => {
                   key={item.id}
                   className="p-4 border rounded-lg space-y-2"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium">{item.email}</span>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex min-w-0 flex-wrap items-center gap-2">
+                      <span className="min-w-0 break-all text-sm font-medium">{item.email}</span>
                       <Badge
                         variant="outline"
                         className={categoryColors[item.category] || ""}
@@ -477,14 +477,14 @@ const TesterActivityDashboard = () => {
                       ))}
                     </div>
                   </div>
-                  <p className="text-sm text-muted-foreground">{item.feedback}</p>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <p className="break-words text-sm text-muted-foreground">{item.feedback}</p>
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <Clock className="h-3 w-3" />
                     {format(new Date(item.created_at), "dd MMM yyyy à HH:mm", {
                       locale: fr,
                     })}
                     {item.page_url && (
-                      <span className="text-primary">• {item.page_url}</span>
+                      <span className="min-w-0 break-all text-primary">• {item.page_url}</span>
                     )}
                   </div>
                 </div>
@@ -511,12 +511,12 @@ const TesterActivityDashboard = () => {
               Aucune activité enregistrée
             </p>
           ) : (
-            <ScrollArea className="h-[400px] pr-4">
+            <ScrollArea className="h-[400px] min-w-0 pr-4 [&_[data-radix-scroll-area-viewport]>div]:!block">
               <div className="space-y-2">
                 {activityLog.map((activity) => (
                   <div
                     key={activity.id}
-                    className="flex items-start gap-3 p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
+                    className="flex flex-wrap items-start gap-3 p-3 rounded-lg border bg-card hover:bg-muted/50 transition-colors"
                   >
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-primary/10 text-primary shrink-0">
                       {actionTypeIcons[activity.action_type] || <Eye className="h-3 w-3" />}
@@ -544,7 +544,7 @@ const TesterActivityDashboard = () => {
                         )}
                       </div>
                     </div>
-                    <div className="text-xs text-muted-foreground whitespace-nowrap">
+                    <div className="w-full text-xs text-muted-foreground sm:w-auto sm:whitespace-nowrap">
                       {formatDistanceToNow(new Date(activity.created_at), {
                         addSuffix: true,
                         locale: fr,

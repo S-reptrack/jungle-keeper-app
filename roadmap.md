@@ -68,3 +68,9 @@
 - [x] Vérifier l’affichage mobile et ordinateur des nouvelles fonctions, sans débordement horizontal
 - [x] Vérifier avec le compte propriétaire : 15 reptiles visibles et 5 soins actifs affichés, sans erreur réseau
 - [x] Supprimer les données fictives créées pendant les contrôles
+
+## 15. Affichage adapté à chaque appareil
+- [x] Corriger les cartes et onglets administrateur qui dépassent sur iPhone.
+- [x] Adapter le menu aux petits téléphones et aux tablettes et empêcher le déplacement horizontal de la page.
+- [x] Vérifier les pages connectées sur 5 largeurs (320 à 1440 px), les 4 onglets administrateur et le menu des langues : aucun débordement de page, aucun déplacement horizontal ; 48 tests réussis.
+- [ ] Confirmer le résultat sur l’application iPhone/iPad native — nécessite une nouvelle version et un essai sur l’appareil.

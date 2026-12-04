@@ -18,7 +18,7 @@ const LanguageSelector = () => {
         <Button
           variant="ghost"
           size="icon"
-          className="rounded-lg hover:bg-muted/50 transition-colors"
+          className="h-11 w-7 shrink-0 rounded-lg hover:bg-muted/50 transition-colors md:w-10"
         >
           <Languages className="h-5 w-5" />
           <span className="sr-only">Select language</span>

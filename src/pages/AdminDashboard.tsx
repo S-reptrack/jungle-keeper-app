@@ -157,7 +157,7 @@ const AdminDashboard = () => {
 
         <div className="mt-8">
           <Tabs defaultValue="testers" className="w-full">
-            <TabsList className="grid w-full grid-cols-4 mb-6">
+            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 mb-6 sm:grid-cols-4">
               <TabsTrigger value="testers" className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
                 Testeurs

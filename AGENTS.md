@@ -19,3 +19,4 @@
 - The home "Aujourd'hui" panel and the multi-meal screen read one source, `useDailyTasks` with the rules in `src/lib/dailyTasks.ts`, so both always list the same animals as due.
 - Texts for the today panel, multi-meal entry and terrariums live in `src/lib/dailyI18n.ts` (9 languages), following the `breederI18n.ts` pattern rather than the locale JSON files.
 - Every new table holding user data is added to the `delete-account` table list and to `SHEETS` in `src/lib/exportExcel.ts`, so account deletion and the data download stay complete.
+- Keep the document viewport-bound, allow grid children to shrink, and contain wide tables in local scroll wrappers; navigation and page controls must fit without horizontal document scrolling.

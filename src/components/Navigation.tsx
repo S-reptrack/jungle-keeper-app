@@ -67,9 +67,9 @@ const Navigation = () => {
   return (
     <>
       <nav className="bg-card/80 backdrop-blur-lg border-t border-border/50 fixed left-0 right-0 bottom-0 z-50 md:top-0 md:bottom-auto pb-[env(safe-area-inset-bottom)]">
-        <div className="max-w-7xl mx-auto px-2">
+        <div className="max-w-7xl mx-auto px-1 sm:px-2 pl-[max(0.25rem,env(safe-area-inset-left))] pr-[max(0.25rem,env(safe-area-inset-right))]">
           <div className="flex items-center justify-between h-16">
-            <div className="flex items-center justify-around md:justify-start md:gap-8 flex-1">
+            <div className="flex min-w-0 items-center justify-around md:justify-start md:gap-2 lg:gap-8 flex-1">
               {navItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = location.pathname === item.path;
@@ -78,20 +78,20 @@ const Navigation = () => {
                   <Link
                     key={item.path}
                     to={item.path}
-                    className={`flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 px-1.5 py-2 rounded-lg transition-all duration-300 flex-1 max-w-[80px] md:flex-none md:max-w-none ${
+                    className={`flex min-w-0 min-h-[44px] flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 px-0.5 md:px-1.5 py-2 rounded-lg transition-all duration-300 flex-1 max-w-[80px] md:flex-none md:max-w-none ${
                       isActive
                         ? "text-primary bg-primary/10"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                     }`}
                   >
                     <Icon className="w-5 h-5 flex-shrink-0" />
-                    <span className="text-[9px] md:text-sm font-medium text-center leading-none whitespace-nowrap">{item.label}</span>
+                    <span className="text-[9px] md:text-sm font-medium text-center leading-tight md:whitespace-nowrap">{item.label}</span>
                   </Link>
                 );
               })}
               <LanguageSelector />
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex shrink-0 items-center gap-0 md:gap-1 lg:gap-2 [&_button]:h-11 [&_button]:w-7 [&_button]:px-0 md:[&_button]:w-auto md:[&_button]:px-2">
               {/* Feeding notifications bell */}
               {totalDueCount > 0 && (
                 <DropdownMenu>
@@ -139,7 +139,7 @@ const Navigation = () => {
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="sm" className="gap-1.5 text-primary">
                       <BarChart3 className="w-4 h-4" />
-                      <span className="hidden md:inline">Premium</span>
+                      <span className="hidden lg:inline">Premium</span>
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
@@ -173,18 +173,18 @@ const Navigation = () => {
               {isAdmin && (
                 <Link
                   to="/admin"
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all ${
+                  className={`flex min-h-[44px] w-7 md:w-auto items-center justify-center gap-1.5 md:px-2 py-1.5 rounded-lg transition-all ${
                     location.pathname === "/admin"
                       ? "text-primary bg-primary/10"
                       : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
                   }`}
                 >
                   <Shield className="w-4 h-4" />
-                  <span className="text-sm font-medium hidden md:inline">Admin</span>
+                  <span className="text-sm font-medium hidden lg:inline">Admin</span>
                 </Link>
               )}
               {userDisplayName && !isMobile && (
-                <Badge variant="outline" className="flex items-center gap-1.5 px-3 py-1.5">
+                <Badge variant="outline" className="hidden lg:flex items-center gap-1.5 px-3 py-1.5">
                   <User className="w-3.5 h-3.5" />
                   <span className="text-sm font-medium max-w-[120px] truncate">{userDisplayName}</span>
                 </Badge>
