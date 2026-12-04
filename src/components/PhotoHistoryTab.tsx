@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
 import { PhotoLightbox } from "@/components/PhotoLightbox";
@@ -51,6 +51,7 @@ export const PhotoHistoryTab = ({ reptileId }: PhotoHistoryTabProps) => {
   const [takenAt, setTakenAt] = useState(new Date().toISOString().split('T')[0]);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (user && subscribed) {
@@ -226,21 +227,26 @@ export const PhotoHistoryTab = ({ reptileId }: PhotoHistoryTabProps) => {
                   <Button 
                     type="button" 
                     variant="outline"
-                    onClick={() => {
-                      const input = document.createElement('input');
-                      input.type = 'file';
-                      input.accept = 'image/*';
-                      input.capture = 'environment';
-                      input.onchange = (e) => {
-                        const file = (e.target as HTMLInputElement).files?.[0];
-                        if (file) setSelectedFile(file);
-                      };
-                      input.click();
-                    }}
+                    className="min-h-[44px] min-w-[44px]"
+                    style={{ touchAction: 'manipulation' }}
+                    onClick={() => cameraInputRef.current?.click()}
                     title="Prendre une photo"
                   >
                     <Camera className="w-4 h-4" />
                   </Button>
+                  {/* Kept in the page: iOS drops the photo of an input that is not attached. */}
+                  <input
+                    ref={cameraInputRef}
+                    type="file"
+                    accept="image/*"
+                    capture="environment"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (file) setSelectedFile(file);
+                      e.target.value = "";
+                    }}
+                  />
                 </div>
                 {selectedFile && (
                   <p className="text-xs text-muted-foreground">
