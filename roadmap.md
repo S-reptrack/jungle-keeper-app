@@ -60,3 +60,8 @@
 - [x] Suivi des terrariums : température, humidité, UVB, historique, animaux rattachés (Premium)
 - [x] Terrariums ajoutés à l'export Excel et à la suppression de compte
 - [ ] Vérifier les trois écrans dans l'application connectée (web puis iPhone/Android) — non contrôlé visuellement ; nécessite une nouvelle version native pour les mobiles
+
+## 14. Contrôle général du 4 décembre 2026
+- [ ] Contrôler les erreurs d’exécution, les tests automatiques et les parcours connectés
+- [ ] Corriger les défauts reproduits pendant le contrôle
+- [ ] Vérifier l’affichage mobile et ordinateur des nouvelles fonctions

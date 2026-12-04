@@ -47,7 +47,7 @@ export function HatchingNotificationDialog() {
 
   const handleViewReptile = (reptileId: string) => {
     handleClose();
-    navigate(`/reptiles/${reptileId}`);
+    navigate(`/reptile/${reptileId}`);
   };
 
   if (loading || notifications.length === 0) {
