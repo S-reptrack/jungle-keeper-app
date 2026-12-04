@@ -15,8 +15,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { useFormerTesterLock } from "@/hooks/useFormerTesterLock";
 import { useAuth } from "@/hooks/useAuth";
 import { AuthForm } from "@/components/AuthForm";
+import { useAppStoreReview } from "@/hooks/useAppStoreReview";
 
 const Index = () => {
+  useAppStoreReview();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();

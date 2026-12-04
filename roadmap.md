@@ -48,3 +48,8 @@
 - [x] Fixer la fin de l’accès complet au 15 janvier 2027, avec le délai de sécurité de 7 jours déjà prévu
 - [x] Avertir 30 jours avant que Premium sera nécessaire pour continuer à voir tous ses animaux
 - [x] Vérifier que tous les animaux restent enregistrés et que seuls les 5 plus anciens restent visibles après le délai
+
+## 12. Avis App Store après un mois
+- [x] Inviter les utilisateurs iPhone ayant au moins un mois depuis l’inscription et le premier animal enregistré à laisser un avis avec la fenêtre officielle Apple
+- [x] Vérifier les dates, l’absence de relances répétées et l’absence de demande sur navigateur ou Android — 9 tests réussis ; contrôle connecté indisponible (session non conservée)
+- [ ] Vérifier la fenêtre Apple sur iPhone — nécessite une nouvelle version native ; TestFlight ne montre pas la demande réelle

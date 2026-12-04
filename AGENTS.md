@@ -15,3 +15,4 @@
 - Legal and payment disclosures shown on the Premium page must stay visible next to the purchase buttons (app-store rules require them before a purchase).
 - Reproduction photos are one record per pair (`reproduction_photos`, matched through `src/lib/reproductionPhotos.ts`), never copied per animal, so both partners' albums always show the same pictures; a stored file is removed only when no record references it.
 - Every photo sent to the `reptile-images` bucket goes through `prepareImageForUpload` (`src/lib/prepareImage.ts`) first, because phone originals exceed the bucket's size limit and the upload is then refused.
+- App Store review requests use the official native InAppReview sheet only on the signed-in iOS home screen after one calendar month since signup and the earliest recorded animal; claim one attempt per account in device storage before calling Apple, so no rating gating, repeated prompts, or browser/native confusion occurs.
