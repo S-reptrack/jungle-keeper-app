@@ -32,9 +32,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setSession(session);
       setUser(session?.user ?? null);
 
-      if (session) {
-        await supabase.auth.refreshSession();
-      }
+      // getSession() et autoRefreshToken gèrent déjà le renouvellement.
+      // Un second refresh simultané peut invalider la session par rotation du jeton.
     } catch (error) {
       console.error("[useAuth] Error syncing session:", error);
     } finally {

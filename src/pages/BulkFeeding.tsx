@@ -51,10 +51,10 @@ const BulkFeeding = () => {
 
   // Coming from the home panel: tick the animals that are due, once.
   useEffect(() => {
-    if (preselectDone || isLoading) return;
+    if (preselectDone || isLoading || !user) return;
     if (params.get("due") === "1") setSelected(new Set(dueIds));
     setPreselectDone(true);
-  }, [preselectDone, isLoading, params, dueIds]);
+  }, [preselectDone, isLoading, user, params, dueIds]);
 
   const shown = useMemo(() => {
     const q = search.trim().toLowerCase();

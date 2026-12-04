@@ -118,26 +118,26 @@ const Index = () => {
       }
       setLastFeedings(feedingsMap);
       
-      // Calculate stats
-      const { count } = await supabase
+      // Calculate stats without requiring a database foreign-key join on health_records.
+      const { data: allActiveReptiles, error: activeReptilesError } = await supabase
         .from("reptiles")
-        .select("*", { count: "exact", head: true })
-        .in("status", ["active", "for_sale"]) 
+        .select("id")
+        .in("status", ["active", "for_sale"])
         .eq("user_id", authUser.id);
-      
-      const total = count || 0;
-      
-      // Count unresolved health issues - only for active reptiles
-      const { data: healthData } = await supabase
+
+      if (activeReptilesError) throw activeReptilesError;
+      const activeReptileIds = new Set((allActiveReptiles || []).map((r) => r.id));
+      const total = activeReptileIds.size;
+
+      // Count unresolved health issues belonging to the owner's visible animals.
+      const { data: healthData, error: healthError } = await supabase
         .from("health_records")
-        .select("reptile_id, reptiles!health_records_reptile_id_fkey(id, status, user_id)")
+        .select("reptile_id")
         .eq("resolved", false)
-        .eq("user_id", authUser.id)
-        .eq("reptiles.status", "active")
-        .eq("reptiles.user_id", authUser.id);
-      
-      // Filter out records where reptile is null (archived/deleted)
-      const validHealthRecords = (healthData || []).filter(h => h.reptiles !== null);
+        .eq("user_id", authUser.id);
+
+      if (healthError) throw healthError;
+      const validHealthRecords = (healthData || []).filter((h) => activeReptileIds.has(h.reptile_id));
       const healthIssues = validHealthRecords.length;
       
       // Track reptiles with health issues

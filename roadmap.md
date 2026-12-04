@@ -59,9 +59,12 @@
 - [x] Enregistrer plusieurs repas en une seule fois (gratuit)
 - [x] Suivi des terrariums : température, humidité, UVB, historique, animaux rattachés (Premium)
 - [x] Terrariums ajoutés à l'export Excel et à la suppression de compte
-- [ ] Vérifier les trois écrans dans l'application connectée (web puis iPhone/Android) — non contrôlé visuellement ; nécessite une nouvelle version native pour les mobiles
+- [x] Vérifier les trois écrans dans l’application connectée sur le web — parcours réels réussis le 4 décembre 2026
+- [ ] Vérifier les trois écrans sur iPhone et Android — nécessite une nouvelle version native
 
 ## 14. Contrôle général du 4 décembre 2026
-- [ ] Contrôler les erreurs d’exécution, les tests automatiques et les parcours connectés
-- [ ] Corriger les défauts reproduits pendant le contrôle
-- [ ] Vérifier l’affichage mobile et ordinateur des nouvelles fonctions
+- [x] Contrôler les erreurs d’exécution, les 48 tests automatiques et les parcours connectés
+- [x] Corriger le double renouvellement de session, le compteur santé et la présélection des repas dus ; vérifier le lien des alertes d’éclosion
+- [x] Vérifier l’affichage mobile et ordinateur des nouvelles fonctions, sans débordement horizontal
+- [x] Vérifier avec le compte propriétaire : 15 reptiles visibles et 5 soins actifs affichés, sans erreur réseau
+- [x] Supprimer les données fictives créées pendant les contrôles
