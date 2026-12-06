@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import CryptoJS from 'crypto-js';
 
 export interface PasswordValidationResult {
@@ -25,43 +26,43 @@ export function validatePassword(password: string): PasswordValidationResult {
 
   // Longueur minimale
   if (password.length < 12) {
-    errors.push('Le mot de passe doit contenir au moins 12 caractères');
+    errors.push(tx("Le mot de passe doit contenir au moins 12 caractères"));
   }
 
   // Au moins une majuscule
   if (!/[A-Z]/.test(password)) {
-    errors.push('Le mot de passe doit contenir au moins une majuscule');
+    errors.push(tx("Le mot de passe doit contenir au moins une majuscule"));
   }
 
   // Au moins une minuscule
   if (!/[a-z]/.test(password)) {
-    errors.push('Le mot de passe doit contenir au moins une minuscule');
+    errors.push(tx("Le mot de passe doit contenir au moins une minuscule"));
   }
 
   // Au moins un chiffre
   if (!/[0-9]/.test(password)) {
-    errors.push('Le mot de passe doit contenir au moins un chiffre');
+    errors.push(tx("Le mot de passe doit contenir au moins un chiffre"));
   }
 
   // Au moins un caractère spécial
   if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) {
-    errors.push('Le mot de passe doit contenir au moins un caractère spécial (!@#$%^&*...)');
+    errors.push(tx("Le mot de passe doit contenir au moins un caractère spécial (!@#$%^&*...)"));
   }
 
   // Vérifier contre les mots de passe courants
   if (COMMON_PASSWORDS.includes(password.toLowerCase())) {
-    errors.push('Ce mot de passe est trop courant et facilement devinable');
+    errors.push(tx("Ce mot de passe est trop courant et facilement devinable"));
   }
 
   // Vérifier les patterns répétitifs
   if (/(.)\1{2,}/.test(password)) {
-    errors.push('Le mot de passe ne doit pas contenir de caractères répétés consécutivement');
+    errors.push(tx("Le mot de passe ne doit pas contenir de caractères répétés consécutivement"));
   }
 
   // Vérifier les séquences simples
   const sequences = ['012', '123', '234', '345', '456', '567', '678', '789', 'abc', 'bcd', 'cde', 'xyz'];
   if (sequences.some(seq => password.toLowerCase().includes(seq))) {
-    errors.push('Le mot de passe ne doit pas contenir de séquences simples');
+    errors.push(tx("Le mot de passe ne doit pas contenir de séquences simples"));
   }
 
   // Calculer la force
@@ -133,7 +134,7 @@ export async function validatePasswordComplete(password: string): Promise<Passwo
     const isBreached = await checkPasswordBreach(password);
     if (isBreached) {
       result.isValid = false;
-      result.errors.push('Ce mot de passe a été compromis dans une fuite de données. Veuillez en choisir un autre.');
+      result.errors.push(tx("Ce mot de passe a été compromis dans une fuite de données. Veuillez en choisir un autre."));
     }
   }
 

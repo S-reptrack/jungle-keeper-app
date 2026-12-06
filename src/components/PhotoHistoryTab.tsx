@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent } from "@/components/ui/card";
@@ -230,7 +231,7 @@ export const PhotoHistoryTab = ({ reptileId }: PhotoHistoryTabProps) => {
                     className="min-h-[44px] min-w-[44px]"
                     style={{ touchAction: 'manipulation' }}
                     onClick={() => cameraInputRef.current?.click()}
-                    title="Prendre une photo"
+                    title={tx("Prendre une photo")}
                   >
                     <Camera className="w-4 h-4" />
                   </Button>
@@ -345,7 +346,7 @@ const PhotoCard = ({ photo, onSelect, onDelete }: { photo: Photo; onSelect: () =
           onDelete();
         }}
         className="absolute top-2 right-2 z-10 p-2 bg-destructive text-destructive-foreground rounded-full shadow-lg opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
-        aria-label="Supprimer la photo"
+        aria-label={tx("Supprimer la photo")}
       >
         <Trash2 className="w-4 h-4" />
       </button>

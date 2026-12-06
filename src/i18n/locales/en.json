@@ -183,7 +183,11 @@
     "selectFoodType": "Select a type",
     "preyState": "Prey State",
     "live": "Live",
-    "dead": "Dead / Thawed"
+    "dead": "Dead / Thawed",
+    "refused": "Feed refused",
+    "refusedDescription": "The animal refused to eat",
+    "calcium": "Calcium",
+    "vitamins": "Vitamins"
   },
   "validation": {
     "nameRequired": "Name is required",
@@ -223,7 +227,8 @@
     "email": "Email",
     "signOut": "Sign Out",
     "signOutSuccess": "Successfully signed out",
-    "signOutError": "Error signing out"
+    "signOutError": "Error signing out",
+    "viewTerms": "Terms of Use"
   },
   "common": {
     "appName": "S-reptrack",
@@ -244,7 +249,9 @@
     "loading": "Loading...",
     "close": "Close",
     "never": "Never",
-    "unknown": "Unknown"
+    "unknown": "Unknown",
+    "uploading": "Sending...",
+    "error": "An error occurred. Try again."
   },
   "auth": {
     "login": "Login",
@@ -509,7 +516,8 @@
     "statusCancelled": "Cancelled",
     "transferAnimal": "Transfer",
     "transferred": "Transferred",
-    "readOnlyAccess": "You are viewing an animal you have transferred. You can only view information, not modify it."
+    "readOnlyAccess": "You are viewing an animal you have transferred. You can only view information, not modify it.",
+    "unknownSender": "Unknown sender"
   },
   "landing": {
     "login": "Login",
@@ -592,7 +600,13 @@
     "compareSale": "For sale listing",
     "compareMorphCalculator": "Genetics calculator",
     "legalNotice": "Legal Notice",
-    "termsOfService": "Terms of Service"
+    "termsOfService": "Terms of Service",
+    "supportEyebrow": "Let's stay in touch",
+    "supportTitle": "Have a question ? Let's talk.",
+    "supportDescription": "Need help with S-reptrack or want to share a suggestion ? Get in touch, we're here to listen.",
+    "supportEmail": "Email contact",
+    "supportWrite": "Write to us",
+    "compareNFC": "NFC scanner"
   },
   "species": {
     "python-molurus-bivittatus": "Burmese Python",
@@ -807,12 +821,19 @@
     "restoreSuccess": "Purchases restored successfully",
     "subscriptionDetails": "Subscription details",
     "perMonth": "month",
-    "perYear": "year"
+    "perYear": "year",
+    "preparingCheckout": "Preparing payment..."
   },
   "premium": {
     "featureLockedDescription": "This feature is reserved for Premium subscribers.",
     "upgradeToAccess": "Upgrade to Premium to unlock this feature.",
-    "upgradeToPremium": "Upgrade to Premium"
+    "upgradeToPremium": "Upgrade to Premium",
+    "forSaleDescription": "Manage your reptiles for sale with Premium.",
+    "weightHistoryLocked": "Weight history is available to Premium subscribers only.",
+    "sheddingLocked": "Shed and stool tracking is available to Premium subscribers only.",
+    "reproductionLocked": "Breeding tracking is available to Premium subscribers only.",
+    "healthLocked": "Health tracking is available to Premium subscribers only.",
+    "transferDescription": "Transfer your animals to other users with Premium."
   },
   "analytics": {
     "title": "Analytics",
@@ -902,7 +923,10 @@
     "photoDeleted": "Photo deleted",
     "selectFile": "Please select a file",
     "selectImage": "Select an image",
-    "upload": "Upload"
+    "upload": "Upload",
+    "uploadError": "The photo could not be saved. Check your connection and try again.",
+    "deleteError": "The photo could not be deleted. Try again.",
+    "sessionExpired": "Your session has expired. Sign in again before adding a photo."
   },
   "installBanner": {
     "title": "Install S-reptrack",
@@ -1169,7 +1193,9 @@
     "dominantFull": "Dominant",
     "snakes": "Snakes",
     "lizards": "Lizards",
-    "turtles": "Turtles"
+    "turtles": "Turtles",
+    "superLethal": "Lethal super form",
+    "superLethalTooltip": "The super (homozygous) form of this codominant gene is non-viable. Avoid pairing two visual carriers."
   },
   "healthDashboard": {
     "title": "Health Dashboard",
@@ -1260,54 +1286,55 @@
   },
   "sellTab": {
     "title": "Mark as sold",
-    "description": "Archive {{name}} as sold. Information will be kept for traceability.",
+    "description": "Record the sale of {{name}}. The animal will be archived with its full history.",
     "saleDate": "Sale date *",
     "selectDate": "Select a date",
     "notes": "Notes (optional)",
-    "notesPlaceholder": "e.g. Sold to Mr. Smith, Python Passion breeding...",
+    "notesPlaceholder": "E.g.: Sold to Mr. Smith, Python Passion breeding...",
     "saleDocument": "Sale document (optional)",
     "takePhoto": "Take a photo",
     "file": "File",
+    "unsupportedFormat": "Unsupported format. Please use a PDF or an image.",
     "photoError": "Error taking photo",
-    "formatError": "Unsupported format. Please use a PDF or image.",
-    "submit": "Mark as sold and archive",
-    "submitting": "Archiving...",
-    "selectDateError": "Please select a date",
+    "dateRequired": "Please select a date",
+    "archiving": "Archiving...",
+    "submit": "Confirm sale and archive",
     "success": "{{name}} has been marked as sold and archived",
-    "error": "Error during archiving"
+    "error": "Error archiving"
   },
   "soldTab": {
     "title": "Mark as sold",
-    "description": "Record the sale of {{name}}. The animal will be archived with its complete history.",
+    "description": "Record the sale of {{name}}. The animal will be archived with its full history.",
     "saleDate": "Sale date *",
     "selectDate": "Select a date",
     "notes": "Notes (optional)",
-    "notesPlaceholder": "e.g. Sold to Mr. Smith, Python Passion breeding...",
+    "notesPlaceholder": "E.g.: Sold to Mr. Smith, Python Passion breeding...",
     "saleDocument": "Sale document (optional)",
     "takePhoto": "Take a photo",
     "file": "File",
+    "unsupportedFormat": "Unsupported format. Please use a PDF or an image.",
     "photoError": "Error taking photo",
-    "formatError": "Unsupported format. Please use a PDF or image.",
+    "dateRequired": "Please select a date",
+    "archiving": "Archiving...",
     "submit": "Confirm sale and archive",
-    "submitting": "Archiving...",
-    "selectDateError": "Please select a date",
     "success": "{{name}} has been marked as sold and archived",
-    "error": "Error during archiving",
-    "transferTitle": "Send profile to buyer?",
-    "transferDescription": "Would you like to transfer {{name}}'s profile to the new owner? The buyer must have the app to receive the profile with full history.",
-    "buyerEmail": "Buyer's email",
+    "error": "Error archiving",
+    "transferTitle": "Send the card to the buyer?",
+    "transferDescription": "Do you want to transfer the card of {{name}} to the new owner? The buyer must have the app to receive the card with full history.",
+    "buyerEmail": "Buyer email",
     "buyerEmailPlaceholder": "buyer@example.com",
-    "buyerFound": "User found - can receive the profile",
+    "buyerFound": "User found - can receive the card",
     "buyerNotFound": "User not found - does not have the app",
+    "buyerRequired": "Please enter the buyer's email",
+    "buyerMustHaveApp": "The buyer must have the app to receive the card",
     "transferMessage": "Message (optional)",
     "transferMessagePlaceholder": "Message for the buyer...",
     "skipTransfer": "No, finish without sending",
-    "sendTransfer": "Send profile",
-    "sendingTransfer": "Sending...",
-    "enterBuyerEmail": "Please enter the buyer's email",
-    "buyerMustHaveApp": "The buyer must have the app to receive the profile",
-    "transferSuccess": "Profile sent to the buyer",
-    "transferError": "Error sending"
+    "sendCard": "Send the card",
+    "sending": "Sending...",
+    "transferSuccess": "The card has been sent to the buyer",
+    "transferError": "Error sending",
+    "defaultTransferMessage": "Card of {{name}} following the sale"
   },
   "deleteReptile": {
     "deleteButton": "Delete",
@@ -1480,7 +1507,13 @@
     "hatched": "Hatched:",
     "unhatched": "Unhatched:",
     "close": "Close",
-    "birthOn": "Birth on {{date}}"
+    "birthOn": "Birth on {{date}}",
+    "hatchingAlerts": "Hatching alerts",
+    "oneHatchingSoon": "A hatching is expected soon",
+    "multipleHatchingSoon": "{{count}} hatchings are expected soon",
+    "partner": "Mate",
+    "expectedDate": "Expected date",
+    "today": "Today"
   },
   "testerFeedback": {
     "title": "Send feedback",
@@ -1517,58 +1550,6 @@
     "mue_difficile": "Difficult Shed (Dysecdysis)",
     "regurgitation": "Regurgitation",
     "autre": "Other"
-  },
-  "sellTab": {
-    "title": "Mark as sold",
-    "description": "Record the sale of {{name}}. The animal will be archived with its full history.",
-    "saleDate": "Sale date *",
-    "selectDate": "Select a date",
-    "notes": "Notes (optional)",
-    "notesPlaceholder": "E.g.: Sold to Mr. Smith, Python Passion breeding...",
-    "saleDocument": "Sale document (optional)",
-    "takePhoto": "Take a photo",
-    "file": "File",
-    "unsupportedFormat": "Unsupported format. Please use a PDF or an image.",
-    "photoError": "Error taking photo",
-    "dateRequired": "Please select a date",
-    "archiving": "Archiving...",
-    "submit": "Confirm sale and archive",
-    "success": "{{name}} has been marked as sold and archived",
-    "error": "Error archiving"
-  },
-  "soldTab": {
-    "title": "Mark as sold",
-    "description": "Record the sale of {{name}}. The animal will be archived with its full history.",
-    "saleDate": "Sale date *",
-    "selectDate": "Select a date",
-    "notes": "Notes (optional)",
-    "notesPlaceholder": "E.g.: Sold to Mr. Smith, Python Passion breeding...",
-    "saleDocument": "Sale document (optional)",
-    "takePhoto": "Take a photo",
-    "file": "File",
-    "unsupportedFormat": "Unsupported format. Please use a PDF or an image.",
-    "photoError": "Error taking photo",
-    "dateRequired": "Please select a date",
-    "archiving": "Archiving...",
-    "submit": "Confirm sale and archive",
-    "success": "{{name}} has been marked as sold and archived",
-    "error": "Error archiving",
-    "transferTitle": "Send the card to the buyer?",
-    "transferDescription": "Do you want to transfer the card of {{name}} to the new owner? The buyer must have the app to receive the card with full history.",
-    "buyerEmail": "Buyer email",
-    "buyerEmailPlaceholder": "buyer@example.com",
-    "buyerFound": "User found - can receive the card",
-    "buyerNotFound": "User not found - does not have the app",
-    "buyerRequired": "Please enter the buyer's email",
-    "buyerMustHaveApp": "The buyer must have the app to receive the card",
-    "transferMessage": "Message (optional)",
-    "transferMessagePlaceholder": "Message for the buyer...",
-    "skipTransfer": "No, finish without sending",
-    "sendCard": "Send the card",
-    "sending": "Sending...",
-    "transferSuccess": "The card has been sent to the buyer",
-    "transferError": "Error sending",
-    "defaultTransferMessage": "Card of {{name}} following the sale"
   },
   "archiveDialog": {
     "trigger": "Archive",
@@ -1647,4 +1628,33 @@
     "signInButton": "Sign in",
     "trialEndsOn": "Your free Premium trial ends on {{date}}",
     "backToApp": "Back to the app"
-  }}
+  },
+  "reptiles": {
+    "viewAll": "View all reptiles"
+  },
+  "forSale": {
+    "title": "Listing for sale"
+  },
+  "maintenance": {
+    "loggedAs": "Signed in as",
+    "title": "Maintenance in progress",
+    "description": "Our app is undergoing maintenance. We'll be back very soon !",
+    "working": "Work in progress..."
+  },
+  "support": {
+    "title": "Support & Contact",
+    "subtitle": "We're here to help",
+    "emailTitle": "Contact us by email",
+    "emailDescription": "For any questions, technical issues or suggestions for improvement :",
+    "responseTime": "Response time",
+    "responseTimeDescription": "We usually reply within 24 to 48 working hours.",
+    "faqTitle": "Frequently asked questions",
+    "faq1q": "How do I manage my subscription ?",
+    "faq1a": "Go to Settings > Subscription to manage or cancel your subscription.",
+    "faq2q": "How does NFC work ?",
+    "faq2a": "Hold your phone near an NFC tag to quickly identify a reptile using the app installed on iPhone or Android.",
+    "faq3q": "Is my data secure ?",
+    "faq3a": "Yes, all your data is encrypted and stored securely. See our privacy policy for more details.",
+    "allRightsReserved": "All rights reserved"
+  }
+}

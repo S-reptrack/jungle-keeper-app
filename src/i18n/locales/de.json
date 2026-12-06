@@ -22,7 +22,8 @@
     "email": "E-Mail",
     "signOut": "Abmelden",
     "signOutSuccess": "Erfolgreich abgemeldet",
-    "signOutError": "Fehler beim Abmelden"
+    "signOutError": "Fehler beim Abmelden",
+    "viewTerms": "Allgemeine Nutzungsbedingungen"
   },
   "common": {
     "appName": "S-reptrack",
@@ -43,7 +44,9 @@
     "close": "Schließen",
     "forSale": "Zu verkaufen",
     "never": "Nie",
-    "unknown": "Unbekannt"
+    "unknown": "Unbekannt",
+    "uploading": "Senden...",
+    "error": "Ein Fehler ist aufgetreten. Versuchen Sie es erneut."
   },
   "admin": {
     "dashboard": "Verwaltung",
@@ -178,7 +181,7 @@
       "hatchingAlerts": "Schlupf-Alarme"
     },
     "viewAll": "Alle ansehen",
-    "bornInCaptivity": "Born in captivity",
+    "bornInCaptivity": "In der Zucht geboren",
     "deceased": "Verstorben",
     "sold": "Verkauft",
     "transferred": "Übertragen",
@@ -212,7 +215,7 @@
     },
     "rabbits": {
       "title": "Kaninchen",
-      "baby": "Baby",
+      "baby": "Jungtier",
       "small": "Klein",
       "medium": "Mittel",
       "large": "Groß",
@@ -292,7 +295,9 @@
     "live": "Lebend",
     "dead": "Tot / Aufgetaut",
     "calcium": "Kalzium",
-    "vitamins": "Vitamine"
+    "vitamins": "Vitamine",
+    "refused": "Futter verweigert",
+    "refusedDescription": "Das Tier hat das Futter verweigert"
   },
   "validation": {
     "nameRequired": "Name ist erforderlich",
@@ -325,8 +330,8 @@
         "feedingRecords": "Fütterungsaufzeichnungen",
         "healthRecords": "Gesundheits- und Gewichtsaufzeichnungen",
         "images": "Fotos, die Sie hochladen",
-        "reproductionRecords": "Reproduction observations (mating, egg laying, hatching)",
-        "weightRecords": "Weight history of your animals"
+        "reproductionRecords": "Fortpflanzungsbeobachtungen (Paarungen, Eiablagen, Schlupf)",
+        "weightRecords": "Gewichtsverlauf Ihrer Tiere"
       }
     },
     "dataUsage": {
@@ -336,8 +341,8 @@
         "service": "Unsere Dienste bereitzustellen und zu verbessern",
         "management": "Ihnen die Verwaltung Ihrer Reptilien zu ermöglichen",
         "improvements": "Die Benutzererfahrung zu verbessern",
-        "notifications": "Send you important notifications (upcoming hatchings, feeding reminders)",
-        "support": "Respond to your support requests"
+        "notifications": "Ihnen wichtige Benachrichtigungen senden (bevorstehender Schlupf, Fütterungserinnerungen)",
+        "support": "Ihre Supportanfragen beantworten"
       }
     },
     "dataSecurity": {
@@ -351,19 +356,19 @@
         "correction": "Korrektur oder Aktualisierung Ihrer Informationen",
         "deletion": "Beantragung der Löschung Ihres Kontos und Ihrer Daten",
         "export": "Export Ihrer Daten",
-        "opposition": "Right to object: object to the processing of your data",
-        "restriction": "Right to restriction: restrict the processing of your data"
+        "opposition": "Widerspruchsrecht : der Verarbeitung Ihrer Daten widersprechen",
+        "restriction": "Recht auf Einschränkung : die Verarbeitung Ihrer Daten einschränken"
       },
-      "intro": "Under GDPR, you have the following rights:",
-      "exercise": "To exercise these rights, go to Settings > Privacy and Data in the Application, or contact us at contact@s-reptrack.app"
+      "intro": "Gemäß der DSGVO haben Sie folgende Rechte :",
+      "exercise": "Um diese Rechte auszuüben, gehen Sie in der App zu Einstellungen > Datenschutz und Daten, oder kontaktieren Sie uns unter contact@s-reptrack.app"
     },
     "dataSharing": {
       "title": "Datenweitergabe",
       "content": "Wir verkaufen oder teilen Ihre persönlichen Daten nicht mit Dritten. Ihre Daten bleiben privat und sind nur für Sie zugänglich.",
       "items": {
-        "legal": "Competent authorities if required by law",
-        "hosting": "Our hosting provider (secure cloud infrastructure) for data storage",
-        "payment": "Our payment provider (Stripe) for subscription processing"
+        "legal": "Die zuständigen Behörden, sofern gesetzlich vorgeschrieben",
+        "hosting": "Unser Hosting-Anbieter (sichere Cloud-Infrastruktur) zur Datenspeicherung",
+        "payment": "Unser Zahlungsdienstleister (Stripe) zur Abwicklung von Abonnements - es werden nur die erforderlichen Rechnungsdaten übermittelt"
       }
     },
     "contact": {
@@ -381,41 +386,41 @@
       }
     },
     "legalBasis": {
-      "intro": "We process your personal data on the following legal bases:",
+      "intro": "Wir verarbeiten Ihre personenbezogenen Daten auf folgenden Rechtsgrundlagen :",
       "items": {
-        "legitimate": "Our legitimate interest in improving our services and ensuring the security of the Application",
-        "contract": "Performance of the service contract when you use our Application",
-        "consent": "Your explicit consent when creating your account"
+        "legitimate": "Unser berechtigtes Interesse, unsere Dienste zu verbessern und die Sicherheit der App zu gewährleisten",
+        "contract": "Die Erfüllung des Dienstleistungsvertrags bei der Nutzung unserer App",
+        "consent": "Ihre ausdrückliche Einwilligung bei der Erstellung Ihres Kontos"
       },
-      "title": "Legal Basis for Processing"
+      "title": "Rechtsgrundlage der Verarbeitung"
     },
     "minors": {
-      "title": "Protection of Minors",
-      "content": "The Application is not intended for children under 16. We do not knowingly collect personal data from minors."
+      "title": "Schutz Minderjähriger",
+      "content": "Die App richtet sich nicht an Kinder unter 16 Jahren. Wir erheben wissentlich keine personenbezogenen Daten von Minderjährigen. Wenn Sie als Elternteil oder Erziehungsberechtigter feststellen, dass Ihr Kind uns Daten übermittelt hat, kontaktieren Sie uns, damit wir diese löschen können."
     },
     "international": {
-      "content": "Your data is hosted in the European Union. In case of transfer to third countries, appropriate safeguards are in place in accordance with GDPR.",
-      "title": "International Transfers"
+      "content": "Ihre Daten werden in der Europäischen Union gehostet. Bei einer Übermittlung in Drittländer werden geeignete Garantien gemäß der DSGVO gewährleistet (Standardvertragsklauseln, Angemessenheitsbeschluss).",
+      "title": "Internationale Datenübermittlungen"
     },
     "authority": {
-      "content": "If you believe that the processing of your personal data violates GDPR, you have the right to lodge a complaint with CNIL: www.cnil.fr",
-      "title": "Supervisory Authority"
+      "content": "Wenn Sie der Ansicht sind, dass die Verarbeitung Ihrer personenbezogenen Daten gegen die DSGVO verstößt, haben Sie das Recht, bei der CNIL (französische Datenschutzbehörde) Beschwerde einzulegen : www.cnil.fr",
+      "title": "Aufsichtsbehörde"
     },
     "changes": {
-      "title": "Policy Changes",
-      "content": "We reserve the right to modify this privacy policy at any time. In case of substantial changes, you will be notified through the Application."
+      "title": "Änderungen der Datenschutzerklärung",
+      "content": "Wir behalten uns das Recht vor, diese Datenschutzerklärung jederzeit zu ändern. Bei wesentlichen Änderungen werden Sie über die App informiert. Das Datum der letzten Aktualisierung steht am Ende dieser Seite."
     },
     "dataRetention": {
-      "content": "Your personal data is retained as long as your account is active. If you delete your account, all data will be permanently erased within 30 days.",
-      "title": "Data Retention"
+      "content": "Ihre personenbezogenen Daten werden gespeichert, solange Ihr Konto aktiv ist. Wenn Sie Ihr Konto löschen, werden alle Ihre Daten innerhalb von höchstens 30 Tagen endgültig von unseren Servern gelöscht. Rechnungsdaten zu Abonnements können gemäß den französischen gesetzlichen Aufbewahrungspflichten für Buchhaltungsunterlagen bis zu 10 Jahre aufbewahrt werden.",
+      "title": "Speicherdauer"
     },
     "dataController": {
-      "content": "The data controller is F.M. BERTIN, sole proprietor registered in France, operating the S-reptrack application. Email: contact@s-reptrack.app | Website: https://s-reptrack.app",
-      "title": "Data Controller"
+      "content": "Verantwortlich für die Verarbeitung personenbezogener Daten ist F.M. BERTIN, in Frankreich registrierter Einzelunternehmer und Betreiber der App S-reptrack. E-Mail : contact@s-reptrack.app | Website : https://s-reptrack.app",
+      "title": "Verantwortlicher für die Datenverarbeitung"
     },
     "cookies": {
-      "content": "The Application uses your browser's local storage to remember your preferences (language, theme, GDPR consent). We do not use advertising tracking cookies.",
-      "title": "Cookies and Local Storage"
+      "content": "Die App nutzt den lokalen Speicher Ihres Browsers, um Ihre Einstellungen zu speichern (Sprache, Design, DSGVO-Einwilligung). Wir verwenden weder Werbe-Tracking-Cookies noch Analysetools von Drittanbietern, die Ihre personenbezogenen Daten erheben würden.",
+      "title": "Cookies und lokaler Speicher"
     }
   },
   "install": {
@@ -426,34 +431,34 @@
       "instruction": "Verwenden Sie das ⋮-Menü und dann 'Zum Startbildschirm hinzufügen'.",
       "installNow": "Jetzt installieren",
       "installNotReady": "Schaltfläche wird aktiviert, wenn Installation möglich ist",
-      "requirement": "Required browser: Google Chrome",
-      "tip": "If the button doesn't activate, use the manual steps above",
-      "step2": "Tap the ⋮ menu (3 vertical dots in top right)",
-      "step1": "Open Chrome and go to s-reptrack.app",
-      "step3": "Tap 'Install app' or 'Add to Home screen'",
-      "step4": "Confirm by tapping 'Install'",
-      "done": "The S-reptrack icon appears on your home screen!",
-      "subtitle": "Follow these simple steps"
+      "requirement": "Erforderlicher Browser : Google Chrome",
+      "tip": "Wenn sich die Schaltfläche nicht aktivieren lässt, befolgen Sie die manuellen Schritte oben",
+      "step2": "Tippen Sie auf das Menü ⋮ (3 senkrechte Punkte oben rechts)",
+      "step1": "Öffnen Sie Chrome und rufen Sie s-reptrack.app auf",
+      "step3": "Tippen Sie auf « App installieren » oder « Zum Startbildschirm hinzufügen »",
+      "step4": "Bestätigen Sie mit « Installieren »",
+      "done": "Das S-reptrack-Symbol erscheint auf Ihrem Startbildschirm !",
+      "subtitle": "Befolgen Sie diese einfachen Schritte"
     },
     "ios": {
       "title": "iPhone (Safari)",
       "instruction": "Tippen Sie auf die Schaltfläche 'Teilen' und dann auf 'Zum Home-Bildschirm'. Die obige Schaltfläche ist auf iOS nicht verfügbar.",
-      "step1": "Open Safari and go to s-reptrack.app",
-      "warning": "Installation does NOT work with Chrome, Firefox or other browsers on iOS",
-      "important": "Don't confuse with 'S-reptrack app' that sometimes appears in the menu - this option doesn't work. Only use 'Add to Home Screen'.",
-      "step5": "Tap 'Add' in the top right",
-      "subtitle": "Safari is required",
-      "step3": "Scroll down in the menu",
-      "step4": "Tap 'Add to Home Screen'",
-      "requirement": "Required browser: Safari only (Chrome doesn't work)",
-      "step2": "Tap the Share icon (square with arrow pointing up)",
-      "done": "The S-reptrack icon appears on your home screen!"
+      "step1": "Öffnen Sie Safari und rufen Sie s-reptrack.app auf",
+      "warning": "Die Installation funktioniert unter iOS NICHT mit Chrome, Firefox oder anderen Browsern",
+      "important": "Nicht mit « S-reptrack app » verwechseln, das manchmal im Menü erscheint - diese Option funktioniert nicht. Verwenden Sie nur « Zum Home-Bildschirm ».",
+      "step5": "Tippen Sie oben rechts auf « Hinzufügen »",
+      "subtitle": "Safari ist erforderlich",
+      "step3": "Scrollen Sie im Menü nach unten",
+      "step4": "Tippen Sie auf « Zum Home-Bildschirm »",
+      "requirement": "Erforderlicher Browser : nur Safari (Chrome funktioniert nicht)",
+      "step2": "Tippen Sie auf das Teilen-Symbol (Quadrat mit Pfeil nach oben)",
+      "done": "Das S-reptrack-Symbol erscheint auf Ihrem Home-Bildschirm !"
     },
-    "yourDevice": "Your device",
-    "showIos": "Show iPhone instructions",
-    "otherDevice": "Other device?",
-    "showAndroid": "Show Android instructions",
-    "detectingDevice": "Detecting your device..."
+    "yourDevice": "Ihr Gerät",
+    "showIos": "iPhone-Anleitung anzeigen",
+    "otherDevice": "Anderes Gerät ?",
+    "showAndroid": "Android-Anleitung anzeigen",
+    "detectingDevice": "Ihr Gerät wird erkannt..."
   },
   "transfer": {
     "title": "Tier übertragen",
@@ -482,18 +487,19 @@
     "acceptSuccess": "Übertragung akzeptiert",
     "rejectSuccess": "Übertragung abgelehnt",
     "cancelSuccess": "Übertragung abgebrochen",
-    "fetchError": "Error loading transfers",
-    "statusRejected": "Rejected",
-    "statusPending": "Pending",
-    "cancelError": "Error cancelling transfer",
-    "readOnlyAccess": "You are viewing an animal you have transferred. You can only view information, not modify it.",
-    "rejectError": "Error rejecting transfer",
-    "statusCancelled": "Cancelled",
-    "pageTitle": "Animal Transfers",
-    "transferAnimal": "Transfer",
-    "acceptError": "Error accepting transfer",
-    "transferred": "Transferred",
-    "statusAccepted": "Accepted"
+    "fetchError": "Fehler beim Laden der Übertragungen",
+    "statusRejected": "Abgelehnt",
+    "statusPending": "Ausstehend",
+    "cancelError": "Fehler beim Abbrechen",
+    "readOnlyAccess": "Sie sehen ein Tier, das Sie übertragen haben. Sie können die Informationen nur ansehen, nicht bearbeiten.",
+    "rejectError": "Fehler beim Ablehnen",
+    "statusCancelled": "Abgebrochen",
+    "pageTitle": "Tierübertragungen",
+    "transferAnimal": "Übertragen",
+    "acceptError": "Fehler beim Annehmen",
+    "transferred": "Übertragen",
+    "statusAccepted": "Angenommen",
+    "unknownSender": "Unbekannter Absender"
   },
   "landing": {
     "login": "Anmelden",
@@ -509,8 +515,8 @@
     "fedAgo": "Vor {{days}} Tagen gefüttert",
     "featuresTitle": "Alles was Sie brauchen",
     "featuresDescription": "Leistungsstarke Funktionen zur effizienten Verwaltung Ihrer Zucht, von jedem Gerät aus zugänglich.",
-    "featureQrTitle": "NFC Identification",
-    "featureQrDescription": "Scan NFC tags to instantly identify each animal in your collection.",
+    "featureQrTitle": "NFC-Identifikation",
+    "featureQrDescription": "Scannen Sie Ihre NFC-Tags, um jedes Tier in Ihrem Bestand sofort zu identifizieren.",
     "featureNfcTitle": "NFC-Scanner",
     "featureNfcDescription": "Scannen Sie NFC-Tags für sofortigen Zugriff auf Ihre Reptilienprofile.",
     "nfcIosNote": "(Nicht kompatibel mit iOS/Apple)",
@@ -551,7 +557,7 @@
     "quickSignupBadge": "Express-Anmeldung",
     "quickSignupTitle": "Mit einem Scan anmelden",
     "quickSignupDescription": "Visit our website to sign up and start managing your breeding.",
-    "quickSignupStep1": "Visit s-reptrack.app on your phone",
+    "quickSignupStep1": "Besuchen Sie s-reptrack.app auf Ihrem Smartphone",
     "quickSignupStep2": "Erstellen Sie Ihr Konto in Sekunden",
     "quickSignupStep3": "Beginnen Sie mit dem Hinzufügen Ihrer Reptilien",
     "scanToSignup": "Zum Anmelden scannen",
@@ -563,7 +569,7 @@
     "compareFeeding": "Fütterungsverfolgung",
     "compareWeight": "Aktuelles Gewicht",
     "compareWeightHistory": "Gewichtsverlauf",
-    "compareQR": "NFC Scanner",
+    "compareQR": "NFC-Scanner",
     "compareProfilePhoto": "Profilfoto",
     "comparePhotoHistory": "Fotoverlauf",
     "compareShedding": "Häutung & Kot-Tracking",
@@ -576,7 +582,13 @@
     "compareSale": "Zum Verkauf anbieten",
     "compareMorphCalculator": "Genetik-Rechner",
     "legalNotice": "Impressum",
-    "termsOfService": "AGB"
+    "termsOfService": "AGB",
+    "supportEyebrow": "Bleiben wir in Kontakt",
+    "supportTitle": "Eine Frage ? Sprechen wir darüber.",
+    "supportDescription": "Brauchen Sie Hilfe mit S-reptrack oder möchten Sie einen Vorschlag teilen ? Schreiben Sie uns, wir hören Ihnen zu.",
+    "supportEmail": "Kontakt per E-Mail",
+    "supportWrite": "Kontakt aufnehmen",
+    "compareNFC": "NFC scannen"
   },
   "species": {
     "python-molurus-bivittatus": "Burma-Python",
@@ -743,13 +755,13 @@
     "description": "Installieren Sie S-reptrack für ein besseres Erlebnis",
     "install": "Installieren",
     "iosInstructions": "Tippen Sie auf das Teilen-Symbol und dann auf \"Zum Home-Bildschirm\"",
-    "later": "Later",
-    "howToInstall": "How to install",
-    "iosStep2": "Scroll and tap 'Add to Home Screen'",
-    "iosStep1": "Tap the Share button",
-    "iosStep3": "Tap 'Add' in the top right",
-    "notNow": "Not now",
-    "iosTitle": "Install on iPhone/iPad"
+    "later": "Später",
+    "howToInstall": "Installationsanleitung",
+    "iosStep2": "Scrollen Sie und tippen Sie auf « Zum Home-Bildschirm »",
+    "iosStep1": "Tippen Sie auf die Teilen-Schaltfläche",
+    "iosStep3": "Tippen Sie oben rechts auf « Hinzufügen »",
+    "notNow": "Nicht jetzt",
+    "iosTitle": "Installation auf iPhone/iPad"
   },
   "shedding": {
     "title": "Häutungsverlauf",
@@ -784,7 +796,7 @@
     "normal": "Normal",
     "liquid": "Flüssig",
     "hard": "Hart",
-    "abnormal": "Abnormal",
+    "abnormal": "Auffällig",
     "notes": "Notizen (optional)",
     "notesPlaceholder": "z.B. Weiße Urate, normale Konsistenz...",
     "saving": "Speichern...",
@@ -803,179 +815,180 @@
   "terms": {
     "appStore": {
       "items": {
-        "claims": "F.M. BERTIN, not Apple, is responsible for any claims related to the Application, including: (i) product liability claims; (ii) any claim of legal or regulatory non-compliance; (iii) claims under consumer protection or privacy legislation.",
-        "compliance": "You represent and warrant that (i) you are not located in a country subject to a U.S. Government embargo or designated as a 'terrorist supporting' country; and (ii) you are not listed on any U.S. Government restricted parties list.",
-        "ip": "In the event of a third-party claim that the Application infringes intellectual property rights, F.M. BERTIN, not Apple, is solely responsible for investigation, defense, settlement, and resolution.",
-        "warranty": "In the event of any failure of the Application to conform to any applicable warranty, you may notify Apple, which will refund the purchase price. To the maximum extent permitted by applicable law, Apple has no other warranty obligation. Any other claims related to non-conformity are the sole responsibility of F.M. BERTIN.",
-        "beneficiary": "You acknowledge and agree that Apple and its subsidiaries are third-party beneficiaries of these Terms. Upon your acceptance, Apple will have the right to enforce these Terms against you as a third-party beneficiary.",
-        "thirdParty": "You must comply with applicable third-party terms when using the Application.",
-        "agreement": "These Terms constitute an agreement between you and F.M. BERTIN (the publisher), not with Apple Inc. Apple is not a party to this agreement.",
-        "maintenance": "F.M. BERTIN is solely responsible for providing maintenance and support services. Apple has no obligation to provide any maintenance or support services.",
-        "license": "The license granted is a non-transferable license limited to use of the Application on any Apple-branded device you own or control, in accordance with the Apple Media Services Terms and Conditions."
+        "claims": "F.M. BERTIN, nicht Apple, ist für alle Ansprüche im Zusammenhang mit der App verantwortlich, einschließlich : (i) Produkthaftungsansprüchen ; (ii) Ansprüchen wegen Nichteinhaltung gesetzlicher oder behördlicher Vorschriften ; (iii) Ansprüchen aus dem Verbraucher- oder Datenschutzrecht.",
+        "compliance": "Sie erklären und garantieren, dass (i) Sie sich nicht in einem Land befinden, das einem Embargo der US-Regierung unterliegt oder als « den Terrorismus unterstützend » eingestuft ist ; und (ii) Sie auf keiner Liste verbotener oder eingeschränkter Parteien der US-Regierung stehen.",
+        "ip": "Macht ein Dritter geltend, dass die App seine geistigen Eigentumsrechte verletzt, ist allein F.M. BERTIN, nicht Apple, für die Untersuchung, Verteidigung, Beilegung und Erledigung dieses Anspruchs verantwortlich.",
+        "warranty": "Entspricht die App einer geltenden Gewährleistung nicht, können Sie Apple benachrichtigen, und Apple erstattet Ihnen den Kaufpreis. Soweit gesetzlich zulässig, hat Apple keine weiteren Gewährleistungspflichten. Für alle weiteren Ansprüche aufgrund einer Nichtkonformität ist allein F.M. BERTIN verantwortlich.",
+        "beneficiary": "Sie erkennen an und stimmen zu, dass Apple und seine Tochtergesellschaften Drittbegünstigte dieser Nutzungsbedingungen sind. Mit Ihrer Zustimmung zu den Nutzungsbedingungen erhält Apple das Recht, diese Ihnen gegenüber als Drittbegünstigter durchzusetzen.",
+        "thirdParty": "Bei der Nutzung der App müssen Sie die geltenden Bedingungen von Drittanbietern einhalten.",
+        "agreement": "Diese Nutzungsbedingungen bilden eine Vereinbarung zwischen Ihnen und F.M. BERTIN (dem Herausgeber), nicht mit Apple Inc. Apple ist nicht Vertragspartei.",
+        "maintenance": "F.M. BERTIN ist allein für die Bereitstellung von Wartung und technischem Support verantwortlich. Apple ist nicht verpflichtet, Wartungs- oder Supportleistungen zu erbringen.",
+        "license": "Die gewährte Lizenz ist nicht übertragbar und auf die Nutzung der App auf Apple-Geräten beschränkt, die Sie besitzen oder kontrollieren, gemäß den Nutzungsbedingungen der Apple Media Services."
       },
-      "title": "App Store (Apple) Provisions",
-      "intro": "If you downloaded the Application from Apple's App Store, the following provisions apply:"
+      "title": "Bestimmungen zum App Store (Apple)",
+      "intro": "Wenn Sie die App über den App Store von Apple heruntergeladen haben, gelten folgende Bestimmungen :"
     },
     "intellectual": {
-      "title": "Intellectual Property",
-      "content": "The Application, its source code, design, features and content are the exclusive property of the publisher and are protected by French and international intellectual property laws. Any unauthorized reproduction, modification or use is strictly prohibited."
+      "title": "Geistiges Eigentum",
+      "content": "Die App, ihr Quellcode, ihr Design, ihre Funktionen und ihre Inhalte sind ausschließliches Eigentum des Herausgebers und durch französische und internationale Gesetze zum geistigen Eigentum geschützt. Jede unbefugte Vervielfältigung, Änderung oder Nutzung ist strengstens untersagt."
     },
     "subscription": {
-      "title": "Subscription and Pricing",
+      "title": "Abonnement und Preise",
       "items": {
-        "cancel": "The subscription can be cancelled at any time from Settings. Premium access remains active until the end of the paid period",
-        "payment": "Payments are processed securely by our payment provider",
-        "premium": "Premium version: unlimited number of reptiles (€5.99/month or €49.99/year)",
-        "free": "Free version: access to all features for up to 5 reptiles"
+        "cancel": "Das Abonnement kann jederzeit in den Einstellungen gekündigt werden. Der Premium-Zugang bleibt bis zum Ende des bezahlten Zeitraums aktiv",
+        "payment": "Zahlungen werden sicher über unseren Zahlungsdienstleister abgewickelt",
+        "premium": "Premium-Version : unbegrenzte Anzahl an Reptilien (5,99€/Monat oder 49,99€/Jahr)",
+        "free": "Kostenlose Version : Zugriff auf alle Funktionen für maximal 5 Reptilien"
       },
-      "intro": "The Application offers a free and a premium plan:"
+      "intro": "Die App bietet einen kostenlosen und einen Premium-Tarif :"
     },
     "access": {
-      "title": "Access to the Service",
+      "title": "Zugang zum Dienst",
       "items": {
-        "accurate": "Provide accurate information during registration",
-        "security": "Maintain the confidentiality of login credentials",
-        "email": "Have a valid email address",
-        "age": "Be at least 16 years old (or have parental authorization)"
+        "accurate": "Bei der Registrierung korrekte Angaben machen",
+        "security": "Die Zugangsdaten vertraulich behandeln",
+        "email": "Über eine gültige E-Mail-Adresse verfügen",
+        "age": "Mindestens 16 Jahre alt sein (oder die Zustimmung der Eltern haben)"
       },
-      "intro": "To use the Application, the User must:"
+      "intro": "Um die App zu nutzen, muss der Nutzer :"
     },
     "obligations": {
-      "title": "User Obligations",
+      "title": "Pflichten des Nutzers",
       "items": {
-        "respect": "Respect the intellectual property rights of the publisher",
-        "accurate": "Provide accurate information and keep it up to date",
-        "noAbuse": "Not attempt to circumvent security measures or Service limitations",
-        "legal": "Use the Application in accordance with applicable laws",
-        "noHarm": "Not use the Application for illegal activities, including trafficking of protected species"
+        "respect": "Die geistigen Eigentumsrechte des Herausgebers respektieren",
+        "accurate": "Korrekte Angaben machen und diese aktuell halten",
+        "noAbuse": "Nicht versuchen, Sicherheitsmaßnahmen oder Beschränkungen des Dienstes zu umgehen",
+        "legal": "Die App gemäß den geltenden Gesetzen nutzen",
+        "noHarm": "Die App nicht für illegale Aktivitäten nutzen, insbesondere nicht für den Handel mit geschützten Arten"
       },
-      "intro": "The User agrees to:"
+      "intro": "Der Nutzer verpflichtet sich :"
     },
     "liability": {
-      "title": "Limitation of Liability",
+      "title": "Haftungsbeschränkung",
       "items": {
-        "data": "Data loss resulting from circumstances beyond its control",
-        "indirect": "Indirect damages resulting from the use of the Application",
-        "thirdParty": "Content of third-party sites accessible via links from the Application",
-        "availability": "Service interruptions, bugs, or technical malfunctions"
+        "data": "Für Datenverluste durch Umstände außerhalb seines Einflussbereichs",
+        "indirect": "Für indirekte Schäden durch die Nutzung der App",
+        "thirdParty": "Für Inhalte von Websites Dritter, die über Links in der App erreichbar sind",
+        "availability": "Für Dienstunterbrechungen, Fehler oder technische Störungen"
       },
-      "intro": "The publisher cannot be held liable for:"
+      "intro": "Der Herausgeber haftet nicht :"
     },
     "services": {
-      "intro": "The Application offers the following features:",
+      "intro": "Die App bietet folgende Funktionen :",
       "items": {
-        "health": "Health tracking and veterinary history",
-        "reproduction": "Reproduction tracking (mating, egg laying, hatching)",
-        "feeding": "Feeding recording and scheduling",
-        "transfer": "Animal transfer between users",
-        "tracking": "Reptile management and tracking (information, photos, weight)",
-        "nfc": "NFC tag identification"
+        "health": "Gesundheitsüberwachung und tierärztliche Vorgeschichte",
+        "reproduction": "Fortpflanzungsdokumentation (Paarungen, Eiablagen, Schlupf)",
+        "feeding": "Erfassung und Planung von Fütterungen",
+        "transfer": "Übertragung von Tieren zwischen Nutzern",
+        "tracking": "Verwaltung und Dokumentation von Reptilien (Informationen, Fotos, Gewicht)",
+        "nfc": "Identifikation über NFC-Tags"
       },
-      "title": "Description of Services"
+      "title": "Beschreibung der Dienste"
     },
     "contact": {
-      "publisher": "Publisher",
+      "publisher": "Herausgeber",
       "website": "Website",
       "title": "Contact",
-      "emailLabel": "Email",
-      "content": "For any questions, complaints or requests regarding these Terms or the Application, you can contact us:"
+      "emailLabel": "E-Mail",
+      "content": "Bei Fragen, Beschwerden oder Anliegen zu diesen Nutzungsbedingungen oder zur App können Sie uns kontaktieren :"
     },
     "termination": {
-      "title": "Termination",
-      "content": "The publisher reserves the right to suspend or delete any account in case of violation of these Terms, without notice or compensation. The User may delete their account at any time from the Application settings."
+      "title": "Kündigung",
+      "content": "Der Herausgeber behält sich das Recht vor, bei Verstößen gegen diese Nutzungsbedingungen jedes Konto ohne Vorankündigung oder Entschädigung zu sperren oder zu löschen. Der Nutzer kann sein Konto jederzeit in den Einstellungen der App löschen."
     },
     "definitions": {
       "service": "Service",
-      "serviceDef": "All features offered by the Application",
-      "content": "User Content",
-      "user": "User",
-      "contentDef": "Any information, data, text or image submitted by the User",
-      "title": "Definitions",
-      "appDef": "The S-reptrack progressive web application accessible at s-reptrack.app",
+      "serviceDef": "Alle von der App angebotenen Funktionen",
+      "content": "Nutzerinhalte",
+      "user": "Nutzer",
+      "contentDef": "Alle vom Nutzer übermittelten Informationen, Daten, Texte oder Bilder",
+      "title": "Definitionen",
+      "appDef": "Die progressive Web-App S-reptrack, erreichbar unter s-reptrack.app",
       "app": "Application",
-      "userDef": "Any individual or legal entity using the Application"
+      "userDef": "Jede natürliche oder juristische Person, die die App nutzt"
     },
     "userContent": {
-      "content": "The User retains ownership of their data and content. By using the Application, the User grants the publisher a limited license to store, display and process this content solely for the purpose of providing the Service.",
-      "title": "User Content"
+      "content": "Der Nutzer behält das Eigentum an seinen Daten und Inhalten. Mit der Nutzung der App gewährt der Nutzer dem Herausgeber eine beschränkte Lizenz, diese Inhalte ausschließlich zur Bereitstellung des Dienstes zu speichern, anzuzeigen und zu verarbeiten. Der Herausgeber verpflichtet sich, diese Inhalte nicht für andere Zwecke zu verwenden.",
+      "title": "Nutzerinhalte"
     },
     "object": {
-      "title": "Purpose",
-      "content": "The S-reptrack Application is a reptile breeding management platform enabling tracking of animals, their feeding, health, and reproduction. These Terms define the conditions of access and use of the Application."
+      "title": "Gegenstand",
+      "content": "Die App S-reptrack ist eine Plattform zur Verwaltung der Reptilienzucht, mit der Tiere sowie ihre Fütterung, Gesundheit und Fortpflanzung dokumentiert werden können. Diese Nutzungsbedingungen legen die Bedingungen für den Zugang zur App und ihre Nutzung fest."
     },
     "modifications": {
-      "content": "The publisher reserves the right to modify these Terms at any time. Users will be informed of substantial changes. Continued use of the Application after modification constitutes acceptance of the new Terms.",
-      "title": "Modifications"
+      "content": "Der Herausgeber behält sich das Recht vor, diese Nutzungsbedingungen jederzeit zu ändern. Nutzer werden über wesentliche Änderungen informiert. Die weitere Nutzung der App nach einer Änderung gilt als Zustimmung zu den neuen Nutzungsbedingungen.",
+      "title": "Änderung der Nutzungsbedingungen"
     },
     "law": {
-      "content": "These Terms are governed by French law. In case of dispute, and after failure of any amicable resolution attempt, French courts shall have exclusive jurisdiction.",
-      "title": "Applicable Law and Jurisdiction"
+      "content": "Diese Nutzungsbedingungen unterliegen französischem Recht. Bei Streitigkeiten über ihre Auslegung oder Erfüllung sind nach dem Scheitern aller Versuche einer gütlichen Einigung ausschließlich die französischen Gerichte zuständig.",
+      "title": "Anwendbares Recht und Gerichtsstand"
     },
-    "lastUpdated": "Last updated",
+    "lastUpdated": "Zuletzt aktualisiert",
     "preamble": {
-      "content": "These Terms of Use govern the use of the S-reptrack application. By accessing the application and creating an account, you unconditionally accept these Terms. If you do not agree, please do not use the application.",
-      "title": "Preamble"
+      "content": "Diese Nutzungsbedingungen regeln die Nutzung der App S-reptrack. Mit dem Zugriff auf die App und der Erstellung eines Kontos akzeptieren Sie diese Nutzungsbedingungen vorbehaltlos. Wenn Sie diesen Bedingungen nicht zustimmen, nutzen Sie die App bitte nicht.",
+      "title": "Präambel"
     },
     "autoRenewal": {
-      "content": "Premium subscriptions (monthly at €5.99/month and annual at €49.99/year) automatically renew at the end of each period unless cancelled at least 24 hours before the end of the current period. On iOS, renewal is managed by Apple through your Apple account settings. On other platforms, payment is managed by Stripe. You can cancel at any time from the Application settings or your device settings.",
-      "title": "Subscription Auto-Renewal"
+      "content": "Premium-Abonnements (monatlich für 5,99€/Monat und jährlich für 49,99€/Jahr) verlängern sich automatisch am Ende jedes Zeitraums, sofern sie nicht mindestens 24 Stunden vor Ablauf des aktuellen Zeitraums gekündigt werden. Unter iOS wird die Verlängerung von Apple über die Einstellungen Ihres Apple-Kontos verwaltet. Auf anderen Plattformen wird die Zahlung über Stripe abgewickelt. Sie können jederzeit in den Einstellungen der App oder Ihres Geräts kündigen.",
+      "title": "Automatische Verlängerung von Abonnements"
     },
-    "title": "Terms of Use"
+    "title": "Nutzungsbedingungen"
   },
   "subscription": {
     "restoreNone": "Keine Einkäufe zum Wiederherstellen",
     "restoreError": "Fehler beim Wiederherstellen der Einkäufe",
     "iapNotAvailable": "In-App-Käufe sind nicht verfügbar. Bitte starten Sie die App neu.",
     "productNotFound": "Produkt nicht gefunden. Bitte später erneut versuchen.",
-    "restorePurchases": "Restore my purchases",
-    "expiresOn": "Expires on",
-    "yearlySavings": "Save 30%!",
-    "reptilesUsed": "{{count}}/5 reptiles used",
-    "feature1": "Unlimited reptiles",
-    "currentPlanBadge": "Your plan",
-    "title": "Subscription",
-    "freeTitle": "Free",
-    "manageSubscription": "Manage my subscription",
-    "privacyLink": "Privacy Policy",
-    "bestValue": "Best value",
-    "checkoutError": "Error creating payment",
-    "nfcNote": "⚠️ NFC requires the native iOS or Android app.",
-    "freeFeature1": "Up to 5 reptiles",
-    "feature2": "Advanced reproduction tracking",
-    "monthlyPlan": "Monthly Subscription",
-    "appleTrialNote": "Any unused portion of a free trial period, if offered, will be forfeited when you purchase a subscription.",
-    "securePayment": "Secure payment. Cancel anytime.",
-    "limitReached": "5 reptile limit reached",
-    "monthlyTitle": "Monthly",
-    "appleRenewNote": "Your account will be charged for renewal within 24 hours prior to the end of the current period, at the same rate.",
-    "inactiveDescription": "Manage up to 5 reptiles for free. Upgrade to Premium for unlimited.",
-    "freeFeature2": "Reproduction tracking",
-    "restoreSuccess": "Purchases restored successfully",
-    "upgradeNow": "Upgrade to Premium",
-    "premiumActive": "Premium Active",
-    "currentPlan": "Your subscription",
-    "freeFeature3": "NFC Scanner",
-    "renewsOn": "Renews on",
-    "cancelledMessage": "Payment cancelled",
-    "yearlyTitle": "Yearly",
-    "termsLink": "Terms of Use",
-    "freePlan": "Free Version",
-    "appleChargeNote": "Payment will be charged to your iTunes account at confirmation of purchase.",
-    "subscriptionDetails": "Subscription details",
-    "subscribe": "Subscribe",
-    "manage": "Manage subscription",
-    "applePaymentNote": "Payment managed by Apple. Cancel anytime via Settings > Subscriptions.",
-    "portalError": "Error opening portal",
-    "freeDescription": "All features, up to 5 reptiles",
-    "perMonth": "month",
-    "feature3": "NFC Scanner",
-    "successMessage": "Subscription activated successfully!",
-    "autoRenewDisclosure": "Subscription automatically renews at the end of each period unless cancelled at least 24 hours before the end of the current period.",
-    "yearlyPlan": "Yearly Subscription",
-    "limitReachedDescription": "Upgrade to Premium to add unlimited reptiles.",
-    "perYear": "year",
-    "activeDescription": "You have access to all Premium features",
-    "appleCancelNote": "You can manage and cancel your subscriptions in your App Store account settings after purchase."
+    "restorePurchases": "Käufe wiederherstellen",
+    "expiresOn": "Läuft ab am",
+    "yearlySavings": "Sparen Sie 30 % !",
+    "reptilesUsed": "{{count}}/5 Reptilien genutzt",
+    "feature1": "Unbegrenzte Anzahl an Reptilien",
+    "currentPlanBadge": "Ihr Tarif",
+    "title": "Abonnement",
+    "freeTitle": "Kostenlos",
+    "manageSubscription": "Mein Abonnement verwalten",
+    "privacyLink": "Datenschutzerklärung",
+    "bestValue": "Bester Preis",
+    "checkoutError": "Fehler beim Erstellen der Zahlung",
+    "nfcNote": "⚠️ NFC erfordert die native iOS- oder Android-App.",
+    "freeFeature1": "Bis zu 5 Reptilien",
+    "feature2": "Erweiterte Fortpflanzungsdokumentation",
+    "monthlyPlan": "Monatsabonnement",
+    "appleTrialNote": "Ein gegebenenfalls ungenutzter Teil eines kostenlosen Testzeitraums verfällt beim Kauf eines Abonnements.",
+    "securePayment": "Sichere Zahlung. Jederzeit kündbar.",
+    "limitReached": "Limit von 5 Reptilien erreicht",
+    "monthlyTitle": "Monatlich",
+    "appleRenewNote": "Ihr Konto wird innerhalb von 24 Stunden vor Ablauf des aktuellen Zeitraums zum gleichen Preis für die Verlängerung belastet.",
+    "inactiveDescription": "Verwalten Sie bis zu 5 Reptilien kostenlos. Wechseln Sie zu Premium für eine unbegrenzte Anzahl.",
+    "freeFeature2": "Fortpflanzungsdokumentation",
+    "restoreSuccess": "Käufe erfolgreich wiederhergestellt",
+    "upgradeNow": "Zu Premium wechseln",
+    "premiumActive": "Premium aktiv",
+    "currentPlan": "Ihr Abonnement",
+    "freeFeature3": "NFC-Scanner",
+    "renewsOn": "Verlängerung am",
+    "cancelledMessage": "Zahlung abgebrochen",
+    "yearlyTitle": "Jährlich",
+    "termsLink": "Nutzungsbedingungen",
+    "freePlan": "Kostenlose Version",
+    "appleChargeNote": "Die Zahlung wird Ihrem iTunes-Konto bei der Kaufbestätigung belastet.",
+    "subscriptionDetails": "Abonnementdetails",
+    "subscribe": "Abonnieren",
+    "manage": "Abonnement verwalten",
+    "applePaymentNote": "Zahlung über Apple. Jederzeit unter Einstellungen > Abonnements kündbar.",
+    "portalError": "Fehler beim Öffnen des Portals",
+    "freeDescription": "Alle Funktionen, bis zu 5 Reptilien",
+    "perMonth": "Monat",
+    "feature3": "NFC-Scanner",
+    "successMessage": "Abonnement erfolgreich aktiviert !",
+    "autoRenewDisclosure": "Das Abonnement verlängert sich automatisch am Ende jedes Zeitraums, sofern es nicht mindestens 24 Stunden vor Ablauf des aktuellen Zeitraums gekündigt wird.",
+    "yearlyPlan": "Jahresabonnement",
+    "limitReachedDescription": "Wechseln Sie zu Premium, um unbegrenzt viele Reptilien hinzuzufügen.",
+    "perYear": "Jahr",
+    "activeDescription": "Sie haben Zugriff auf alle Premium-Funktionen",
+    "appleCancelNote": "Sie können Ihre Abonnements nach dem Kauf in den Einstellungen Ihres App Store-Kontos verwalten und kündigen.",
+    "preparingCheckout": "Zahlung wird vorbereitet..."
   },
   "marketplace": {
     "priceOnRequest": "Price on request",
@@ -1035,84 +1048,87 @@
   "legal": {
     "cookies": {
       "title": "Cookies",
-      "content": "The site uses your browser's local storage to remember your preferences (language, theme, consent). No advertising tracking cookies are used."
+      "content": "Die Website nutzt den lokalen Speicher Ihres Browsers, um Ihre Einstellungen zu speichern (Sprache, Design, Einwilligung). Es werden keine Werbe-Tracking-Cookies verwendet."
     },
     "editor": {
-      "statusValue": "Sole Proprietor (Micro-enterprise)",
+      "statusValue": "Einzelunternehmer (französisches Kleinstunternehmen)",
       "status": "Status",
-      "title": "Site Publisher",
-      "address": "Address",
+      "title": "Herausgeber der Website",
+      "address": "Adresse",
       "name": "Name",
       "email": "Email",
       "siret": "SIRET"
     },
-    "title": "Legal Notice",
+    "title": "Impressum",
     "hosting": {
-      "address": "Address",
+      "address": "Adresse",
       "name": "Name",
       "title": "Hosting",
       "website": "Website"
     },
     "intellectual": {
-      "content": "All content of the S-reptrack site (texts, images, graphics, logos, icons, sounds, software, etc.) is the exclusive property of the publisher. Any reproduction, distribution, modification, adaptation, retransmission or publication of these elements is strictly prohibited without the prior written consent of the publisher.",
-      "title": "Intellectual Property"
+      "content": "Sämtliche Inhalte der Website S-reptrack (Texte, Bilder, Grafiken, Logo, Symbole, Töne, Software, usw.) sind ausschließliches Eigentum des Herausgebers, mit Ausnahme von Marken, Logos oder Inhalten anderer Partnerunternehmen oder Urheber. Jede Vervielfältigung, Verbreitung, Änderung, Bearbeitung, Weiterübertragung oder Veröffentlichung dieser Elemente ist ohne vorherige schriftliche Zustimmung des Herausgebers strengstens untersagt.",
+      "title": "Geistiges Eigentum"
     },
     "law": {
-      "title": "Applicable Law",
-      "content": "These legal notices are governed by French law. In case of dispute, French courts shall have exclusive jurisdiction."
+      "title": "Anwendbares Recht",
+      "content": "Dieses Impressum unterliegt französischem Recht. Bei Streitigkeiten sind nach dem Scheitern aller Versuche einer gütlichen Einigung ausschließlich die französischen Gerichte zuständig."
     },
     "personalData": {
-      "link": "Privacy Policy",
-      "content": "For more information about the processing of your personal data, please consult our",
-      "title": "Personal Data"
+      "link": "Datenschutzerklärung",
+      "content": "Weitere Informationen zur Verarbeitung Ihrer personenbezogenen Daten finden Sie in unserer",
+      "title": "Personenbezogene Daten"
     },
     "liability": {
-      "content": "The publisher strives to provide accurate information. However, it cannot be held responsible for omissions, inaccuracies, or deficiencies in updates.",
-      "title": "Limitation of Liability"
+      "content": "Der Herausgeber bemüht sich, möglichst genaue Informationen bereitzustellen. Er haftet jedoch nicht für Auslassungen, Ungenauigkeiten oder Mängel bei der Aktualisierung, unabhängig davon, ob diese durch ihn selbst oder durch Partner verursacht wurden, die ihm diese Informationen zur Verfügung stellen. Der Nutzer ist allein für die Verwendung der auf der Website verfügbaren Informationen und Inhalte verantwortlich.",
+      "title": "Haftungsbeschränkung"
     },
-    "lastUpdated": "Last updated",
+    "lastUpdated": "Zuletzt aktualisiert",
     "director": {
-      "title": "Publication Director"
+      "title": "Verantwortlicher für die Veröffentlichung"
     }
   },
   "genealogy": {
-    "selectMother": "Select mother",
-    "addLink": "Add link",
-    "cannotBeSameAnimal": "An animal cannot be its own parent",
-    "addParentLink": "Add parental link",
-    "unknown": "Unknown",
-    "selectFather": "Select father",
-    "noLinks": "No genealogy links recorded.",
-    "childReptile": "Reptile (child)",
-    "title": "Genealogy",
-    "father": "Father",
-    "linkAdded": "Link added successfully",
+    "selectMother": "Mutter auswählen",
+    "addLink": "Verknüpfung hinzufügen",
+    "cannotBeSameAnimal": "Ein Tier kann nicht sein eigenes Elterntier sein",
+    "addParentLink": "Elternverknüpfung hinzufügen",
+    "unknown": "Unbekannt",
+    "selectFather": "Vater auswählen",
+    "noLinks": "Keine Abstammungsverknüpfungen erfasst.",
+    "childReptile": "Reptil (Nachkomme)",
+    "title": "Abstammung",
+    "father": "Vater",
+    "linkAdded": "Verknüpfung erfolgreich hinzugefügt",
     "parentReptile": "Parent",
-    "selectBoth": "Please select a child and a parent",
-    "description": "Family tree to track your animals' lineages.",
-    "selectChild": "Select reptile",
-    "addParentLinkDescription": "Define the parents of a reptile.",
-    "parentType": "Parent type",
-    "parentAlreadySet": "This parent type is already defined for this reptile",
-    "selectAtLeastOneParent": "Please select at least one parent (mother or father)",
-    "mother": "Mother",
-    "linkRemoved": "Link removed",
-    "selectParent": "Select parent"
+    "selectBoth": "Bitte wählen Sie einen Nachkommen und ein Elterntier aus",
+    "description": "Stammbaum zur Nachverfolgung der Zuchtlinien Ihrer Tiere.",
+    "selectChild": "Reptil auswählen",
+    "addParentLinkDescription": "Legen Sie die Eltern eines Reptils fest.",
+    "parentType": "Elternteil",
+    "parentAlreadySet": "Dieses Elternteil ist für dieses Reptil bereits festgelegt",
+    "selectAtLeastOneParent": "Bitte wählen Sie mindestens ein Elterntier aus (Mutter oder Vater)",
+    "mother": "Mutter",
+    "linkRemoved": "Verknüpfung entfernt",
+    "selectParent": "Elterntier auswählen"
   },
   "photoHistory": {
-    "photoAdded": "Photo added!",
-    "captionPlaceholder": "e.g. First shed",
-    "addPhotoDescription": "Add a photo to track evolution.",
-    "addPhoto": "Add a photo",
-    "premiumDescription": "Track your animals' evolution with a photo history.",
-    "caption": "Caption (optional)",
-    "selectFile": "Please select a file",
-    "upload": "Upload",
-    "noPhotos": "No photos in history.",
-    "title": "Photo History",
-    "photoDeleted": "Photo deleted",
-    "date": "Photo date",
-    "selectImage": "Select an image"
+    "photoAdded": "Foto hinzugefügt !",
+    "captionPlaceholder": "Z. B.: Erste Häutung",
+    "addPhotoDescription": "Fügen Sie ein Foto hinzu, um die Entwicklung zu verfolgen.",
+    "addPhoto": "Foto hinzufügen",
+    "premiumDescription": "Verfolgen Sie die Entwicklung Ihrer Tiere mit einem Fotoverlauf.",
+    "caption": "Bildunterschrift (optional)",
+    "selectFile": "Bitte wählen Sie eine Datei aus",
+    "upload": "Hochladen",
+    "noPhotos": "Keine Fotos im Verlauf.",
+    "title": "Fotoverlauf",
+    "photoDeleted": "Foto gelöscht",
+    "date": "Aufnahmedatum",
+    "selectImage": "Bild auswählen",
+    "uploadError": "Das Foto konnte nicht gespeichert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+    "deleteError": "Das Foto konnte nicht gelöscht werden. Versuchen Sie es erneut.",
+    "sessionExpired": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an, bevor Sie ein Foto hinzufügen."
   },
   "analytics": {
     "feedingsPerMonth": "Fütterungen pro Monat",
@@ -1128,7 +1144,7 @@
     "hatched": "Geschlüpft",
     "active": "Aktiv",
     "top10Species": "Die 10 häufigsten Arten",
-    "description": "Advanced statistics and detailed charts of your breeding.",
+    "description": "Erweiterte Statistiken und detaillierte Diagramme Ihrer Zucht.",
     "byCategory": "Nach Kategorie"
   },
   "nfc": {
@@ -1138,7 +1154,13 @@
   "premium": {
     "featureLockedDescription": "Diese Funktion ist Premium-Abonnenten vorbehalten.",
     "upgradeToPremium": "Premium upgraden",
-    "upgradeToAccess": "Auf Premium upgraden."
+    "upgradeToAccess": "Auf Premium upgraden.",
+    "forSaleDescription": "Verwalten Sie den Verkauf Ihrer Reptilien mit Premium.",
+    "weightHistoryLocked": "Der Gewichtsverlauf ist Premium-Abonnenten vorbehalten.",
+    "sheddingLocked": "Die Erfassung von Häutungen und Kotabsatz ist Premium-Abonnenten vorbehalten.",
+    "reproductionLocked": "Die Zuchterfassung ist Premium-Abonnenten vorbehalten.",
+    "healthLocked": "Die Gesundheitserfassung ist Premium-Abonnenten vorbehalten.",
+    "transferDescription": "Übertragen Sie Ihre Tiere mit Premium an andere Nutzer."
   },
   "morphCalculator": {
     "title": "Genetik-Rechner",
@@ -1179,7 +1201,9 @@
     "dominantFull": "Dominant",
     "snakes": "Schlangen",
     "lizards": "Eidechsen",
-    "turtles": "Schildkröten"
+    "turtles": "Schildkröten",
+    "superLethal": "Letale Superform",
+    "superLethalTooltip": "Die Superform (homozygot) dieses kodominanten Gens ist nicht lebensfähig. Vermeiden Sie die Verpaarung zweier phänotypischer Träger."
   },
   "healthDashboard": {
     "title": "Gesundheits-Dashboard",
@@ -1236,7 +1260,8 @@
     "feedingToGive": "Fütterung fällig",
     "feedingPlannedToday": "Fütterung heute geplant",
     "feedingOverdueNotif": "{{name}} hat eine Fütterung, die {{days}} Tag(e) überfällig ist!",
-    "feedingDueToday": "{{name}} muss heute gefüttert werden"
+    "feedingDueToday": "{{name}} muss heute gefüttert werden",
+    "noRecorded": "Keine Fütterung erfasst (gilt als heute fällig)"
   },
   "timeAgo": {
     "today": "Heute",
@@ -1284,6 +1309,360 @@
       "albumHint": "Die Fotos erscheinen auch im Album des Partners.",
       "withPartner": "mit {{name}}",
       "uploading": "Fotos werden hochgeladen…"
-    }
+    },
+    "addPartner": "Partner hinzufügen",
+    "matingObservedWith": "Paarung beobachtet mit",
+    "selectObservedPartner": "Beobachteten Partner auswählen",
+    "fertilizedEggs": "Befruchtete Eier",
+    "unfertilizedEggs": "Unbefruchtete Eier",
+    "slugs": "Wachseier",
+    "incubationDays": "Inkubationsdauer (Tage)",
+    "notificationBefore": "Benachrichtigung vor dem Schlupf (Tage)",
+    "liveBornCount": "Anzahl lebend geborener Jungtiere",
+    "stillbornCount": "Totgeborene Jungtiere (optional)",
+    "noPartners": "Keine potenziellen Partner gefunden. Fügen Sie ein Reptil derselben Art mit anderem Geschlecht hinzu.",
+    "observationDeleted": "Beobachtung gelöscht",
+    "deleteError": "Fehler beim Löschen",
+    "loadError": "Fehler beim Laden der Daten",
+    "addError": "Fehler beim Hinzufügen der Beobachtung",
+    "birth": "Lebendgeburt",
+    "expectedHatch": "Voraussichtlicher Schlupf :",
+    "daysRemaining": "{{count}} Tag verbleibend",
+    "daysRemainingPlural": "{{count}} Tage verbleibend",
+    "hatchingToday": "Schlupf heute !",
+    "hatchingPassed": "Schlupftermin verstrichen",
+    "closedOn": "Abgeschlossen am {{date}}",
+    "liveBorn": "Lebend geboren :",
+    "stillborn": "Totgeboren :",
+    "hatched": "Geschlüpft :",
+    "unhatched": "Nicht geschlüpft :",
+    "close": "Abschließen",
+    "birthOn": "Lebendgeburt am {{date}}",
+    "hatchingAlerts": "Schlupfbenachrichtigungen",
+    "oneHatchingSoon": "Ein Schlupf wird in Kürze erwartet",
+    "multipleHatchingSoon": "{{count}} Schlupfvorgänge werden in Kürze erwartet",
+    "partner": "Partner",
+    "expectedDate": "Voraussichtliches Datum",
+    "today": "Heute"
+  },
+  "deathTab": {
+    "title": "Als verstorben markieren",
+    "description": "Archivieren Sie {{name}} als verstorben. Die Informationen bleiben zur Rückverfolgbarkeit erhalten.",
+    "deathDate": "Todesdatum *",
+    "selectDate": "Datum auswählen",
+    "notes": "Notizen (optional)",
+    "notesPlaceholder": "Z. B.: Todesursache, Umstände...",
+    "submit": "Als verstorben markieren und archivieren",
+    "submitting": "Archivierung läuft...",
+    "selectDateError": "Bitte wählen Sie ein Datum aus",
+    "success": "{{name}} wurde als verstorben markiert und archiviert",
+    "error": "Fehler beim Archivieren"
+  },
+  "sellTab": {
+    "title": "Als verkauft markieren",
+    "description": "Erfassen Sie den Verkauf von {{name}}. Das Tier wird mit seinem vollständigen Verlauf archiviert.",
+    "saleDate": "Verkaufsdatum *",
+    "selectDate": "Datum auswählen",
+    "notes": "Notizen (optional)",
+    "notesPlaceholder": "Z. B.: Verkauft an Herrn Dupont, Zucht Python Passion...",
+    "saleDocument": "Verkaufsbeleg (optional)",
+    "takePhoto": "Foto aufnehmen",
+    "file": "Datei",
+    "unsupportedFormat": "Format nicht unterstützt. Bitte verwenden Sie eine PDF oder ein Bild.",
+    "photoError": "Fehler beim Fotografieren",
+    "dateRequired": "Bitte wählen Sie ein Datum aus",
+    "archiving": "Archivierung läuft...",
+    "submit": "Verkauf bestätigen und archivieren",
+    "success": "{{name}} wurde als verkauft markiert und archiviert",
+    "error": "Fehler beim Archivieren"
+  },
+  "soldTab": {
+    "title": "Als verkauft markieren",
+    "description": "Erfassen Sie den Verkauf von {{name}}. Das Tier wird mit seinem vollständigen Verlauf archiviert.",
+    "saleDate": "Verkaufsdatum *",
+    "selectDate": "Datum auswählen",
+    "notes": "Notizen (optional)",
+    "notesPlaceholder": "Z. B.: Verkauft an Herrn Dupont, Zucht Python Passion...",
+    "saleDocument": "Verkaufsbeleg (optional)",
+    "takePhoto": "Foto aufnehmen",
+    "file": "Datei",
+    "unsupportedFormat": "Format nicht unterstützt. Bitte verwenden Sie eine PDF oder ein Bild.",
+    "photoError": "Fehler beim Fotografieren",
+    "dateRequired": "Bitte wählen Sie ein Datum aus",
+    "archiving": "Archivierung läuft...",
+    "submit": "Verkauf bestätigen und archivieren",
+    "success": "{{name}} wurde als verkauft markiert und archiviert",
+    "error": "Fehler beim Archivieren",
+    "transferTitle": "Akte an den Käufer senden ?",
+    "transferDescription": "Möchten Sie die Akte von {{name}} an den neuen Besitzer übertragen ? Der Käufer benötigt die App, um die Akte mit dem vollständigen Verlauf zu erhalten.",
+    "buyerEmail": "E-Mail-Adresse des Käufers",
+    "buyerEmailPlaceholder": "kaeufer@example.com",
+    "buyerFound": "Nutzer gefunden - kann die Akte empfangen",
+    "buyerNotFound": "Nutzer nicht gefunden - besitzt die App nicht",
+    "buyerRequired": "Bitte geben Sie die E-Mail-Adresse des Käufers ein",
+    "buyerMustHaveApp": "Der Käufer benötigt die App, um die Akte zu empfangen",
+    "transferMessage": "Nachricht (optional)",
+    "transferMessagePlaceholder": "Nachricht an den Käufer...",
+    "skipTransfer": "Nein, ohne Senden abschließen",
+    "sendCard": "Akte senden",
+    "sending": "Senden...",
+    "transferSuccess": "Die Akte wurde an den Käufer gesendet",
+    "transferError": "Fehler beim Senden",
+    "defaultTransferMessage": "Akte von {{name}} nach dem Verkauf"
+  },
+  "deleteReptile": {
+    "deleteButton": "Löschen",
+    "expired": "Löschen (48h überschritten)",
+    "expiredTitle": "Die Frist von 48h zum Löschen dieser Akte ist abgelaufen",
+    "confirmTitle": "{{name}} löschen ?",
+    "confirmDescription": "Diese Aktion kann nicht rückgängig gemacht werden. Alle zugehörigen Daten werden gelöscht :",
+    "feedingHistory": "Fütterungsverlauf",
+    "weightHistory": "Gewichtsverlauf",
+    "healthRecords": "Gesundheitsakte",
+    "reproductionObs": "Zuchtbeobachtungen",
+    "photos": "Fotos",
+    "genealogyLinks": "Abstammung",
+    "timeRemaining": "Verbleibende Zeit : {{hours}}h zum Löschen dieser Akte",
+    "cancel": "Abbrechen",
+    "deleting": "Löschen...",
+    "confirmButton": "Endgültig löschen",
+    "success": "{{name}} wurde erfolgreich gelöscht",
+    "error": "Fehler beim Löschen des Reptils",
+    "expiredError": "Die Löschfrist von 48h ist abgelaufen"
+  },
+  "addFeeding": {
+    "title": "Fütterung erfassen",
+    "quantity": "Anzahl",
+    "feedingDate": "Fütterungsdatum",
+    "selectDate": "Datum auswählen",
+    "notesOptional": "Notizen (optional)",
+    "notesPlaceholder": "Anmerkungen zur Fütterung...",
+    "loginRequired": "Sie müssen angemeldet sein",
+    "success": "Fütterung erfasst",
+    "error": "Fehler beim Erfassen der Fütterung"
+  },
+  "addHealth": {
+    "title": "Gesundheitsproblem hinzufügen",
+    "addButton": "Problem hinzufügen",
+    "description": "Erfassen Sie Gesundheitsprobleme Ihres Reptils",
+    "condition": "Erkrankung *",
+    "selectCondition": "Wählen Sie eine Erkrankung aus",
+    "diagnosisDate": "Diagnosedatum *",
+    "treatment": "Behandlung",
+    "treatmentPlaceholder": "Beschreiben Sie die durchgeführte Behandlung...",
+    "additionalNotes": "Zusätzliche Notizen",
+    "additionalNotesPlaceholder": "Fügen Sie weitere Details hinzu...",
+    "resolved": "Problem behoben",
+    "cancel": "Abbrechen",
+    "adding": "Hinzufügen...",
+    "add": "Hinzufügen",
+    "fillRequired": "Bitte füllen Sie alle Pflichtfelder aus",
+    "loginRequired": "Sie müssen angemeldet sein",
+    "success": "Gesundheitsproblem erfolgreich hinzugefügt",
+    "error": "Fehler beim Hinzufügen des Gesundheitsproblems"
+  },
+  "addWeight": {
+    "title": "Neue Wiegung",
+    "addButton": "Wiegung hinzufügen",
+    "weightGrams": "Gewicht (Gramm)",
+    "measurementDate": "Messdatum",
+    "selectDate": "Datum auswählen",
+    "notesOptional": "Notizen (optional)",
+    "notesPlaceholder": "Besondere Beobachtungen...",
+    "cancel": "Abbrechen",
+    "saving": "Speichern...",
+    "save": "Speichern",
+    "authError": "Nutzer nicht authentifiziert",
+    "success": "Wiegung erfolgreich gespeichert",
+    "error": "Fehler beim Speichern der Wiegung"
+  },
+  "weightChart": {
+    "title": "Gewichtsentwicklung",
+    "measurements": "{{count}} Messung erfasst",
+    "measurementsPlural": "{{count}} Messungen erfasst",
+    "noMeasurements": "Keine Messungen erfasst",
+    "weightLabel": "Gewicht",
+    "weightUnit": "Gewicht (g)",
+    "history": "Wiegeverlauf",
+    "noData": "Noch keine Wiegungen erfasst",
+    "confirmDelete": "Löschen bestätigen",
+    "confirmDeleteDesc": "Möchten Sie diese Wiegung wirklich löschen ? Diese Aktion kann nicht rückgängig gemacht werden.",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "deleteSuccess": "Wiegung gelöscht",
+    "deleteError": "Fehler beim Löschen",
+    "loadError": "Fehler beim Laden der Wiegungen"
+  },
+  "healthTab": {
+    "archiveTitle": "Archivierung",
+    "archiveDescription": "Wenn das Reptil verstorben ist oder verkauft wurde, können Sie seine Akte archivieren. Sie bleibt im Archiv zur Rückverfolgbarkeit zugänglich.",
+    "healthHistory": "Gesundheitsverlauf",
+    "noHealthRecords": "Keine Gesundheitsprobleme erfasst",
+    "confirmDelete": "Löschen bestätigen",
+    "confirmDeleteDesc": "Diese Aktion kann nicht rückgängig gemacht werden. Der Eintrag wird endgültig gelöscht.",
+    "cancel": "Abbrechen",
+    "delete": "Löschen",
+    "diagnosisDate": "Diagnosedatum:",
+    "resolved": "Behoben",
+    "ongoing": "Laufend",
+    "treatment": "Behandlung:",
+    "notes": "Notizen:",
+    "deleteSuccess": "Eintrag gelöscht",
+    "deleteError": "Fehler beim Löschen",
+    "loadError": "Fehler beim Laden der Gesundheitsdaten"
+  },
+  "feedingTab": {
+    "mealHistory": "Fütterungsverlauf",
+    "mealsGiven": "Erfolgte Fütterungen",
+    "date": "Datum",
+    "type": "Typ",
+    "stage": "Entwicklungsstadium",
+    "qty": "Anz.",
+    "state": "Zustand",
+    "notes": "Notizen",
+    "actions": "Aktionen",
+    "live": "🟢 Lebend",
+    "dead": "⚫ Tot/Aufgetaut",
+    "noMeals": "Keine Fütterungen erfasst",
+    "page": "Seite {{current}} von {{total}} (insgesamt {{count}} Fütterungen)",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "rodentManagement": "Nagetierverwaltung",
+    "rodentInventory": "Nagetierbestand",
+    "weight": "Gewicht",
+    "quantity": "Anzahl",
+    "purchaseDate": "Kaufdatum",
+    "rodentDeleted": "Nagetier gelöscht",
+    "feedingDeleted": "Fütterung gelöscht",
+    "rodentLoadError": "Fehler beim Laden der Nagetiere",
+    "feedingLoadError": "Fehler beim Laden der Fütterungen",
+    "deleteError": "Fehler beim Löschen"
+  },
+  "testerFeedback": {
+    "title": "Feedback senden",
+    "description": "Helfen Sie uns, die App zu verbessern, indem Sie Ihre Eindrücke teilen",
+    "overallRating": "Gesamtbewertung",
+    "category": "Kategorie",
+    "categories": {
+      "bug": "Bug / Fehler",
+      "ui": "Oberfläche / Design",
+      "feature": "Neue Funktion",
+      "performance": "Leistung",
+      "general": "Allgemein"
+    },
+    "feedbackLabel": "Ihr Feedback",
+    "feedbackPlaceholder": "Beschreiben Sie Ihre Erfahrungen, aufgetretene Fehler oder Verbesserungsvorschläge...",
+    "submit": "Feedback senden",
+    "loginRequired": "Sie müssen angemeldet sein",
+    "ratingRequired": "Bitte geben Sie eine Bewertung ab",
+    "feedbackRequired": "Bitte schreiben Sie Ihr Feedback",
+    "success": "Vielen Dank für Ihr Feedback !",
+    "error": "Fehler beim Senden des Feedbacks"
+  },
+  "conditions": {
+    "prolapsus": "Prolaps",
+    "stomatite": "Stomatitis (Maulfäule)",
+    "acariens": "Milben",
+    "infection_respiratoire": "Atemwegsinfektion",
+    "deshydratation": "Dehydrierung",
+    "retention_oeufs": "Legenot",
+    "mbd": "Metabolische Knochenerkrankung (MBD)",
+    "parasites_internes": "Innere Parasiten",
+    "abces": "Abszess",
+    "brulures": "Thermische Verbrennungen",
+    "mue_difficile": "Häutungsprobleme (Dysecdysis)",
+    "regurgitation": "Regurgitation",
+    "autre": "Sonstiges"
+  },
+  "archiveDialog": {
+    "trigger": "Archivieren",
+    "title": "Reptil archivieren",
+    "description": "Markieren Sie das Reptil als verstorben oder verkauft. Die Akte wird archiviert, bleibt aber zur Rückverfolgbarkeit erhalten.",
+    "reason": "Archivierungsgrund",
+    "death": "Tod",
+    "sale": "Verkauf",
+    "eventDate": "Ereignisdatum",
+    "selectDate": "Datum auswählen",
+    "notes": "Notizen (optional)",
+    "notesPlaceholder": "Z. B.: Verkauft an Herrn Dupont, Zucht Python Passion...",
+    "saleDocument": "Verkaufsbeleg (optional)",
+    "takePhoto": "Foto aufnehmen",
+    "file": "Datei",
+    "unsupportedFormat": "Format nicht unterstützt. Bitte verwenden Sie eine PDF oder ein Bild.",
+    "photoError": "Fehler beim Fotografieren",
+    "dateRequired": "Bitte wählen Sie ein Datum aus",
+    "cancel": "Abbrechen",
+    "archiving": "Archivieren...",
+    "submit": "Archivieren",
+    "successDeceased": "Das Reptil wurde als verstorben markiert",
+    "successSold": "Das Reptil wurde als verkauft markiert",
+    "error": "Fehler beim Archivieren"
+  },
+  "editReptile": {
+    "trigger": "Bearbeiten",
+    "title": "Informationen bearbeiten",
+    "citesSpecies": "CITES-Art",
+    "annexA": "Anhang A",
+    "annexB": "Anhang B",
+    "annexC": "Anhang C",
+    "annexD": "Anhang D",
+    "noSpeciesFound": "Keine Art gefunden",
+    "noMorphFound": "Keine Morphe gefunden",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "success": "Informationen erfolgreich aktualisiert !",
+    "error": "Fehler beim Aktualisieren"
+  },
+  "addReptile": {
+    "loginRequired": "Sie müssen angemeldet sein, um ein Reptil hinzuzufügen",
+    "initialWeight": "Anfangsgewicht",
+    "successDescription": "{{name}} wurde erfolgreich hinzugefügt !",
+    "error": "Fehler beim Hinzufügen des Reptils",
+    "citesSpecies": "CITES-Art",
+    "annexA": "Anhang A",
+    "annexB": "Anhang B",
+    "annexC": "Anhang C",
+    "annexD": "Anhang D",
+    "noSpeciesFound": "Keine Art gefunden",
+    "noMorphFound": "Keine Morphe gefunden"
+  },
+  "reptileCard": {
+    "hatchingIn": "Schlupf in {{days}}T",
+    "reproduction": "Zucht",
+    "health": "Gesundheit",
+    "forSale": "Zu verkaufen",
+    "weight": "Gewicht",
+    "lastMeal": "Letzte Fütterung",
+    "male": "Männchen",
+    "female": "Weibchen",
+    "unknown": "Unbekannt"
+  },
+  "reptiles": {
+    "viewAll": "Alle Reptilien anzeigen"
+  },
+  "forSale": {
+    "title": "Zum Verkauf anbieten"
+  },
+  "maintenance": {
+    "loggedAs": "Angemeldet als",
+    "title": "Wartung läuft",
+    "description": "Unsere App wird gerade gewartet. Wir sind bald wieder für Sie da !",
+    "working": "Arbeiten laufen..."
+  },
+  "support": {
+    "title": "Support & Kontakt",
+    "subtitle": "Wir sind für Sie da",
+    "emailTitle": "Kontaktieren Sie uns per E-Mail",
+    "emailDescription": "Bei Fragen, technischen Problemen oder Verbesserungsvorschlägen :",
+    "responseTime": "Antwortzeit",
+    "responseTimeDescription": "Wir antworten in der Regel innerhalb von 24 bis 48 Stunden an Werktagen.",
+    "faqTitle": "Häufige Fragen",
+    "faq1q": "Wie verwalte ich mein Abonnement ?",
+    "faq1a": "Gehen Sie zu Einstellungen > Abonnement, um Ihr Abonnement zu verwalten oder zu kündigen.",
+    "faq2q": "Wie funktioniert NFC ?",
+    "faq2a": "Halten Sie Ihr Smartphone an einen NFC-Tag, um ein Reptil schnell zu identifizieren. Nutzen Sie dafür die installierte App auf iPhone oder Android.",
+    "faq3q": "Sind meine Daten sicher ?",
+    "faq3a": "Ja, alle Ihre Daten werden verschlüsselt und sicher gespeichert. Weitere Informationen finden Sie in unserer Datenschutzerklärung.",
+    "allRightsReserved": "Alle Rechte vorbehalten"
   }
 }

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { NFCReader as NFCReaderComponent } from '@/components/NFCReaderNew';
 import Navigation from '@/components/Navigation';
 import { useNavigate } from 'react-router-dom';
@@ -19,7 +20,7 @@ const NFCReader = () => {
             className="mb-2 -ml-2"
           >
             <ArrowLeft className="h-4 w-4 mr-1" />
-            Retour
+            {tx("Retour")}
           </Button>
         </div>
         <NFCReaderComponent />

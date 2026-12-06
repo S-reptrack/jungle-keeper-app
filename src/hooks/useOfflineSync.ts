@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -18,12 +19,12 @@ export const useOfflineSync = () => {
   useEffect(() => {
     const handleOnline = () => {
       setOnline(true);
-      toast.success("Connexion rétablie", { description: "Synchronisation en cours..." });
+      toast.success(tx("Connexion rétablie"), { description: tx("Synchronisation en cours...") });
       syncPendingActions();
     };
     const handleOffline = () => {
       setOnline(false);
-      toast.warning("Mode hors ligne", { description: "Vos données sont disponibles localement" });
+      toast.warning(tx("Mode hors ligne"), { description: tx("Vos données sont disponibles localement") });
     };
 
     window.addEventListener("online", handleOnline);
@@ -110,7 +111,7 @@ export const useOfflineSync = () => {
       }
 
       if (syncedCount > 0) {
-        toast.success(`${syncedCount} modification${syncedCount > 1 ? "s" : ""} synchronisée${syncedCount > 1 ? "s" : ""}`);
+        toast.success(tx(syncedCount > 1 ? "{{count}} modifications synchronisées" : "{{count}} modification synchronisée", { count: syncedCount }));
         await cacheAllData(); // Refresh cache after sync
       }
 

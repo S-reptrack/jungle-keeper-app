@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { useTranslation } from "react-i18next";
 import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -27,7 +28,7 @@ const TesterTrialBanner = () => {
     try {
       await createCheckout(SUBSCRIPTION_TIERS[tier].priceId);
     } catch (error) {
-      toast.error("Erreur lors de la création du paiement");
+      toast.error(tx("Erreur lors de la création du paiement"));
     } finally {
       setCheckoutLoading(null);
     }
@@ -50,15 +51,15 @@ const TesterTrialBanner = () => {
     const phase = getGracePhase(testerTrialEnd);
     if (phase === "grace") return null;
     const { graceEnd, bufferEnd } = getGraceDates(testerTrialEnd!);
-    const fmt = (d: Date) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    const fmt = (d: Date) => d.toLocaleDateString(uiLocale(), { day: "numeric", month: "long", year: "numeric" });
     const title =
-      phase === "warning" ? "Votre offre testeur se termine bientôt"
-      : phase === "buffer" ? "Dernière semaine pour garder tous vos reptiles"
-      : "Offre testeur terminée";
+      phase === "warning" ? tx("Votre offre testeur se termine bientôt")
+      : phase === "buffer" ? tx("Dernière semaine pour garder tous vos reptiles")
+      : tx("Offre testeur terminée");
     const text =
-      phase === "warning" ? `Votre offre testeur se termine le ${fmt(graceEnd)}. Passez à Premium pour conserver l'accès à tous vos reptiles.`
-      : phase === "buffer" ? `Passez à Premium avant le ${fmt(bufferEnd)}. Après cette date, seuls 5 reptiles resteront visibles.`
-      : "Seuls 5 reptiles sont visibles. Les autres sont conservés et réapparaîtront dès que vous passerez à Premium.";
+      phase === "warning" ? tx("Votre offre testeur se termine le {{date}}. Passez à Premium pour conserver l'accès à tous vos reptiles.", { date: fmt(graceEnd) })
+      : phase === "buffer" ? tx("Passez à Premium avant le {{date}}. Après cette date, seuls 5 reptiles resteront visibles.", { date: fmt(bufferEnd) })
+      : tx("Seuls 5 reptiles sont visibles. Les autres sont conservés et réapparaîtront dès que vous passerez à Premium.");
     return (
       <Card className="border-destructive bg-destructive/10 mb-6">
         <CardHeader className="pb-3">
@@ -98,7 +99,7 @@ const TesterTrialBanner = () => {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground text-center">
-            Vos données sont conservées. Paiement sécurisé via Stripe.
+            {tx("Vos données sont conservées. Paiement sécurisé via Stripe.")}
           </p>
         </CardContent>
       </Card>
@@ -116,23 +117,23 @@ const TesterTrialBanner = () => {
             <div className="flex items-center gap-2">
               <Clock className={`h-5 w-5 ${isUrgent ? 'text-yellow-500' : 'text-primary'}`} />
               <CardTitle className="text-lg">
-                Accès Testeur Premium
+                {tx("Accès Testeur Premium")}
               </CardTitle>
             </div>
             <Badge variant={isUrgent ? "destructive" : "secondary"}>
               {daysRemaining !== null && daysRemaining > 0 
                 ? `${daysRemaining} jour${daysRemaining > 1 ? 's' : ''} restant${daysRemaining > 1 ? 's' : ''}`
-                : "Expire aujourd'hui"}
+                : tx("Expire aujourd'hui")}
             </Badge>
           </div>
           <CardDescription>
-            Profitez de toutes les fonctionnalités Premium jusqu'au {new Date(testerTrialEnd).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}.
+            {tx("Profitez de toutes les fonctionnalités Premium jusqu'au {{date}}.", { date: new Date(testerTrialEnd).toLocaleDateString(uiLocale(), { day: "numeric", month: "long", year: "numeric" }) })}
           </CardDescription>
         </CardHeader>
         {isUrgent && (
           <CardContent className="pt-0">
             <p className="text-sm text-muted-foreground mb-3">
-              Souscrivez maintenant pour garder vos données après la fin du test :
+              {tx("Souscrivez maintenant pour garder vos données après la fin du test :")}
             </p>
             <div className="grid gap-2 sm:grid-cols-2">
               <Button 

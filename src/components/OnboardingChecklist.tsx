@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { CheckCircle2, Circle, X, Sparkles } from "lucide-react";
@@ -32,9 +33,9 @@ const OnboardingChecklist = ({ refreshKey = 0 }: { refreshKey?: number }) => {
 
   if (!user || dismissed || !done) return null;
   const steps = [
-    { key: "reptile", label: "Ajouter votre premier reptile", hint: "Bouton « Ajouter un reptile » ci-dessous.", ok: done.reptile, go: null },
-    { key: "feeding", label: "Enregistrer un premier repas", hint: "Dans la fiche de votre reptile, onglet Alimentation.", ok: done.feeding, go: "feeding" },
-    { key: "weight", label: "Noter une première pesée", hint: "Dans la fiche de votre reptile, section Poids.", ok: done.weight, go: "overview" },
+    { key: "reptile", label: tx("Ajouter votre premier reptile"), hint: tx("Bouton « Ajouter un reptile » ci-dessous."), ok: done.reptile, go: null },
+    { key: "feeding", label: tx("Enregistrer un premier repas"), hint: tx("Dans la fiche de votre reptile, onglet Alimentation."), ok: done.feeding, go: "feeding" },
+    { key: "weight", label: tx("Noter une première pesée"), hint: tx("Dans la fiche de votre reptile, section Poids."), ok: done.weight, go: "overview" },
   ];
   const count = steps.filter((s) => s.ok).length;
   if (count === steps.length) return null;
@@ -50,13 +51,13 @@ const OnboardingChecklist = ({ refreshKey = 0 }: { refreshKey?: number }) => {
         <div className="flex items-start justify-between gap-2">
           <div className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            <CardTitle className="text-lg">Bien démarrer avec S-reptrack</CardTitle>
+            <CardTitle className="text-lg">{tx("Bien démarrer avec S-reptrack")}</CardTitle>
           </div>
-          <Button variant="ghost" size="icon" onClick={hide} aria-label="Masquer le guide" className="h-11 w-11 -mt-2 -mr-2">
+          <Button variant="ghost" size="icon" onClick={hide} aria-label={tx("Masquer le guide")} className="h-11 w-11 -mt-2 -mr-2">
             <X className="h-4 w-4" />
           </Button>
         </div>
-        <CardDescription>{count}/3 étapes terminées</CardDescription>
+        <CardDescription>{tx("{{count}}/3 étapes terminées", { count })}</CardDescription>
         <Progress value={(count / 3) * 100} className="h-2" />
       </CardHeader>
       <CardContent className="space-y-3">
@@ -69,7 +70,7 @@ const OnboardingChecklist = ({ refreshKey = 0 }: { refreshKey?: number }) => {
             </div>
             {!s.ok && s.go && firstReptileId && (
               <Button size="sm" variant="outline" onClick={() => navigate(`/reptile/${firstReptileId}?tab=${s.go}`)}>
-                Y aller
+                {tx("Y aller")}
               </Button>
             )}
           </div>

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useNavigate } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import { useSignedImageUrl } from "@/lib/storageUtils";
@@ -79,7 +80,7 @@ const ReptileListItem = ({
           {status === "for_sale" && (
             <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-amber-400/90 bg-amber-400/10 px-1.5 py-0.5 rounded-full">
               <span className="text-[8px]">💰</span>
-              vendre
+              {tx("À vendre")}
             </span>
           )}
         </div>

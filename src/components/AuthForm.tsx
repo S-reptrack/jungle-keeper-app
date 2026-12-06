@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -43,7 +44,7 @@ export const AuthForm = () => {
 
       if (!validation.isValid) {
         toast({
-          title: "Mot de passe non valide",
+          title: tx("Mot de passe non valide"),
           description: validation.errors[0],
           variant: "destructive"
         });
@@ -61,8 +62,8 @@ export const AuthForm = () => {
         });
         if (error) throw error;
         toast({
-          title: "Connexion réussie",
-          description: "Bienvenue !",
+          title: tx("Connexion réussie"),
+          description: tx("Bienvenue !"),
         });
         navigate("/");
       } else {
@@ -72,14 +73,14 @@ export const AuthForm = () => {
         });
         if (error) throw error;
         toast({
-          title: "Inscription réussie",
-          description: "Vous pouvez maintenant vous connecter.",
+          title: tx("Inscription réussie"),
+          description: tx("Vous pouvez maintenant vous connecter."),
         });
         navigate("/");
       }
     } catch (error: any) {
       toast({
-        title: "Erreur",
+        title: tx("Erreur"),
         description: error.message,
         variant: "destructive",
       });
@@ -92,11 +93,11 @@ export const AuthForm = () => {
     <div className="min-h-screen flex items-center justify-center bg-background p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
-          <CardTitle>{isLogin ? "Connexion" : "Inscription"}</CardTitle>
+          <CardTitle>{isLogin ? tx("Connexion") : tx("Inscription")}</CardTitle>
           <CardDescription>
             {isLogin
-              ? "Connectez-vous à votre compte"
-              : "Créez un nouveau compte"}
+              ? tx("Connectez-vous à votre compte")
+              : tx("Créez un nouveau compte")}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -118,7 +119,7 @@ export const AuthForm = () => {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Mot de passe</Label>
+              <Label htmlFor="password">{tx("Mot de passe")}</Label>
               <Input
                 id="password"
                 name="password"
@@ -131,7 +132,7 @@ export const AuthForm = () => {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={isLogin ? 6 : 12}
-                placeholder={isLogin ? "••••••••" : "Minimum 12 caractères"}
+                placeholder={isLogin ? "••••••••" : tx("Minimum 12 caractères")}
               />
               
               {/* Indicateur de force du mot de passe */}
@@ -139,13 +140,13 @@ export const AuthForm = () => {
                 <div className="space-y-2 mt-2">
                   <div className="flex items-center gap-2 text-sm">
                     <Shield className="h-4 w-4" />
-                    <span>Force: </span>
+                    <span>{tx("Force:")} </span>
                     <span className={`font-semibold ${
                       passwordValidation.strength === 'weak' ? 'text-red-500' :
                       passwordValidation.strength === 'medium' ? 'text-yellow-500' : 'text-green-500'
                     }`}>
-                      {passwordValidation.strength === 'weak' ? 'Faible' :
-                       passwordValidation.strength === 'medium' ? 'Moyen' : 'Fort'}
+                      {passwordValidation.strength === 'weak' ? tx("Faible") :
+                       passwordValidation.strength === 'medium' ? tx("Moyen") : tx("Fort")}
                     </span>
                   </div>
                   
@@ -168,7 +169,7 @@ export const AuthForm = () => {
                     <Alert className="py-2 border-green-500 bg-green-50 dark:bg-green-950">
                       <CheckCircle2 className="h-4 w-4 text-green-600" />
                       <AlertDescription className="text-xs text-green-700 dark:text-green-400">
-                        Mot de passe sécurisé ✓
+                        {tx("Mot de passe sécurisé ✓")}
                       </AlertDescription>
                     </Alert>
                   )}
@@ -181,7 +182,7 @@ export const AuthForm = () => {
               <Alert>
                 <Shield className="h-4 w-4" />
                 <AlertDescription className="text-xs">
-                  Vérification de la sécurité du mot de passe...
+                  {tx("Vérification de la sécurité du mot de passe...")}
                 </AlertDescription>
               </Alert>
             )}
@@ -192,7 +193,7 @@ export const AuthForm = () => {
               disabled={loading || checkingBreach || (!isLogin && passwordValidation && !passwordValidation.isValid)}
             >
               {loading || checkingBreach
-                ? "Chargement..."
+                ? tx("Chargement...")
                 : isLogin
                 ? "Se connecter"
                 : "S'inscrire"}
@@ -204,8 +205,8 @@ export const AuthForm = () => {
               onClick={() => setIsLogin(!isLogin)}
             >
               {isLogin
-                ? "Pas de compte ? S'inscrire"
-                : "Déjà un compte ? Se connecter"}
+                ? tx("Pas de compte ? S'inscrire")
+                : tx("Déjà un compte ? Se connecter")}
             </Button>
           </form>
         </CardContent>

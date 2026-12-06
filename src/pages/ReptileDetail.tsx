@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { ArrowLeft, Calendar, Scale, Eye, Utensils, Heart, Activity, Camera, Send, Skull, CheckCircle, Trash2, Image, Sparkles, Crown, Lock, FileText } from "lucide-react";
@@ -64,7 +65,7 @@ const ReptileDetail = () => {
   const hiddenByLock = isHidden(reptile as any);
   useEffect(() => {
     if (hiddenByLock) {
-      toast.error("Ce reptile est masqué. Passez à Premium pour y accéder à nouveau.");
+      toast.error(tx("Ce reptile est masqué. Passez à Premium pour y accéder à nouveau."));
       navigate("/reptiles", { replace: true });
     }
   }, [hiddenByLock, navigate]);
@@ -104,7 +105,7 @@ const ReptileDetail = () => {
       
       if (sessionError || !session) {
         console.error("❌ Pas de session:", sessionError);
-        toast.error("Vous devez être connecté pour voir ce reptile");
+        toast.error(tx("Vous devez être connecté pour voir ce reptile"));
         navigate("/auth");
         return;
       }
@@ -142,7 +143,7 @@ const ReptileDetail = () => {
           { duration: 8000 }
         );
         if (!isMine) {
-          toast.info(`Vous avez ${ids.length} reptiles.`, { duration: 5000 });
+          toast.info(tx("Vous avez {{count}} reptiles.", { count: ids.length }), { duration: 5000 });
         }
         navigate("/");
         return;
@@ -176,7 +177,7 @@ const ReptileDetail = () => {
       }
     } catch (error) {
       console.error("Error fetching reptile:", error);
-      toast.error("Erreur lors du chargement du reptile");
+      toast.error(tx("Erreur lors du chargement du reptile"));
       navigate("/");
     } finally {
       setLoading(false);
@@ -194,8 +195,8 @@ const ReptileDetail = () => {
   };
 
   const formatDate = (dateString: string | null | undefined) => {
-    if (!dateString) return "Né à l'élevage";
-    return parseDate(dateString).toLocaleDateString('fr-FR');
+    if (!dateString) return tx("Né à l'élevage");
+    return parseDate(dateString).toLocaleDateString(uiLocale());
   };
 
   const calculateAge = (birthDate: string) => {
@@ -213,7 +214,7 @@ const ReptileDetail = () => {
   const handleImageUploadSuccess = async (url: string) => {
     // Recharger les données du reptile depuis la base de données
     await fetchReptile();
-    toast.success("Photo mise à jour avec succès");
+    toast.success(tx("Photo mise à jour avec succès"));
   };
 
   const handleDeletePhoto = async () => {
@@ -225,7 +226,7 @@ const ReptileDetail = () => {
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
-        toast.error("Vous devez être connecté");
+        toast.error(tx("Vous devez être connecté"));
         return;
       }
 
@@ -247,11 +248,11 @@ const ReptileDetail = () => {
 
       if (updateError) throw updateError;
 
-      toast.success("Photo supprimée avec succès");
+      toast.success(tx("Photo supprimée avec succès"));
       await fetchReptile();
     } catch (error) {
       console.error("Erreur suppression photo:", error);
-      toast.error("Erreur lors de la suppression de la photo");
+      toast.error(tx("Erreur lors de la suppression de la photo"));
     }
   };
 
@@ -266,11 +267,11 @@ const ReptileDetail = () => {
 
       if (error) throw error;
       
-      toast.success(checked ? "Reptile marqué à vendre" : "Reptile retiré de la vente");
+      toast.success(checked ? tx("Reptile marqué à vendre") : tx("Reptile retiré de la vente"));
       fetchReptile();
     } catch (error) {
       console.error("Error updating status:", error);
-      toast.error("Erreur lors de la mise à jour du statut");
+      toast.error(tx("Erreur lors de la mise à jour du statut"));
     }
   };
 
@@ -280,7 +281,7 @@ const ReptileDetail = () => {
         <Navigation />
         <main className="max-w-7xl mx-auto px-4 py-8 mt-16">
           <div className="flex justify-center items-center h-64">
-            <p className="text-muted-foreground">Chargement...</p>
+            <p className="text-muted-foreground">{tx("Chargement...")}</p>
           </div>
         </main>
       </div>
@@ -327,7 +328,7 @@ const ReptileDetail = () => {
                 {daysUntilHatch !== null && daysUntilHatch !== undefined && reptile.sex === "female" && (
                   <div className="absolute top-3 left-3">
                     <Badge className="bg-orange-500 hover:bg-orange-600 text-white border-0 text-sm font-bold px-3 py-1.5 shadow-lg animate-pulse">
-                      🥚 Éclosion dans {daysUntilHatch}j
+                      🥚 {tx("Éclosion dans {{count}} j", { count: daysUntilHatch })}
                     </Badge>
                   </div>
                 )}
@@ -338,8 +339,8 @@ const ReptileDetail = () => {
                         <button 
                           className="p-2.5 bg-destructive text-destructive-foreground rounded-lg shadow-lg active:scale-95 transition-transform"
                           onClick={handleDeletePhoto}
-                          title="Supprimer la photo"
-                          aria-label="Supprimer la photo"
+                          title={tx("Supprimer la photo")}
+                          aria-label={tx("Supprimer la photo")}
                         >
                           <Trash2 className="w-5 h-5" />
                         </button>
@@ -347,7 +348,7 @@ const ReptileDetail = () => {
                       <button 
                         className="p-2.5 bg-card/95 backdrop-blur-sm rounded-lg shadow-lg hover:bg-accent active:scale-95 transition-all"
                         onClick={() => setImageUploadOpen(true)}
-                        aria-label="Ajouter une photo"
+                        aria-label={tx("Ajouter une photo")}
                       >
                         <Camera className="w-5 h-5 text-foreground" />
                       </button>
@@ -360,7 +361,7 @@ const ReptileDetail = () => {
                           className="gap-2"
                         >
                           <Camera className="w-4 h-4" />
-                          Ajouter une photo
+                          {tx("Ajouter une photo")}
                         </Button>
                       </div>
                     )}
@@ -382,7 +383,7 @@ const ReptileDetail = () => {
                     )}
                     {reptile.status === "for_sale" && (
                       <Badge variant="outline" className="border-primary text-primary">
-                        À vendre
+                        {tx("À vendre")}
                       </Badge>
                     )}
                     {reptile.status === "test" && (
@@ -392,7 +393,7 @@ const ReptileDetail = () => {
                     )}
                     {reptile.status !== "active" && reptile.status !== "for_sale" && reptile.status !== "test" && (
                       <Badge variant="destructive">
-                        {reptile.status === "deceased" ? "Décédé" : "Vendu"}
+                        {reptile.status === "deceased" ? tx("Décédé") : tx("Vendu")}
                         {reptile.status_date && ` - ${formatDate(reptile.status_date)}`}
                       </Badge>
                     )}
@@ -410,7 +411,7 @@ const ReptileDetail = () => {
                 )}
                 {reptile.status !== "active" && reptile.archive_notes && (
                   <div className="mt-4 p-3 bg-muted rounded-md">
-                    <p className="text-xs font-medium text-muted-foreground mb-1">Notes d'archivage:</p>
+                    <p className="text-xs font-medium text-muted-foreground mb-1">{tx("Notes d'archivage:")}</p>
                     <p className="text-sm">{reptile.archive_notes}</p>
                   </div>
                 )}
@@ -443,7 +444,7 @@ const ReptileDetail = () => {
                 {isCurrentOwner && subscribed && (reptile.status === "active" || reptile.status === "for_sale") && (
                   <div className="flex items-center justify-between py-3 border-t border-border">
                     <Label htmlFor="for-sale-switch" className="text-sm text-muted-foreground cursor-pointer">
-                      À vendre
+                      {tx("À vendre")}
                     </Label>
                     <Switch
                       id="for-sale-switch"
@@ -475,21 +476,21 @@ const ReptileDetail = () => {
                           // Open window synchronously to avoid popup blocker
                           const printWindow = window.open("", "_blank");
                           if (!printWindow) {
-                            toast.error("Veuillez autoriser les pop-ups pour exporter le PDF");
+                            toast.error(tx("Veuillez autoriser les pop-ups pour exporter le PDF"));
                             return;
                           }
-                          printWindow.document.write("<p>Chargement...</p>");
+                          printWindow.document.write("<p>" + tx("Chargement...") + "</p>");
                           fetchReptilePDFData(reptile.id).then((data) => {
                             if (data) generateHealthPDF(data, printWindow);
                             else {
                               printWindow.close();
-                              toast.error("Erreur lors de la génération du PDF");
+                              toast.error(tx("Erreur lors de la génération du PDF"));
                             }
                           });
                         }}
                       >
                         <FileText className="w-4 h-4" />
-                        Exporter fiche santé PDF
+                        {tx("Exporter fiche santé PDF")}
                       </Button>
                     )}
                     <DeleteReptileDialog
@@ -527,7 +528,7 @@ const ReptileDetail = () => {
                   </TabsTrigger>
                   <TabsTrigger value="photos" className="flex items-center justify-center gap-1 px-1">
                     <Image className="w-4 h-4 shrink-0" />
-                    <span className="truncate text-xs hidden md:inline">Photos</span>
+                    <span className="truncate text-xs hidden md:inline">{tx("Photos")}</span>
                   </TabsTrigger>
                   <TabsTrigger value="feeding" className="flex items-center justify-center gap-1 px-1">
                     <Utensils className="w-4 h-4 shrink-0" />
@@ -535,7 +536,7 @@ const ReptileDetail = () => {
                   </TabsTrigger>
                   <TabsTrigger value="shedding" className="flex items-center justify-center gap-1 px-1">
                     <Sparkles className="w-4 h-4 shrink-0" />
-                    <span className="truncate text-xs hidden md:inline">Mues</span>
+                    <span className="truncate text-xs hidden md:inline">{tx("Mues")}</span>
                   </TabsTrigger>
                   <TabsTrigger value="reproduction" className="flex items-center justify-center gap-1 px-1">
                     <Heart className="w-4 h-4 shrink-0" />
@@ -547,11 +548,11 @@ const ReptileDetail = () => {
                   </TabsTrigger>
                   <TabsTrigger value="sold" className="flex items-center justify-center gap-1 px-1">
                     <CheckCircle className="w-4 h-4 shrink-0" />
-                    <span className="truncate text-xs hidden md:inline">Vendu</span>
+                    <span className="truncate text-xs hidden md:inline">{tx("Vendu")}</span>
                   </TabsTrigger>
                   <TabsTrigger value="death" className="flex items-center justify-center gap-1 px-1">
                     <Skull className="w-4 h-4 shrink-0" />
-                    <span className="truncate text-xs hidden md:inline">Décès</span>
+                    <span className="truncate text-xs hidden md:inline">{tx("Décès")}</span>
                   </TabsTrigger>
                 </TabsList>
                 
@@ -736,14 +737,14 @@ const ReptileDetail = () => {
                   {reptile.status === "sold" && (
                     <div className="mt-6 p-4 bg-muted rounded-md">
                       <p className="text-sm text-muted-foreground text-center">
-                        Cet animal a été vendu. Seul le transfert est possible pour transmettre l'historique au nouveau propriétaire.
+                        {tx("Cet animal a été vendu. Seul le transfert est possible pour transmettre l'historique au nouveau propriétaire.")}
                       </p>
                     </div>
                   )}
                   {reptile.status === "deceased" && (
                     <div className="mt-6 p-4 bg-muted rounded-md">
                       <p className="text-sm text-muted-foreground text-center">
-                        Cet animal est décédé. Aucune action n'est possible.
+                        {tx("Cet animal est décédé. Aucune action n'est possible.")}
                       </p>
                     </div>
                   )}

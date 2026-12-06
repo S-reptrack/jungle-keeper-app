@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -39,7 +40,7 @@ export const TransferAnimalDialog = ({
       const { data: { session }, error: sessionError } = await supabase.auth.getSession();
       
       if (sessionError || !session) {
-        toast.error("Session expirée. Veuillez vous reconnecter.");
+        toast.error(tx("Session expirée. Veuillez vous reconnecter."));
         return;
       }
 

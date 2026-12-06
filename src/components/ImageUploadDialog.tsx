@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useCallback } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -37,14 +38,14 @@ const ImageUploadDialog = ({
       // Phone originals exceed the storage limit: shrink to a JPEG first.
       const file = await prepareImageForUpload(original);
       if (file.size > MAX_UPLOAD_BYTES) {
-        throw new Error("La photo est trop lourde pour être enregistrée. Essayez avec une autre photo.");
+        throw new Error(tx("La photo est trop lourde pour être enregistrée. Essayez avec une autre photo."));
       }
       if (!['image/png', 'image/jpeg', 'image/jpg', 'image/webp'].includes(file.type)) {
-        throw new Error("Ce format de photo n'a pas pu être lu. Essayez avec une photo JPEG ou PNG.");
+        throw new Error(tx("Ce format de photo n'a pas pu être lu. Essayez avec une photo JPEG ou PNG."));
       }
 
       const { data: { session } } = await supabase.auth.getSession();
-      if (!session) throw new Error("Vous devez être connecté pour uploader une image");
+      if (!session) throw new Error(tx("Vous devez être connecté pour uploader une image"));
 
       const formData = new FormData();
       formData.append('file', file);
@@ -68,14 +69,14 @@ const ImageUploadDialog = ({
       }
 
       const data = await response.json();
-      if (!data.success || !data.path) throw new Error("Erreur lors du téléchargement de l'image");
+      if (!data.success || !data.path) throw new Error(tx("Erreur lors du téléchargement de l'image"));
 
-      toast.success("Image uploadée avec succès");
+      toast.success(tx("Image uploadée avec succès"));
       onUploadSuccess(data.path);
       onOpenChange(false);
     } catch (error: any) {
       console.error('Error uploading image:', error);
-      toast.error(error.message || "Erreur lors de l'upload de l'image");
+      toast.error(error.message || tx("Erreur lors de l'upload de l'image"));
     } finally {
       setUploading(false);
     }
@@ -103,14 +104,14 @@ const ImageUploadDialog = ({
           const permStatus = await Camera.checkPermissions().catch(() => ({ camera: 'prompt' }));
           
           if (permStatus.camera === 'denied') {
-            toast.error("Accès à la caméra refusé. Veuillez l'activer dans les réglages.");
+            toast.error(tx("Accès à la caméra refusé. Veuillez l'activer dans les réglages."));
             return;
           }
 
           if (permStatus.camera === 'prompt' || permStatus.camera === 'prompt-with-rationale') {
             const requested = await Camera.requestPermissions({ permissions: ['camera'] }).catch(() => ({ camera: 'denied' }));
             if (requested.camera === 'denied') {
-              toast.error("Accès à la caméra refusé.");
+              toast.error(tx("Accès à la caméra refusé."));
               return;
             }
           }
@@ -133,7 +134,7 @@ const ImageUploadDialog = ({
             return; // Silent cancel
           }
           console.error('Camera getPhoto error:', cameraErr);
-          toast.error("Impossible d'accéder à la caméra. Essayez 'Choisir depuis l'appareil'.");
+          toast.error(tx("Impossible d'accéder à la caméra. Essayez 'Choisir depuis l'appareil'."));
           return;
         }
       }
@@ -143,7 +144,7 @@ const ImageUploadDialog = ({
       if (input) input.click();
     } catch (e: any) {
       console.error('Camera error:', e);
-      toast.error("Accès à la caméra indisponible");
+      toast.error(tx("Accès à la caméra indisponible"));
     }
   }, [reptileId, uploadFile]);
 
@@ -158,7 +159,7 @@ const ImageUploadDialog = ({
       await uploadFile(file);
     } catch (error: any) {
       console.error('File select error:', error);
-      toast.error("Erreur lors de la sélection du fichier");
+      toast.error(tx("Erreur lors de la sélection du fichier"));
     }
   }, [uploadFile]);
 
@@ -168,7 +169,7 @@ const ImageUploadDialog = ({
       if (input) input.click();
     } catch (e) {
       console.error('File picker error:', e);
-      toast.error("Impossible d'ouvrir le sélecteur de fichiers");
+      toast.error(tx("Impossible d'ouvrir le sélecteur de fichiers"));
     }
   }, []);
 
@@ -187,7 +188,7 @@ const ImageUploadDialog = ({
         </DialogHeader>
         <div className="flex flex-col gap-4 py-4">
           <p className="text-sm text-muted-foreground">
-            Gérez la photo de votre reptile
+            {tx("Gérez la photo de votre reptile")}
           </p>
           
           <div className="flex flex-col gap-3">
@@ -240,13 +241,13 @@ const ImageUploadDialog = ({
                 onClick={handleDeleteClick}
               >
                 <Trash2 className="mr-2 h-4 w-4" />
-                Supprimer la photo
+                {tx("Supprimer la photo")}
               </Button>
             )}
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Les photos sont allégées automatiquement avant l'enregistrement.
+            {tx("Les photos sont allégées automatiquement avant l'enregistrement.")}
           </p>
         </div>
       </DialogContent>

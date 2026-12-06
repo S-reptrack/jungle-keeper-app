@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -55,7 +56,10 @@ const queryClient = new QueryClient();
 
 const Router = Capacitor.isNativePlatform() ? HashRouter : BrowserRouter;
 
-const App = () => (
+const App = () => {
+  // Re-render every screen when the language changes.
+  useTranslation();
+  return (
   <QueryClientProvider client={queryClient}>
     <AuthProvider>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
@@ -118,5 +122,6 @@ const App = () => (
     </AuthProvider>
   </QueryClientProvider>
 );
+};
 
 export default App;

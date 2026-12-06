@@ -1,3 +1,5 @@
+import { tx } from "@/lib/uiText";
+import { dateFnsLocale } from "@/lib/dateLocale";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Camera, FileUp, X, DollarSign } from "lucide-react";
@@ -47,7 +49,7 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
       }
     } catch (error) {
       console.error("Error taking photo:", error);
-      toast.error("Erreur lors de la prise de photo");
+      toast.error(tx("Erreur lors de la prise de photo"));
     }
   };
 
@@ -64,7 +66,7 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
           setDocumentPreview("pdf");
         }
       } else {
-        toast.error("Format non supporté. Veuillez utiliser un PDF ou une image.");
+        toast.error(tx("Format non supporté. Veuillez utiliser un PDF ou une image."));
       }
     }
   };
@@ -76,7 +78,7 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
 
   const handleSubmit = async () => {
     if (!date) {
-      toast.error("Veuillez sélectionner une date");
+      toast.error(tx("Veuillez sélectionner une date"));
       return;
     }
 
@@ -117,11 +119,11 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
 
       if (error) throw error;
 
-      toast.success(`${reptileName} a été marqué comme vendu et archivé`);
+      toast.success(tx("{{name}} a été marqué comme vendu et archivé", { name: reptileName }));
       navigate("/reptiles");
     } catch (error) {
       console.error("Error archiving reptile:", error);
-      toast.error("Erreur lors de l'archivage");
+      toast.error(tx("Erreur lors de l'archivage"));
     } finally {
       setLoading(false);
     }
@@ -132,15 +134,15 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <DollarSign className="w-5 h-5" />
-          Marquer comme vendu
+          {tx("Marquer comme vendu")}
         </CardTitle>
         <CardDescription>
-          Archivez {reptileName} comme vendu. Les informations seront conservées pour la traçabilité.
+          {tx("Archivez {{name}} comme vendu. Les informations seront conservées pour la traçabilité.", { name: reptileName })}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="space-y-2">
-          <Label>Date de vente *</Label>
+          <Label>{tx("Date de vente *")}</Label>
           <Popover>
             <PopoverTrigger asChild>
               <Button
@@ -151,7 +153,7 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
                 )}
               >
                 <CalendarIcon className="mr-2 h-4 w-4" />
-                {date ? format(date, "PPP", { locale: fr }) : "Sélectionner une date"}
+                {date ? format(date, "PPP", { locale: dateFnsLocale() }) : tx("Sélectionner une date")}
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-auto p-0">
@@ -169,9 +171,9 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
         </div>
 
         <div className="space-y-2">
-          <Label>Notes (optionnel)</Label>
+          <Label>{tx("Notes (optionnel)")}</Label>
           <Textarea
-            placeholder="Ex: Vendu à M. Dupont, élevage Python Passion..."
+            placeholder={tx("Ex: Vendu à M. Dupont, élevage Python Passion...")}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             rows={4}
@@ -179,7 +181,7 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
         </div>
 
         <div className="space-y-2">
-          <Label>Document de vente (optionnel)</Label>
+          <Label>{tx("Document de vente (optionnel)")}</Label>
           {!documentFile ? (
             <div className="flex gap-2">
               <Button
@@ -189,7 +191,7 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
                 className="flex-1 gap-2"
               >
                 <Camera className="w-4 h-4" />
-                Prendre une photo
+                {tx("Prendre une photo")}
               </Button>
               <Button
                 type="button"
@@ -198,7 +200,7 @@ const SellTab = ({ reptileId, reptileName }: SellTabProps) => {
                 className="flex-1 gap-2"
               >
                 <FileUp className="w-4 h-4" />
-                Fichier
+                {tx("Fichier")}
               </Button>
               <input
                 id="file-upload-sell"

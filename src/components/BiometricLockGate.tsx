@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState, useRef, ReactNode } from "react";
 import { App as CapApp } from "@capacitor/app";
 import { Fingerprint, Lock } from "lucide-react";
@@ -36,7 +37,7 @@ const BiometricLockGate = ({ children }: Props) => {
         setLocked(false);
         return;
       }
-      const ok = await authenticateBiometric("Déverrouillez S-reptrack");
+      const ok = await authenticateBiometric(tx("Déverrouillez S-reptrack"));
       if (ok) setLocked(false);
     } finally {
       setAuthenticating(false);
@@ -76,9 +77,9 @@ const BiometricLockGate = ({ children }: Props) => {
           <Lock className="w-10 h-10 text-primary" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl font-semibold">S-reptrack verrouillé</h1>
+          <h1 className="text-2xl font-semibold">{tx("S-reptrack verrouillé")}</h1>
           <p className="text-sm text-muted-foreground">
-            Authentifiez-vous avec Face ID ou Touch ID pour accéder à vos reptiles.
+            {tx("Authentifiez-vous avec Face ID ou Touch ID pour accéder à vos reptiles.")}
           </p>
         </div>
         <Button
@@ -88,7 +89,7 @@ const BiometricLockGate = ({ children }: Props) => {
           className="w-full"
         >
           <Fingerprint className="w-5 h-5 mr-2" />
-          {authenticating ? "Authentification..." : "Déverrouiller"}
+          {authenticating ? tx("Authentification...") : tx("Déverrouiller")}
         </Button>
       </div>
     </div>

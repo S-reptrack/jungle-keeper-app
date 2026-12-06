@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
@@ -189,7 +190,7 @@ const Genealogy = () => {
   }, {} as Record<string, { reptile: Reptile; mother: GenealogyLink | null; father: GenealogyLink | null }>);
 
   if (authLoading) {
-    return <div className="min-h-screen flex items-center justify-center">Chargement...</div>;
+    return <div className="min-h-screen flex items-center justify-center">{tx("Chargement...")}</div>;
   }
 
   if (!user) {

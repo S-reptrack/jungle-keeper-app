@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { Home, List, Tag, Settings, Waves, User, Shield, BarChart3, GitBranch, Bell, Dna, HeartPulse, BookOpen, Thermometer } from "lucide-react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -96,7 +97,7 @@ const Navigation = () => {
               {totalDueCount > 0 && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="relative" aria-label="Notifications">
+                    <Button variant="ghost" size="sm" className="relative" aria-label={tx("Notifications")}>
                       <Bell className={`w-4 h-4 ${overdueCount > 0 ? 'text-destructive' : 'text-primary'}`} />
                       <span className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] rounded-full text-[10px] font-bold flex items-center justify-center text-primary-foreground ${overdueCount > 0 ? 'bg-destructive' : 'bg-primary'}`}>
                         {totalDueCount}
@@ -165,7 +166,7 @@ const Navigation = () => {
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => navigate("/register")}>
                       <BookOpen className="w-4 h-4 mr-2" />
-                      Registre entrées/sorties
+                      {tx("Registre entrées/sorties")}
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
@@ -201,7 +202,7 @@ const Navigation = () => {
           size="icon"
           style={{ bottom: nfcButtonBottom }}
           className="fixed right-4 z-40 h-16 w-16 rounded-full shadow-lg hover:shadow-xl transition-all bg-gradient-to-br from-primary to-primary/80 border-2 border-primary-foreground/20"
-          aria-label="Lecteur NFC"
+          aria-label={tx("Lecteur NFC")}
         >
           <Waves className="h-7 w-7" />
         </Button>

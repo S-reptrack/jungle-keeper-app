@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
@@ -239,13 +240,13 @@ const EditReptileDialog = ({
                     {t("reptile.name")}
                     {!canEditName && (
                       <span className="text-xs text-muted-foreground font-normal">
-                        (96h dépassées)
+                        {tx("(96h dépassées)")}
                       </span>
                     )}
                   </FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="Ex: Charlie" 
+                      placeholder={tx("Ex: Charlie")} 
                       {...field} 
                       disabled={!canEditName}
                       className={!canEditName ? "opacity-60 cursor-not-allowed" : ""}
@@ -253,7 +254,7 @@ const EditReptileDialog = ({
                   </FormControl>
                   {!canEditName && (
                     <p className="text-xs text-muted-foreground">
-                      Le nom ne peut être modifié que dans les 96h suivant la création.
+                      {tx("Le nom ne peut être modifié que dans les 96h suivant la création.")}
                     </p>
                   )}
                   <FormMessage />
@@ -459,7 +460,7 @@ const EditReptileDialog = ({
                   <div className="flex gap-2">
                     <Input
                       type="text"
-                      placeholder="JJ/MM/AAAA"
+                      placeholder={tx("JJ/MM/AAAA")}
                       value={birthDateInput}
                       onChange={(e) => handleDateInput(e.target.value, setBirthDateInput)}
                       onBlur={() => {
@@ -518,7 +519,7 @@ const EditReptileDialog = ({
                   <div className="flex gap-2">
                     <Input
                       type="text"
-                      placeholder="JJ/MM/AAAA"
+                      placeholder={tx("JJ/MM/AAAA")}
                       value={purchaseDateInput}
                       onChange={(e) => handleDateInput(e.target.value, setPurchaseDateInput)}
                       onBlur={() => {

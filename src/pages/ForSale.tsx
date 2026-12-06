@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -60,7 +61,7 @@ const ForSale = () => {
   };
 
   const formatDate = (dateString: string) => {
-    return parseDate(dateString).toLocaleDateString('fr-FR');
+    return parseDate(dateString).toLocaleDateString(uiLocale());
   };
 
   const calculateAge = (birthDate: string) => {
@@ -70,9 +71,9 @@ const ForSale = () => {
     const months = differenceInMonths(now, birth) % 12;
 
     if (years > 0) {
-      return `${years} an${years > 1 ? 's' : ''}${months > 0 ? ` ${months} mois` : ""}`;
+      return `${tx(years > 1 ? "{{count}} ans" : "{{count}} an", { count: years })}${months > 0 ? ` ${tx("{{count}} mois", { count: months })}` : ""}`;
     }
-    return `${months} mois`;
+    return tx("{{count}} mois", { count: months });
   };
 
   const getSexIcon = (sex: string | null) => {
@@ -82,14 +83,14 @@ const ForSale = () => {
   };
 
   const getSexLabel = (sex: string | null) => {
-    if (sex === "male") return "Mâle";
-    if (sex === "female") return "Femelle";
-    return "Inconnu";
+    if (sex === "male") return tx("Mâle");
+    if (sex === "female") return tx("Femelle");
+    return tx("Inconnu");
   };
 
   const groupBySpecies = (reptileList: Reptile[]) => {
     const grouped = reptileList.reduce((acc, reptile) => {
-      const species = reptile.species || "Non spécifié";
+      const species = reptile.species || tx("Non spécifié");
       if (!acc[species]) {
         acc[species] = [];
       }
@@ -105,7 +106,7 @@ const ForSale = () => {
       <div className="min-h-screen bg-background">
         <Navigation />
         <main className="max-w-7xl mx-auto px-4 py-8 md:mt-16">
-          <p className="text-center text-muted-foreground">Chargement...</p>
+          <p className="text-center text-muted-foreground">{tx("Chargement...")}</p>
         </main>
       </div>
     );
@@ -127,13 +128,13 @@ const ForSale = () => {
             className="mb-4 -ml-2"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour
+            {tx("Retour")}
           </Button>
           <div className="flex items-center gap-3">
             <Tag className="w-8 h-8 text-primary" />
             <div>
-              <h1 className="text-3xl font-bold text-foreground mb-2">À vendre</h1>
-              <p className="text-muted-foreground">{reptiles.length} reptile{reptiles.length > 1 ? 's' : ''} à vendre</p>
+              <h1 className="text-3xl font-bold text-foreground mb-2">{tx("À vendre")}</h1>
+              <p className="text-muted-foreground">{tx(reptiles.length > 1 ? "{{count}} reptiles à vendre" : "{{count}} reptile à vendre", { count: reptiles.length })}</p>
             </div>
           </div>
         </div>
@@ -141,7 +142,7 @@ const ForSale = () => {
         {reptiles.length === 0 ? (
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-muted-foreground">Aucun reptile à vendre pour le moment</p>
+              <p className="text-muted-foreground">{tx("Aucun reptile à vendre pour le moment")}</p>
             </CardContent>
           </Card>
         ) : (
@@ -177,15 +178,15 @@ const ReptileForSaleCard = ({ reptile }: ReptileForSaleCardProps) => {
     const months = differenceInMonths(now, birth) % 12;
 
     if (years > 0) {
-      return `${years} an${years > 1 ? 's' : ''}${months > 0 ? ` ${months} mois` : ""}`;
+      return `${tx(years > 1 ? "{{count}} ans" : "{{count}} an", { count: years })}${months > 0 ? ` ${tx("{{count}} mois", { count: months })}` : ""}`;
     }
-    return `${months} mois`;
+    return tx("{{count}} mois", { count: months });
   };
 
   const getSexLabel = (sex: string | null) => {
-    if (sex === "male") return "Mâle";
-    if (sex === "female") return "Femelle";
-    return "Inconnu";
+    if (sex === "male") return tx("Mâle");
+    if (sex === "female") return tx("Femelle");
+    return tx("Inconnu");
   };
 
   const getSexIcon = (sex: string | null) => {
@@ -211,7 +212,7 @@ const ReptileForSaleCard = ({ reptile }: ReptileForSaleCardProps) => {
           )}
           <div className="absolute top-3 right-3">
             <Badge variant="outline" className="border-primary text-primary bg-background/90 backdrop-blur-sm">
-              À vendre
+              {tx("À vendre")}
             </Badge>
           </div>
         </div>
@@ -232,7 +233,7 @@ const ReptileForSaleCard = ({ reptile }: ReptileForSaleCardProps) => {
           
           <CardContent className="p-0 space-y-3">
             <div className="flex justify-between items-center">
-              <span className="text-sm text-muted-foreground">Sexe</span>
+              <span className="text-sm text-muted-foreground">{tx("Sexe")}</span>
               <Badge variant="outline" className="inline-flex flex-col items-center justify-center gap-0 whitespace-nowrap leading-none py-1">
                 <span className="text-xs leading-none">{getSexLabel(reptile.sex)}</span>
                 <span className="h-3.5 leading-none text-xs flex items-center justify-center">
@@ -243,7 +244,7 @@ const ReptileForSaleCard = ({ reptile }: ReptileForSaleCardProps) => {
             
             {reptile.morphs && reptile.morphs.length > 0 && (
               <div className="flex justify-between items-center">
-                <span className="text-sm text-muted-foreground">Mutations</span>
+                <span className="text-sm text-muted-foreground">{tx("Mutations")}</span>
                 <span className="font-medium text-foreground">{reptile.morphs.join(", ")}</span>
               </div>
             )}
@@ -251,7 +252,7 @@ const ReptileForSaleCard = ({ reptile }: ReptileForSaleCardProps) => {
             <div className="flex justify-between items-center">
               <span className="text-sm text-muted-foreground flex items-center gap-2">
                 <Scale className="w-4 h-4" />
-                Poids
+                {tx("Poids")}
               </span>
               <span className="font-medium text-foreground">{reptile.weight}g</span>
             </div>

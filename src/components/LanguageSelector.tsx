@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -21,7 +22,7 @@ const LanguageSelector = () => {
           className="h-11 w-7 shrink-0 rounded-lg hover:bg-muted/50 transition-colors md:w-10"
         >
           <Languages className="h-5 w-5" />
-          <span className="sr-only">Select language</span>
+          <span className="sr-only">{tx("Select language")}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="bg-card border-border">

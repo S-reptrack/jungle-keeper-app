@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -203,9 +204,8 @@ const Reptiles = () => {
         feedDate.setHours(0, 0, 0, 0);
         const diffTime = today.getTime() - feedDate.getTime();
         const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
-        if (diffDays === 0) return t("timeAgo.today");
-        if (diffDays === 1) return t("timeAgo.yesterday");
-        return t("timeAgo.daysAgo", { days: diffDays });
+        // Day count only: the wording is chosen when displayed, in the current language.
+        return String(diffDays);
       };
 
       const feedingsMap: Record<string, string> = {};
@@ -250,11 +250,20 @@ const Reptiles = () => {
     }
   };
 
+  const fedLabel = (reptileId: string) => {
+    const stored = lastFeedings[reptileId];
+    if (stored === undefined) return t("common.never");
+    const days = Number(stored);
+    if (days === 0) return t("timeAgo.today");
+    if (days === 1) return t("timeAgo.yesterday");
+    return t("timeAgo.daysAgo", { days });
+  };
+
   const calculateAge = (birthDate: string | null | undefined) => {
-    if (!birthDate) return "Inconnu";
+    if (!birthDate) return tx("Inconnu");
     
     const birth = new Date(birthDate);
-    if (isNaN(birth.getTime())) return "Inconnu";
+    if (isNaN(birth.getTime())) return tx("Inconnu");
     
     const today = new Date();
     let years = today.getFullYear() - birth.getFullYear();
@@ -267,19 +276,19 @@ const Reptiles = () => {
     }
     
     if (years > 0) {
-      return `${years} an${years > 1 ? 's' : ''}`;
+      return tx(years > 1 ? "{{count}} ans" : "{{count}} an", { count: years });
     }
     if (months > 0) {
-      return `${months} mois`;
+      return tx("{{count}} mois", { count: months });
     }
-    return "< 1 mois";
+    return tx("< 1 mois");
   };
 
   // Trier par espèce puis par nom alphabétique
   const sortBySpeciesAndName = (reptileList: any[]) => {
     return [...reptileList].sort((a, b) => {
-      const speciesA = (a.species || "Non spécifié").toLowerCase();
-      const speciesB = (b.species || "Non spécifié").toLowerCase();
+      const speciesA = (a.species || tx("Non spécifié")).toLowerCase();
+      const speciesB = (b.species || tx("Non spécifié")).toLowerCase();
       if (speciesA !== speciesB) {
         return speciesA.localeCompare(speciesB);
       }
@@ -291,7 +300,7 @@ const Reptiles = () => {
 
   const groupBySpecies = (reptileList: any[]) => {
     const grouped = reptileList.reduce((acc, reptile) => {
-      const species = reptile.species || "Non spécifié";
+      const species = reptile.species || tx("Non spécifié");
       if (!acc[species]) {
         acc[species] = [];
       }
@@ -348,7 +357,7 @@ const Reptiles = () => {
   };
 
   if (authLoading) {
-    return <div className="min-h-screen flex items-center justify-center">Chargement...</div>;
+    return <div className="min-h-screen flex items-center justify-center">{tx("Chargement...")}</div>;
   }
 
   if (!user) {
@@ -371,20 +380,20 @@ const Reptiles = () => {
         </div>
         
         {loading ? (
-          <div className="text-center py-12">Chargement...</div>
+          <div className="text-center py-12">{tx("Chargement...")}</div>
         ) : (
           <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
             <TabsList className={`mb-6 w-full grid ${role === "admin" && testReptiles.length > 0 ? "grid-cols-4" : "grid-cols-3"}`}>
               <TabsTrigger value="active" className="gap-2">
-                Actifs
+                {tx("Actifs")}
                 <Badge variant="secondary">{reptiles.length}</Badge>
               </TabsTrigger>
               <TabsTrigger value="archived" className="gap-2">
-                Archivés
+                {tx("Archivés")}
                 <Badge variant="secondary">{archivedReptiles.length}</Badge>
               </TabsTrigger>
               <TabsTrigger value="transferred" className="gap-2">
-                Transférés
+                {tx("Transférés")}
                 <Badge variant="secondary">{transferredReptiles.length}</Badge>
               </TabsTrigger>
               {role === "admin" && testReptiles.length > 0 && (
@@ -403,45 +412,45 @@ const Reptiles = () => {
                     <Input
                       value={search}
                       onChange={(e) => { setSearch(e.target.value); setActivePage(1); }}
-                      placeholder="Rechercher un nom, une espèce, un n° d'identification…"
+                      placeholder={tx("Rechercher un nom, une espèce, un n° d'identification…")}
                       className="pl-9 text-base"
-                      aria-label="Rechercher un reptile"
+                      aria-label={tx("Rechercher un reptile")}
                     />
                   </div>
                   <Select value={speciesFilter} onValueChange={(v) => { setSpeciesFilter(v); setActivePage(1); }}>
-                    <SelectTrigger className="sm:w-48" aria-label="Filtrer par espèce"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="sm:w-48" aria-label={tx("Filtrer par espèce")}><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">Toutes les espèces</SelectItem>
+                      <SelectItem value="all">{tx("Toutes les espèces")}</SelectItem>
                       {speciesOptions.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
                     </SelectContent>
                   </Select>
                   <Select value={sexFilter} onValueChange={(v) => { setSexFilter(v); setActivePage(1); }}>
-                    <SelectTrigger className="sm:w-40" aria-label="Filtrer par sexe"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="sm:w-40" aria-label={tx("Filtrer par sexe")}><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">Tous les sexes</SelectItem>
-                      <SelectItem value="male">Mâles</SelectItem>
-                      <SelectItem value="female">Femelles</SelectItem>
-                      <SelectItem value="unknown">Indéterminés</SelectItem>
+                      <SelectItem value="all">{tx("Tous les sexes")}</SelectItem>
+                      <SelectItem value="male">{tx("Mâles")}</SelectItem>
+                      <SelectItem value="female">{tx("Femelles")}</SelectItem>
+                      <SelectItem value="unknown">{tx("Indéterminés")}</SelectItem>
                     </SelectContent>
                   </Select>
                   <Select value={statusFilter} onValueChange={(v) => { setStatusFilter(v); setActivePage(1); }}>
-                    <SelectTrigger className="sm:w-40" aria-label="Filtrer par statut"><SelectValue /></SelectTrigger>
+                    <SelectTrigger className="sm:w-40" aria-label={tx("Filtrer par statut")}><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="all">Tous les statuts</SelectItem>
-                      <SelectItem value="active">Actifs</SelectItem>
-                      <SelectItem value="for_sale">À vendre</SelectItem>
+                      <SelectItem value="all">{tx("Tous les statuts")}</SelectItem>
+                      <SelectItem value="active">{tx("Actifs")}</SelectItem>
+                      <SelectItem value="for_sale">{tx("À vendre")}</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               )}
               {reptiles.length === 0 ? (
                 <div className="text-center py-12 border border-dashed border-border rounded-lg">
-                  <p className="text-muted-foreground mb-4">Aucun reptile actif</p>
+                  <p className="text-muted-foreground mb-4">{tx("Aucun reptile actif")}</p>
                   <AddReptileDialog onReptileAdded={fetchReptiles} />
                 </div>
               ) : filteredActive.length === 0 ? (
                 <div className="text-center py-12 border border-dashed border-border rounded-lg text-muted-foreground">
-                  Aucun reptile ne correspond à votre recherche.
+                  {tx("Aucun reptile ne correspond à votre recherche.")}
                 </div>
               ) : (
                 <>
@@ -459,7 +468,7 @@ const Reptiles = () => {
                                 species={reptile.species}
                                 age={reptile.birth_date ? calculateAge(reptile.birth_date) : t("reptile.unknown")}
                                 weight={`${reptile.weight || 0}g`}
-                                lastFed={lastFeedings[reptile.id] || t("common.never")}
+                                lastFed={fedLabel(reptile.id)}
                                 image={reptile.image_url}
                                 daysUntilHatch={daysUntilHatch[reptile.id]}
                                 status={reptile.status}
@@ -477,7 +486,7 @@ const Reptiles = () => {
                                 species={reptile.species}
                                 age={reptile.birth_date ? calculateAge(reptile.birth_date) : t("reptile.unknown")}
                                 weight={`${reptile.weight || 0}g`}
-                                lastFed={lastFeedings[reptile.id] || t("common.never")}
+                                lastFed={fedLabel(reptile.id)}
                                 image={reptile.image_url}
                                 daysUntilHatch={daysUntilHatch[reptile.id]}
                                 status={reptile.status}
@@ -502,7 +511,7 @@ const Reptiles = () => {
             <TabsContent value="archived">
               {archivedReptiles.length === 0 ? (
                 <div className="text-center py-12 border border-dashed border-border rounded-lg">
-                  <p className="text-muted-foreground">Aucun reptile archivé</p>
+                  <p className="text-muted-foreground">{tx("Aucun reptile archivé")}</p>
                 </div>
               ) : (
                 <>
@@ -520,7 +529,7 @@ const Reptiles = () => {
                                   species={reptile.species}
                                   age={reptile.birth_date ? calculateAge(reptile.birth_date) : t("reptile.unknown")}
                                   weight={`${reptile.weight || 0}g`}
-                                  lastFed={lastFeedings[reptile.id] || t("common.never")}
+                                  lastFed={fedLabel(reptile.id)}
                                   image={reptile.image_url}
                                   daysUntilHatch={daysUntilHatch[reptile.id]}
                                   sex={reptile.sex}
@@ -545,7 +554,7 @@ const Reptiles = () => {
                                   species={reptile.species}
                                   age={reptile.birth_date ? calculateAge(reptile.birth_date) : t("reptile.unknown")}
                                   weight={`${reptile.weight || 0}g`}
-                                  lastFed={lastFeedings[reptile.id] || t("common.never")}
+                                  lastFed={fedLabel(reptile.id)}
                                   image={reptile.image_url}
                                   daysUntilHatch={daysUntilHatch[reptile.id]}
                                   sex={reptile.sex}
@@ -576,7 +585,7 @@ const Reptiles = () => {
             <TabsContent value="transferred">
               {transferredReptiles.length === 0 ? (
                 <div className="text-center py-12 border border-dashed border-border rounded-lg">
-                  <p className="text-muted-foreground">Aucun animal transféré</p>
+                  <p className="text-muted-foreground">{tx("Aucun animal transféré")}</p>
                 </div>
               ) : (
                 <>
@@ -594,7 +603,7 @@ const Reptiles = () => {
                                   species={reptile.species}
                                   age={reptile.birth_date ? calculateAge(reptile.birth_date) : t("reptile.unknown")}
                                   weight={`${reptile.weight || 0}g`}
-                                  lastFed={lastFeedings[reptile.id] || t("common.never")}
+                                  lastFed={fedLabel(reptile.id)}
                                   image={reptile.image_url}
                                   daysUntilHatch={daysUntilHatch[reptile.id]}
                                   sex={reptile.sex}
@@ -603,7 +612,7 @@ const Reptiles = () => {
                                   variant="outline" 
                                   className="absolute top-4 right-4 z-10 border-yellow-500 text-yellow-700 dark:text-yellow-400 bg-card"
                                 >
-                                  Transféré
+                                  {tx("Transféré")}
                                   {reptile.transferred_at && ` - ${new Date(reptile.transferred_at).toLocaleDateString(i18n.language)}`}
                                 </Badge>
                               </div>
@@ -619,7 +628,7 @@ const Reptiles = () => {
                                   species={reptile.species}
                                   age={reptile.birth_date ? calculateAge(reptile.birth_date) : t("reptile.unknown")}
                                   weight={`${reptile.weight || 0}g`}
-                                  lastFed={lastFeedings[reptile.id] || t("common.never")}
+                                  lastFed={fedLabel(reptile.id)}
                                   image={reptile.image_url}
                                   daysUntilHatch={daysUntilHatch[reptile.id]}
                                   sex={reptile.sex}
@@ -629,7 +638,7 @@ const Reptiles = () => {
                                   variant="outline" 
                                   className="absolute top-1.5 right-1.5 z-10 border-yellow-500 text-yellow-700 dark:text-yellow-400 bg-card text-xs"
                                 >
-                                  Transféré
+                                  {tx("Transféré")}
                                 </Badge>
                               </div>
                             ))}
@@ -663,7 +672,7 @@ const Reptiles = () => {
                               species={reptile.species}
                               age={reptile.birth_date ? calculateAge(reptile.birth_date) : t("reptile.unknown")}
                               weight={`${reptile.weight || 0}g`}
-                              lastFed={lastFeedings[reptile.id] || t("common.never")}
+                              lastFed={fedLabel(reptile.id)}
                               image={reptile.image_url}
                               sex={reptile.sex}
                               status={reptile.status}
@@ -680,7 +689,7 @@ const Reptiles = () => {
                               species={reptile.species}
                               age={reptile.birth_date ? calculateAge(reptile.birth_date) : t("reptile.unknown")}
                               weight={`${reptile.weight || 0}g`}
-                              lastFed={lastFeedings[reptile.id] || t("common.never")}
+                              lastFed={fedLabel(reptile.id)}
                               image={reptile.image_url}
                               showImage={!isMobile}
                               sex={reptile.sex}

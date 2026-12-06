@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { LayoutGrid, List, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -21,7 +22,7 @@ const ViewModeSelector = ({ viewMode, onViewModeChange, className }: ViewModeSel
           viewMode === "grid" && "bg-background shadow-sm"
         )}
         onClick={() => onViewModeChange("grid")}
-        title="Vue grille avec photos"
+        title={tx("Vue grille avec photos")}
       >
         <LayoutGrid className="h-4 w-4" />
       </Button>
@@ -33,7 +34,7 @@ const ViewModeSelector = ({ viewMode, onViewModeChange, className }: ViewModeSel
           viewMode === "list-with-photos" && "bg-background shadow-sm"
         )}
         onClick={() => onViewModeChange("list-with-photos")}
-        title="Vue liste avec miniatures"
+        title={tx("Vue liste avec miniatures")}
       >
         <Image className="h-4 w-4" />
       </Button>
@@ -45,7 +46,7 @@ const ViewModeSelector = ({ viewMode, onViewModeChange, className }: ViewModeSel
           viewMode === "list" && "bg-background shadow-sm"
         )}
         onClick={() => onViewModeChange("list")}
-        title="Vue liste compacte"
+        title={tx("Vue liste compacte")}
       >
         <List className="h-4 w-4" />
       </Button>

@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -73,7 +74,7 @@ const ReproductionReptilesList = () => {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("fr-FR", {
+    return date.toLocaleDateString(uiLocale(), {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -82,13 +83,13 @@ const ReproductionReptilesList = () => {
 
   const getActionLabel = (action: string) => {
     const labels: Record<string, string> = {
-      introduction: "Introduction",
-      mating: "Accouplement",
-      separation: "Séparation",
-      prelaying_shed: "Mue pré-ponte",
-      laying: "Ponte",
-      birth: "Mise bas",
-      other: "Autre",
+      introduction: tx("Introduction"),
+      mating: tx("Accouplement"),
+      separation: tx("Séparation"),
+      prelaying_shed: tx("Mue pré-ponte"),
+      laying: tx("Ponte"),
+      birth: tx("Mise bas"),
+      other: tx("Autre"),
     };
     return labels[action] || action;
   };
@@ -98,7 +99,7 @@ const ReproductionReptilesList = () => {
       <div className="min-h-screen bg-background">
         <Navigation />
         <main className="max-w-7xl mx-auto px-4 py-8 md:mt-16">
-          <p className="text-center text-muted-foreground">Chargement...</p>
+          <p className="text-center text-muted-foreground">{tx("Chargement...")}</p>
         </main>
       </div>
     );
@@ -116,11 +117,11 @@ const ReproductionReptilesList = () => {
             className="mb-4 -ml-2"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour
+            {tx("Retour")}
           </Button>
           <div className="flex items-center gap-2 mb-2">
             <Heart className="w-8 h-8 text-primary" />
-            <h1 className="text-3xl font-bold text-foreground">Reproduction</h1>
+            <h1 className="text-3xl font-bold text-foreground">{tx("Reproduction")}</h1>
           </div>
           <p className="text-muted-foreground">
             {reproductionRecords.length} reptile{reproductionRecords.length > 1 ? 's' : ''} avec des observations de reproduction
@@ -130,7 +131,7 @@ const ReproductionReptilesList = () => {
         {reproductionRecords.length === 0 ? (
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-muted-foreground">Aucune observation de reproduction</p>
+              <p className="text-muted-foreground">{tx("Aucune observation de reproduction")}</p>
             </CardContent>
           </Card>
         ) : (
@@ -165,7 +166,7 @@ const ReproductionReptilesList = () => {
                           </span>
                           {record.expected_hatch_date && record.reptile.sex === "female" && (
                             <Badge variant="default" className="text-xs">
-                              🥚 Éclosion prévue: {formatDate(record.expected_hatch_date)}
+                              🥚 {tx("Éclosion prévue:")} {formatDate(record.expected_hatch_date)}
                             </Badge>
                           )}
                         </div>

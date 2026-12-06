@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useTranslation } from "react-i18next";
@@ -293,7 +294,7 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
                 <FormItem>
                   <FormLabel>{t("reptile.name")}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Ex: Charlie" {...field} />
+                    <Input placeholder={tx("Ex: Charlie")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -466,7 +467,7 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
                             value={morphSearch}
                             onValueChange={setMorphSearch}
                           />
-                          <CommandEmpty>Aucune mutation trouvée</CommandEmpty>
+                          <CommandEmpty>{tx("Aucune mutation trouvée")}</CommandEmpty>
                           <CommandGroup className="max-h-[200px] overflow-y-auto">
                             {availableMorphs
                               .filter(morph => 
@@ -535,7 +536,7 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
                   <div className="flex gap-2">
                     <Input
                       type="text"
-                      placeholder="JJ/MM/AAAA"
+                      placeholder={tx("JJ/MM/AAAA")}
                       value={birthDateInput}
                       onChange={(e) => handleDateInput(e.target.value, setBirthDateInput)}
                       onBlur={() => {
@@ -617,7 +618,7 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
                   onCheckedChange={(checked) => setIsTestEntry(!!checked)}
                 />
                 <label htmlFor="isTestEntry" className="text-sm font-normal cursor-pointer text-muted-foreground">
-                  🧪 Fiche de test (sera séparée des vrais animaux)
+                  {tx("🧪 Fiche de test (sera séparée des vrais animaux)")}
                 </label>
               </div>
             )}
@@ -646,7 +647,7 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
                     <div className="flex gap-2">
                       <Input
                         type="text"
-                        placeholder="JJ/MM/AAAA"
+                        placeholder={tx("JJ/MM/AAAA")}
                         value={purchaseDateInput}
                         onChange={(e) => handleDateInput(e.target.value, setPurchaseDateInput)}
                         onBlur={() => {
@@ -698,24 +699,24 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
             )}
 
             <div className="space-y-3 rounded-md border p-3">
-              <p className="text-sm font-semibold">Registre des entrées (facultatif)</p>
+              <p className="text-sm font-semibold">{tx("Registre des entrées (facultatif)")}</p>
               <div className="grid grid-cols-2 gap-2">
-                <Input placeholder="N° d'identification" value={regIdNumber} maxLength={100} onChange={(e) => setRegIdNumber(e.target.value)} />
-                <Input placeholder="N° CITES" value={regCites} maxLength={100} onChange={(e) => setRegCites(e.target.value)} />
+                <Input placeholder={tx("N° d'identification")} value={regIdNumber} maxLength={100} onChange={(e) => setRegIdNumber(e.target.value)} />
+                <Input placeholder={tx("N° CITES")} value={regCites} maxLength={100} onChange={(e) => setRegCites(e.target.value)} />
               </div>
               <Select value={regEntryType || undefined} onValueChange={setRegEntryType}>
-                <SelectTrigger><SelectValue placeholder="Type d'entrée" /></SelectTrigger>
+                <SelectTrigger><SelectValue placeholder={tx("Type d'entrée")} /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="purchase">Achat</SelectItem>
-                  <SelectItem value="donation">Don</SelectItem>
-                  <SelectItem value="placement">Placement</SelectItem>
-                  <SelectItem value="birth">Naissance à l'élevage</SelectItem>
-                  <SelectItem value="exchange">Échange</SelectItem>
-                  <SelectItem value="rescue">Recueil / sauvetage</SelectItem>
-                  <SelectItem value="other">Autre</SelectItem>
+                  <SelectItem value="purchase">{tx("Achat")}</SelectItem>
+                  <SelectItem value="donation">{tx("Don")}</SelectItem>
+                  <SelectItem value="placement">{tx("Placement")}</SelectItem>
+                  <SelectItem value="birth">{tx("Naissance à l'élevage")}</SelectItem>
+                  <SelectItem value="exchange">{tx("Échange")}</SelectItem>
+                  <SelectItem value="rescue">{tx("Recueil / sauvetage")}</SelectItem>
+                  <SelectItem value="other">{tx("Autre")}</SelectItem>
                 </SelectContent>
               </Select>
-              <Input placeholder="Provenance (nom de l'éleveur, adresse…)" value={regOrigin} maxLength={200} onChange={(e) => setRegOrigin(e.target.value)} />
+              <Input placeholder={tx("Provenance (nom de l'éleveur, adresse…)")} value={regOrigin} maxLength={200} onChange={(e) => setRegOrigin(e.target.value)} />
             </div>
 
             <div className="flex gap-2 pt-4">

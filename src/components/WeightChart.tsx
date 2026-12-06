@@ -107,8 +107,8 @@ const WeightChart = ({ reptileId }: WeightChartProps) => {
   return (
     <>
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-          <div>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3 space-y-0 pb-2">
+          <div className="min-w-0 break-words">
             <CardTitle>{t("weightChart.title")}</CardTitle>
             <CardDescription>
               {records.length > 0

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -77,7 +78,7 @@ const Auth = () => {
       setCheckingBreach(false);
 
       if (!validation.isValid) {
-        toast.error("Mot de passe non valide", {
+        toast.error(tx("Mot de passe non valide"), {
           description: validation.errors[0]
         });
         return;
@@ -93,7 +94,7 @@ const Auth = () => {
           password,
         });
         if (error) throw error;
-        toast.success("Connexion réussie!");
+        toast.success(tx("Connexion réussie!"));
       } else {
         const { error } = await supabase.auth.signUp({
           email,
@@ -103,10 +104,10 @@ const Auth = () => {
           },
         });
         if (error) throw error;
-        toast.success("Inscription réussie! Vous pouvez maintenant vous connecter.");
+        toast.success(tx("Inscription réussie! Vous pouvez maintenant vous connecter."));
       }
     } catch (error: any) {
-      toast.error(error.message || "Une erreur est survenue");
+      toast.error(error.message || tx("Une erreur est survenue"));
     } finally {
       setLoading(false);
     }
@@ -161,7 +162,7 @@ const Auth = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         <div className="absolute bottom-8 left-4 right-4 md:left-8">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">
-            {t("common.appName")} <span className="sr-only">— Connexion</span>
+            {t("common.appName")} <span className="sr-only">{tx("— Connexion")}</span>
           </h1>
         </div>
       </div>

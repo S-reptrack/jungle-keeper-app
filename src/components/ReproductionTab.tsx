@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus, Calendar, Eye, Trash2, CheckCircle, ImagePlus, Images } from "lucide-react";
@@ -667,7 +668,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                         <div className="flex gap-2">
                           <Input
                             type="text"
-                            placeholder="JJ/MM/AAAA"
+                            placeholder={tx("JJ/MM/AAAA")}
                             value={dateInput}
                             onChange={(e) => handleDateInput(e.target.value)}
                             onBlur={() => {

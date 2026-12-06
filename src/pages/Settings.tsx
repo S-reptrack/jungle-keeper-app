@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useTranslation } from "react-i18next";
 import { Moon, Sun, Globe, LogOut, User, Shield, Send, ArrowLeft, MessageSquare, Fingerprint } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -57,13 +58,13 @@ const Settings = () => {
       // Demande une auth pour confirmer que ça marche avant d'activer
       const ok = await authenticateBiometric("Activer le verrou Face ID");
       if (!ok) {
-        toast.error("Authentification échouée. Verrou non activé.");
+        toast.error(tx("Authentification échouée. Verrou non activé."));
         return;
       }
     }
     setBiometricLockEnabled(enabled);
     setBiometricLockState(enabled);
-    toast.success(enabled ? "Verrou Face ID activé" : "Verrou Face ID désactivé");
+    toast.success(enabled ? tx("Verrou Face ID activé") : tx("Verrou Face ID désactivé"));
   };
 
   const handleSignOut = async () => {
@@ -96,7 +97,7 @@ const Settings = () => {
             className="mb-4 -ml-2"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour
+            {tx("Retour")}
           </Button>
           <h1 className="text-3xl font-bold text-foreground mb-2">
             {t("common.settings")}
@@ -114,7 +115,7 @@ const Settings = () => {
           <SubscriptionCard />
 
           {/* Mon élevage (CDC / AOE) */}
-          <PremiumFeatureGate featureName="Mon élevage (CDC / AOE)">
+          <PremiumFeatureGate featureName={tx("Mon élevage (CDC / AOE)")}>
             <BreederInfoCard />
           </PremiumFeatureGate>
 
@@ -233,18 +234,18 @@ const Settings = () => {
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <Fingerprint className="w-5 h-5" />
-                  Sécurité
+                  {tx("Sécurité")}
                 </CardTitle>
                 <CardDescription>
-                  Protégez l'accès à vos reptiles avec Face ID ou Touch ID.
+                  {tx("Protégez l'accès à vos reptiles avec Face ID ou Touch ID.")}
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="flex items-center justify-between">
                   <div className="space-y-0.5 pr-4">
-                    <Label htmlFor="biometric-lock">Verrou Face ID / Touch ID</Label>
+                    <Label htmlFor="biometric-lock">{tx("Verrou Face ID / Touch ID")}</Label>
                     <p className="text-sm text-muted-foreground">
-                      Demande une authentification biométrique à chaque ouverture de l'app.
+                      {tx("Demande une authentification biométrique à chaque ouverture de l'app.")}
                     </p>
                   </div>
                   <Switch
@@ -264,13 +265,13 @@ const Settings = () => {
                 <Send className="w-5 h-5" />
                 {t("transfer.pageTitle")}
               </CardTitle>
-              <CardDescription>Gérez les transferts d'animaux envoyés et reçus</CardDescription>
+              <CardDescription>{tx("Gérez les transferts d'animaux envoyés et reçus")}</CardDescription>
             </CardHeader>
             <CardContent>
               <Link to="/transfers">
                 <Button variant="outline" className="w-full">
                   <Send className="w-4 h-4 mr-2" />
-                  Voir les transferts
+                  {tx("Voir les transferts")}
                 </Button>
               </Link>
             </CardContent>

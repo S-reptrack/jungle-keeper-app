@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { Users, Calendar, Activity, TrendingUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -285,9 +286,17 @@ const Index = () => {
     const diffTime = today.getTime() - feedDate.getTime();
     const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
     
-    if (diffDays === 0) return t("timeAgo.today");
-    if (diffDays === 1) return t("timeAgo.yesterday");
-    return t("timeAgo.daysAgo", { days: diffDays });
+    // Day count only: the wording is chosen when displayed, in the current language.
+        return String(diffDays);
+  };
+
+  const fedLabel = (reptileId: string) => {
+    const stored = lastFeedings[reptileId];
+    if (stored === undefined) return t("common.never");
+    const days = Number(stored);
+    if (days === 0) return t("timeAgo.today");
+    if (days === 1) return t("timeAgo.yesterday");
+    return t("timeAgo.daysAgo", { days });
   };
 
   const calculateAge = (birthDate: string) => {
@@ -324,7 +333,7 @@ const Index = () => {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
         <div className="absolute bottom-8 left-4 right-4 md:left-8">
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2">
-            {t("common.appName")} <span className="sr-only">— Tableau de bord d'élevage</span>
+            {t("common.appName")} <span className="sr-only">{tx("— Tableau de bord d'élevage")}</span>
           </h1>
           <p className="text-lg text-muted-foreground">
             {t("common.tagline")}
@@ -361,7 +370,7 @@ const Index = () => {
             onClick={() => navigate("/health")}
           />
           <StatsCard
-            title="Reproduction et Éclosion"
+            title={tx("Reproduction et Éclosion")}
             value={stats.reproduction.toString()}
             icon={TrendingUp}
             onClick={() => navigate("/reproduction")}
@@ -372,7 +381,7 @@ const Index = () => {
         {upcomingHatchings.length > 0 && (
           <div className="mb-12">
             <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-foreground">Éclosions en cours</h2>
+              <h2 className="text-2xl font-bold text-foreground">{tx("Éclosions en cours")}</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {upcomingHatchings.map((hatching) => (
@@ -399,7 +408,7 @@ const Index = () => {
           
           {reptiles.length === 0 ? (
             <div className="text-center py-12 border border-dashed border-border rounded-lg">
-              <p className="text-muted-foreground mb-4">Aucun reptile pour le moment</p>
+              <p className="text-muted-foreground mb-4">{tx("Aucun reptile pour le moment")}</p>
               <AddReptileDialog onReptileAdded={fetchReptiles} />
             </div>
           ) : (
@@ -410,9 +419,9 @@ const Index = () => {
                   id={reptile.id}
                   name={reptile.name}
                   species={reptile.species}
-                  age={reptile.birth_date ? calculateAge(reptile.birth_date) : "Inconnu"}
+                  age={reptile.birth_date ? calculateAge(reptile.birth_date) : tx("Inconnu")}
                   weight={`${reptile.weight || 0}g`}
-                  lastFed={lastFeedings[reptile.id] || "Jamais"}
+                  lastFed={fedLabel(reptile.id)}
                   image={reptile.image_url}
                   hasHealthIssue={reptilesWithHealthIssues.has(reptile.id)}
                   hasReproductionActivity={reptilesWithReproduction.has(reptile.id)}

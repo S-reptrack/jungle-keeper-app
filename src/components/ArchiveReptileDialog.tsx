@@ -1,3 +1,5 @@
+import { tx } from "@/lib/uiText";
+import { dateFnsLocale } from "@/lib/dateLocale";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Archive, Camera, FileUp, X } from "lucide-react";
@@ -56,7 +58,7 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
       }
     } catch (error) {
       console.error("Error taking photo:", error);
-      toast.error("Erreur lors de la prise de photo");
+      toast.error(tx("Erreur lors de la prise de photo"));
     }
   };
 
@@ -73,7 +75,7 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
           setDocumentPreview("pdf");
         }
       } else {
-        toast.error("Format non supporté. Veuillez utiliser un PDF ou une image.");
+        toast.error(tx("Format non supporté. Veuillez utiliser un PDF ou une image."));
       }
     }
   };
@@ -85,7 +87,7 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
 
   const handleSubmit = async () => {
     if (!date) {
-      toast.error("Veuillez sélectionner une date");
+      toast.error(tx("Veuillez sélectionner une date"));
       return;
     }
 
@@ -128,14 +130,14 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
 
       toast.success(
         status === "deceased" 
-          ? "Le reptile a été marqué comme décédé" 
-          : "Le reptile a été marqué comme vendu"
+          ? tx("Le reptile a été marqué comme décédé") 
+          : tx("Le reptile a été marqué comme vendu")
       );
       setOpen(false);
       onArchived();
     } catch (error) {
       console.error("Error archiving reptile:", error);
-      toast.error("Erreur lors de l'archivage");
+      toast.error(tx("Erreur lors de l'archivage"));
     } finally {
       setLoading(false);
     }
@@ -146,33 +148,33 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
       <DialogTrigger asChild>
         <Button variant="outline" className="gap-2">
           <Archive className="w-4 h-4" />
-          Archiver
+          {tx("Archiver")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>Archiver le reptile</DialogTitle>
+          <DialogTitle>{tx("Archiver le reptile")}</DialogTitle>
           <DialogDescription>
-            Marquez le reptile comme décédé ou vendu. La fiche sera archivée mais conservée pour la traçabilité.
+            {tx("Marquez le reptile comme décédé ou vendu. La fiche sera archivée mais conservée pour la traçabilité.")}
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Raison de l'archivage</Label>
+            <Label>{tx("Raison de l'archivage")}</Label>
             <RadioGroup value={status} onValueChange={(v) => setStatus(v as "deceased" | "sold")}>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="deceased" id="deceased" />
-                <Label htmlFor="deceased" className="cursor-pointer">Décès</Label>
+                <Label htmlFor="deceased" className="cursor-pointer">{tx("Décès")}</Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="sold" id="sold" />
-                <Label htmlFor="sold" className="cursor-pointer">Vente</Label>
+                <Label htmlFor="sold" className="cursor-pointer">{tx("Vente")}</Label>
               </div>
             </RadioGroup>
           </div>
 
           <div className="space-y-2">
-            <Label>Date de l'événement</Label>
+            <Label>{tx("Date de l'événement")}</Label>
             <Popover>
               <PopoverTrigger asChild>
                 <Button
@@ -183,7 +185,7 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
                   )}
                 >
                   <CalendarIcon className="mr-2 h-4 w-4" />
-                  {date ? format(date, "PPP", { locale: fr }) : "Sélectionner une date"}
+                  {date ? format(date, "PPP", { locale: dateFnsLocale() }) : tx("Sélectionner une date")}
                 </Button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0">
@@ -201,9 +203,9 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
           </div>
 
           <div className="space-y-2">
-            <Label>Notes (optionnel)</Label>
+            <Label>{tx("Notes (optionnel)")}</Label>
             <Textarea
-              placeholder="Ex: Vendu à M. Dupont, élevage Python Passion..."
+              placeholder={tx("Ex: Vendu à M. Dupont, élevage Python Passion...")}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
               rows={3}
@@ -212,7 +214,7 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
 
           {status === "sold" && (
             <div className="space-y-2">
-              <Label>Document de vente (optionnel)</Label>
+              <Label>{tx("Document de vente (optionnel)")}</Label>
               {!documentFile ? (
                 <div className="flex gap-2">
                   <Button
@@ -222,7 +224,7 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
                     className="flex-1 gap-2"
                   >
                     <Camera className="w-4 h-4" />
-                    Prendre une photo
+                    {tx("Prendre une photo")}
                   </Button>
                   <Button
                     type="button"
@@ -231,7 +233,7 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
                     className="flex-1 gap-2"
                   >
                     <FileUp className="w-4 h-4" />
-                    Fichier
+                    {tx("Fichier")}
                   </Button>
                   <input
                     id="file-upload"
@@ -271,7 +273,7 @@ const ArchiveReptileDialog = ({ reptileId, onArchived }: ArchiveReptileDialogPro
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)}>
-            Annuler
+            {tx("Annuler")}
           </Button>
           <Button onClick={handleSubmit} disabled={loading || !date}>
             {loading ? "Archivage..." : "Archiver"}

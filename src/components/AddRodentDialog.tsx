@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
@@ -103,7 +104,7 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
       const { data: { user } } = await supabase.auth.getUser();
       
       if (!user) {
-        toast.error("Vous devez être connecté pour ajouter un rongeur");
+        toast.error(tx("Vous devez être connecté pour ajouter un rongeur"));
         return;
       }
 
@@ -119,13 +120,13 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
 
       if (error) throw error;
 
-      toast.success("Rongeur ajouté avec succès!");
+      toast.success(tx("Rongeur ajouté avec succès!"));
       form.reset();
       setOpen(false);
       onRodentAdded?.();
     } catch (error: any) {
       console.error("Error adding rodent:", error);
-      toast.error("Erreur lors de l'ajout du rongeur");
+      toast.error(tx("Erreur lors de l'ajout du rongeur"));
     }
   };
 
@@ -209,12 +210,12 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
       <DialogTrigger asChild>
         <Button className="gap-2">
           <Plus className="w-4 h-4" />
-          Ajouter un rongeur
+          {tx("Ajouter un rongeur")}
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[500px] max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>Ajouter un rongeur</DialogTitle>
+          <DialogTitle>{tx("Ajouter un rongeur")}</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -234,7 +235,7 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Sélectionner le type" />
+                        <SelectValue placeholder={tx("Sélectionner le type")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="bg-card border-border max-h-[300px]">
@@ -257,7 +258,7 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
               name="stage"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Stade</FormLabel>
+                  <FormLabel>{tx("Stade")}</FormLabel>
                   <Select
                     onValueChange={field.onChange}
                     defaultValue={field.value}
@@ -265,7 +266,7 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
                   >
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder="Sélectionner le stade" />
+                        <SelectValue placeholder={tx("Sélectionner le stade")} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent className="bg-card border-border">
@@ -286,7 +287,7 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
               name="weight"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Poids (g) - Optionnel</FormLabel>
+                  <FormLabel>{tx("Poids (g) - Optionnel")}</FormLabel>
                   <FormControl>
                     <Input type="number" placeholder="50" {...field} />
                   </FormControl>
@@ -300,7 +301,7 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
               name="quantity"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Quantité</FormLabel>
+                  <FormLabel>{tx("Quantité")}</FormLabel>
                   <FormControl>
                     <Input type="number" placeholder="1" {...field} />
                   </FormControl>
@@ -314,11 +315,11 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
               name="purchaseDate"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>Date d'achat</FormLabel>
+                  <FormLabel>{tx("Date d'achat")}</FormLabel>
                   <div className="flex gap-2">
                     <Input
                       type="text"
-                      placeholder="JJ/MM/AAAA"
+                      placeholder={tx("JJ/MM/AAAA")}
                       value={purchaseDateInput}
                       onChange={(e) => handleDateInput(e.target.value, setPurchaseDateInput)}
                       onBlur={() => {
@@ -373,9 +374,9 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
               name="notes"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Notes (Optionnel)</FormLabel>
+                  <FormLabel>{tx("Notes (Optionnel)")}</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Notes..." {...field} />
+                    <Textarea placeholder={tx("Notes...")} {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -389,10 +390,10 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
                 onClick={() => setOpen(false)}
                 className="flex-1"
               >
-                Annuler
+                {tx("Annuler")}
               </Button>
               <Button type="submit" className="flex-1">
-                Ajouter
+                {tx("Ajouter")}
               </Button>
             </div>
           </form>

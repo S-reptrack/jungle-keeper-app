@@ -181,7 +181,11 @@
     "selectFoodType": "Sélectionner un type",
     "preyState": "État de la proie",
     "live": "Vivant",
-    "dead": "Mort / Décongelé"
+    "dead": "Mort / Décongelé",
+    "refused": "Alimentation refusée",
+    "refusedDescription": "L'animal a refusé de manger",
+    "calcium": "Calcium",
+    "vitamins": "Vitamines"
   },
   "validation": {
     "nameRequired": "Le nom est requis",
@@ -221,7 +225,8 @@
     "email": "Email",
     "signOut": "Se déconnecter",
     "signOutSuccess": "Déconnexion réussie",
-    "signOutError": "Erreur lors de la déconnexion"
+    "signOutError": "Erreur lors de la déconnexion",
+    "viewTerms": "Conditions Générales d'Utilisation"
   },
   "common": {
     "appName": "S-reptrack",
@@ -242,7 +247,9 @@
     "loading": "Chargement...",
     "close": "Fermer",
     "never": "Jamais",
-    "unknown": "Inconnu"
+    "unknown": "Inconnu",
+    "uploading": "Envoi en cours...",
+    "error": "Une erreur est survenue. Réessayez."
   },
   "auth": {
     "login": "Connexion",
@@ -507,7 +514,8 @@
     "statusCancelled": "Annulé",
     "transferAnimal": "Transférer",
     "transferred": "Transféré",
-    "readOnlyAccess": "Vous consultez un animal que vous avez transféré. Vous ne pouvez que consulter les informations, pas les modifier."
+    "readOnlyAccess": "Vous consultez un animal que vous avez transféré. Vous ne pouvez que consulter les informations, pas les modifier.",
+    "unknownSender": "Expéditeur inconnu"
   },
   "landing": {
     "supportEyebrow": "Restons en contact",
@@ -595,7 +603,8 @@
     "compareExport": "Export de données",
     "compareTransfer": "Transfert d'animaux",
     "compareSale": "Mise en vente",
-    "compareMorphCalculator": "Calculateur génétique"
+    "compareMorphCalculator": "Calculateur génétique",
+    "compareNFC": "Scanner NFC"
   },
   "species": {
     "python-molurus-bivittatus": "Python birman",
@@ -806,7 +815,8 @@
     "restoreSuccess": "Achats restaurés avec succès",
     "subscriptionDetails": "Détails de l'abonnement",
     "perMonth": "mois",
-    "perYear": "an"
+    "perYear": "an",
+    "preparingCheckout": "Préparation du paiement..."
   },
   "legal": {
     "title": "Mentions Légales",
@@ -980,7 +990,13 @@
   "premium": {
     "featureLockedDescription": "Cette fonctionnalité est réservée aux abonnés Premium.",
     "upgradeToAccess": "Passez à Premium pour débloquer cette fonctionnalité.",
-    "upgradeToPremium": "Passer à Premium"
+    "upgradeToPremium": "Passer à Premium",
+    "forSaleDescription": "Gérez la mise en vente de vos reptiles avec la version Premium.",
+    "weightHistoryLocked": "L'historique de poids est réservé aux abonnés Premium.",
+    "sheddingLocked": "Le suivi des mues et selles est réservé aux abonnés Premium.",
+    "reproductionLocked": "Le suivi de reproduction est réservé aux abonnés Premium.",
+    "healthLocked": "Le suivi santé est réservé aux abonnés Premium.",
+    "transferDescription": "Transférez vos animaux à d'autres utilisateurs avec la version Premium."
   },
   "analytics": {
     "title": "Analytics",
@@ -1175,7 +1191,9 @@
     "dominantFull": "Dominant",
     "snakes": "Serpents",
     "lizards": "Lézards",
-    "turtles": "Tortues"
+    "turtles": "Tortues",
+    "superLethal": "Super létal",
+    "superLethalTooltip": "La forme super (homozygote) de ce gène codominant est non viable. Évitez de croiser deux porteurs visuels."
   },
   "healthDashboard": {
     "title": "Tableau de bord Santé",
@@ -1266,7 +1284,7 @@
   },
   "sellTab": {
     "title": "Marquer comme vendu",
-    "description": "Archivez {{name}} comme vendu. Les informations seront conservées pour la traçabilité.",
+    "description": "Enregistrez la vente de {{name}}. L'animal sera archivé avec son historique complet.",
     "saleDate": "Date de vente *",
     "selectDate": "Sélectionner une date",
     "notes": "Notes (optionnel)",
@@ -1274,11 +1292,11 @@
     "saleDocument": "Document de vente (optionnel)",
     "takePhoto": "Prendre une photo",
     "file": "Fichier",
+    "unsupportedFormat": "Format non supporté. Veuillez utiliser un PDF ou une image.",
     "photoError": "Erreur lors de la prise de photo",
-    "formatError": "Format non supporté. Veuillez utiliser un PDF ou une image.",
-    "submit": "Marquer comme vendu et archiver",
-    "submitting": "Archivage en cours...",
-    "selectDateError": "Veuillez sélectionner une date",
+    "dateRequired": "Veuillez sélectionner une date",
+    "archiving": "Archivage en cours...",
+    "submit": "Confirmer la vente et archiver",
     "success": "{{name}} a été marqué comme vendu et archivé",
     "error": "Erreur lors de l'archivage"
   },
@@ -1292,11 +1310,11 @@
     "saleDocument": "Document de vente (optionnel)",
     "takePhoto": "Prendre une photo",
     "file": "Fichier",
+    "unsupportedFormat": "Format non supporté. Veuillez utiliser un PDF ou une image.",
     "photoError": "Erreur lors de la prise de photo",
-    "formatError": "Format non supporté. Veuillez utiliser un PDF ou une image.",
+    "dateRequired": "Veuillez sélectionner une date",
+    "archiving": "Archivage en cours...",
     "submit": "Confirmer la vente et archiver",
-    "submitting": "Archivage en cours...",
-    "selectDateError": "Veuillez sélectionner une date",
     "success": "{{name}} a été marqué comme vendu et archivé",
     "error": "Erreur lors de l'archivage",
     "transferTitle": "Envoyer la fiche à l'acheteur ?",
@@ -1305,15 +1323,16 @@
     "buyerEmailPlaceholder": "acheteur@example.com",
     "buyerFound": "Utilisateur trouvé - peut recevoir la fiche",
     "buyerNotFound": "Utilisateur non trouvé - ne possède pas l'application",
+    "buyerRequired": "Veuillez entrer l'email de l'acheteur",
+    "buyerMustHaveApp": "L'acheteur doit posséder l'application pour recevoir la fiche",
     "transferMessage": "Message (optionnel)",
     "transferMessagePlaceholder": "Message pour l'acheteur...",
     "skipTransfer": "Non, terminer sans envoyer",
-    "sendTransfer": "Envoyer la fiche",
-    "sendingTransfer": "Envoi en cours...",
-    "enterBuyerEmail": "Veuillez entrer l'email de l'acheteur",
-    "buyerMustHaveApp": "L'acheteur doit posséder l'application pour recevoir la fiche",
+    "sendCard": "Envoyer la fiche",
+    "sending": "Envoi en cours...",
     "transferSuccess": "La fiche a été envoyée à l'acheteur",
-    "transferError": "Erreur lors de l'envoi"
+    "transferError": "Erreur lors de l'envoi",
+    "defaultTransferMessage": "Fiche de {{name}} suite à la vente"
   },
   "deleteReptile": {
     "deleteButton": "Supprimer",
@@ -1486,7 +1505,13 @@
     "hatched": "Éclos :",
     "unhatched": "Non éclos :",
     "close": "Clôturer",
-    "birthOn": "Mise bas le {{date}}"
+    "birthOn": "Mise bas le {{date}}",
+    "hatchingAlerts": "Alertes d'éclosion",
+    "oneHatchingSoon": "Une éclosion est prévue prochainement",
+    "multipleHatchingSoon": "{{count}} éclosions sont prévues prochainement",
+    "partner": "Partenaire",
+    "expectedDate": "Date prévue",
+    "today": "Aujourd'hui"
   },
   "testerFeedback": {
     "title": "Envoyer un feedback",
@@ -1523,58 +1548,6 @@
     "mue_difficile": "Mue difficile (Dysecdysis)",
     "regurgitation": "Régurgitation",
     "autre": "Autre"
-  },
-  "sellTab": {
-    "title": "Marquer comme vendu",
-    "description": "Enregistrez la vente de {{name}}. L'animal sera archivé avec son historique complet.",
-    "saleDate": "Date de vente *",
-    "selectDate": "Sélectionner une date",
-    "notes": "Notes (optionnel)",
-    "notesPlaceholder": "Ex: Vendu à M. Dupont, élevage Python Passion...",
-    "saleDocument": "Document de vente (optionnel)",
-    "takePhoto": "Prendre une photo",
-    "file": "Fichier",
-    "unsupportedFormat": "Format non supporté. Veuillez utiliser un PDF ou une image.",
-    "photoError": "Erreur lors de la prise de photo",
-    "dateRequired": "Veuillez sélectionner une date",
-    "archiving": "Archivage en cours...",
-    "submit": "Confirmer la vente et archiver",
-    "success": "{{name}} a été marqué comme vendu et archivé",
-    "error": "Erreur lors de l'archivage"
-  },
-  "soldTab": {
-    "title": "Marquer comme vendu",
-    "description": "Enregistrez la vente de {{name}}. L'animal sera archivé avec son historique complet.",
-    "saleDate": "Date de vente *",
-    "selectDate": "Sélectionner une date",
-    "notes": "Notes (optionnel)",
-    "notesPlaceholder": "Ex: Vendu à M. Dupont, élevage Python Passion...",
-    "saleDocument": "Document de vente (optionnel)",
-    "takePhoto": "Prendre une photo",
-    "file": "Fichier",
-    "unsupportedFormat": "Format non supporté. Veuillez utiliser un PDF ou une image.",
-    "photoError": "Erreur lors de la prise de photo",
-    "dateRequired": "Veuillez sélectionner une date",
-    "archiving": "Archivage en cours...",
-    "submit": "Confirmer la vente et archiver",
-    "success": "{{name}} a été marqué comme vendu et archivé",
-    "error": "Erreur lors de l'archivage",
-    "transferTitle": "Envoyer la fiche à l'acheteur ?",
-    "transferDescription": "Voulez-vous transférer la fiche de {{name}} au nouveau propriétaire ? L'acheteur doit posséder l'application pour recevoir la fiche avec tout l'historique.",
-    "buyerEmail": "Email de l'acheteur",
-    "buyerEmailPlaceholder": "acheteur@example.com",
-    "buyerFound": "Utilisateur trouvé - peut recevoir la fiche",
-    "buyerNotFound": "Utilisateur non trouvé - ne possède pas l'application",
-    "buyerRequired": "Veuillez entrer l'email de l'acheteur",
-    "buyerMustHaveApp": "L'acheteur doit posséder l'application pour recevoir la fiche",
-    "transferMessage": "Message (optionnel)",
-    "transferMessagePlaceholder": "Message pour l'acheteur...",
-    "skipTransfer": "Non, terminer sans envoyer",
-    "sendCard": "Envoyer la fiche",
-    "sending": "Envoi en cours...",
-    "transferSuccess": "La fiche a été envoyée à l'acheteur",
-    "transferError": "Erreur lors de l'envoi",
-    "defaultTransferMessage": "Fiche de {{name}} suite à la vente"
   },
   "archiveDialog": {
     "trigger": "Archiver",
@@ -1653,4 +1626,33 @@
     "signInButton": "Se connecter",
     "trialEndsOn": "Votre essai Premium offert se termine le {{date}}",
     "backToApp": "Retour à l'app"
-  }}
+  },
+  "reptiles": {
+    "viewAll": "Voir tous les reptiles"
+  },
+  "forSale": {
+    "title": "Mise en vente"
+  },
+  "maintenance": {
+    "loggedAs": "Connecté en tant que",
+    "title": "Maintenance en cours",
+    "description": "Notre application est en cours de maintenance. Nous serons de retour très bientôt !",
+    "working": "Travaux en cours..."
+  },
+  "support": {
+    "title": "Support & Contact",
+    "subtitle": "Nous sommes là pour vous aider",
+    "emailTitle": "Contactez-nous par email",
+    "emailDescription": "Pour toute question, problème technique ou suggestion d'amélioration :",
+    "responseTime": "Délai de réponse",
+    "responseTimeDescription": "Nous répondons généralement sous 24 à 48 heures ouvrées.",
+    "faqTitle": "Questions fréquentes",
+    "faq1q": "Comment gérer mon abonnement ?",
+    "faq1a": "Allez dans Réglages > Abonnement pour gérer ou annuler votre abonnement.",
+    "faq2q": "Comment fonctionne le NFC ?",
+    "faq2a": "Approchez votre téléphone d'un tag NFC pour identifier rapidement un reptile, depuis l'application installée sur iPhone ou Android.",
+    "faq3q": "Mes données sont-elles sécurisées ?",
+    "faq3a": "Oui, toutes vos données sont chiffrées et stockées de manière sécurisée. Consultez notre politique de confidentialité pour plus de détails.",
+    "allRightsReserved": "Tous droits réservés"
+  }
+}

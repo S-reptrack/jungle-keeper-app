@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -51,7 +52,7 @@ export default function Register() {
       .select("id,name,species,sex,status,purchase_date,birth_date,status_date,entry_type,entry_origin,identification_number,cites_number,exit_type,exit_date,exit_destination")
       .eq("user_id", user!.id)
       .order("purchase_date", { ascending: true, nullsFirst: false });
-    if (error) toast.error("Impossible de charger le registre");
+    if (error) toast.error(tx("Impossible de charger le registre"));
     setRows(sortRegisterRows((data as Row[]) || []));
     setLoading(false);
   };
@@ -76,8 +77,8 @@ export default function Register() {
       exit_type: edit.exit_type, exit_date: edit.exit_date || null, exit_destination: clean(edit.exit_destination),
     }).eq("id", edit.id);
     setSaving(false);
-    if (error) return toast.error("Erreur lors de l'enregistrement");
-    toast.success("Registre mis à jour");
+    if (error) return toast.error(tx("Erreur lors de l'enregistrement"));
+    toast.success(tx("Registre mis à jour"));
     setEdit(null);
     load();
   };
@@ -89,12 +90,12 @@ export default function Register() {
       <Navigation />
       <main className="container mx-auto px-4 py-8 pb-32">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-          <h1 className="text-3xl font-bold flex items-center gap-2"><BookOpen className="w-7 h-7" />Registre des entrées et sorties</h1>
-          <Button variant="outline" onClick={() => window.print()}><Printer className="w-4 h-4 mr-2" />Imprimer</Button>
+          <h1 className="text-3xl font-bold flex items-center gap-2"><BookOpen className="w-7 h-7" />{tx("Registre des entrées et sorties")}</h1>
+          <Button variant="outline" onClick={() => window.print()}><Printer className="w-4 h-4 mr-2" />{tx("Imprimer")}</Button>
         </div>
         <div className="flex items-center gap-2 mb-4 print:hidden">
           <Switch id="show-breeder" checked={showBreeder} onCheckedChange={toggleBreeder} />
-          <Label htmlFor="show-breeder" className="cursor-pointer">Afficher mes informations d'éleveur (autorisations)</Label>
+          <Label htmlFor="show-breeder" className="cursor-pointer">{tx("Afficher mes informations d'éleveur (autorisations)")}</Label>
         </div>
         {showBreeder && (
           <Card className="mb-4">
@@ -110,20 +111,20 @@ export default function Register() {
                   {user?.email && <div className="text-muted-foreground">{user.email}</div>}
                 </>
               ) : (
-                <p className="text-muted-foreground print:hidden">Renseignez vos informations dans <Link to="/settings" className="underline">Paramètres → Mon élevage</Link>.</p>
+                <p className="text-muted-foreground print:hidden">{tx("Renseignez vos informations dans")} <Link to="/settings" className="underline">{tx("Paramètres → Mon élevage")}</Link>.</p>
               )}
             </CardContent>
           </Card>
         )}
         <Card>
           <CardContent className="p-0 overflow-x-auto">
-            {loading ? <p className="p-6 text-center text-muted-foreground">Chargement…</p> : (
+            {loading ? <p className="p-6 text-center text-muted-foreground">{tx("Chargement…")}</p> : (
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead>N°</TableHead><TableHead>Animal</TableHead><TableHead>Sexe</TableHead><TableHead>Identification</TableHead>
-                    <TableHead>N° CITES</TableHead><TableHead>Entrée</TableHead><TableHead>Provenance</TableHead>
-                    <TableHead>Sortie</TableHead><TableHead>Destination</TableHead><TableHead />
+                    <TableHead>N°</TableHead><TableHead>{tx("Animal")}</TableHead><TableHead>{tx("Sexe")}</TableHead><TableHead>{tx("Identification")}</TableHead>
+                    <TableHead>{tx("N° CITES")}</TableHead><TableHead>{tx("Entrée")}</TableHead><TableHead>{tx("Provenance")}</TableHead>
+                    <TableHead>{tx("Sortie")}</TableHead><TableHead>{tx("Destination")}</TableHead><TableHead />
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -131,17 +132,17 @@ export default function Register() {
                     <TableRow key={r.id}>
                       <TableCell>{i + 1}</TableCell>
                       <TableCell><div className="font-medium">{r.name}</div><div className="text-xs text-muted-foreground italic">{r.species}</div></TableCell>
-                      <TableCell>{r.sex === "male" ? "Mâle ♂" : r.sex === "female" ? "Femelle ♀" : "Indéterminé"}</TableCell>
+                      <TableCell>{r.sex === "male" ? `${tx("Mâle")} ♂` : r.sex === "female" ? `${tx("Femelle")} ♀` : tx("Indéterminé")}</TableCell>
                       <TableCell>{r.identification_number || "—"}</TableCell>
                       <TableCell>{r.cites_number || "—"}</TableCell>
-                      <TableCell><div>{fmt(r.purchase_date)}</div><div className="text-xs text-muted-foreground">{r.entry_type ? ENTRY_TYPES[r.entry_type] : ""}</div></TableCell>
+                      <TableCell><div>{fmt(r.purchase_date)}</div><div className="text-xs text-muted-foreground">{r.entry_type ? tx(ENTRY_TYPES[r.entry_type]) : ""}</div></TableCell>
                       <TableCell>{r.entry_origin || "—"}</TableCell>
-                      <TableCell><div>{fmt(r.exit_date)}</div><div className="text-xs text-muted-foreground">{r.exit_type ? EXIT_TYPES[r.exit_type] : ""}</div></TableCell>
+                      <TableCell><div>{fmt(r.exit_date)}</div><div className="text-xs text-muted-foreground">{r.exit_type ? tx(EXIT_TYPES[r.exit_type]) : ""}</div></TableCell>
                       <TableCell>{r.exit_destination || "—"}</TableCell>
-                      <TableCell><Button size="icon" variant="ghost" aria-label="Modifier" onClick={() => setEdit(r)}><Pencil className="w-4 h-4" /></Button></TableCell>
+                      <TableCell><Button size="icon" variant="ghost" aria-label={tx("Modifier")} onClick={() => setEdit(r)}><Pencil className="w-4 h-4" /></Button></TableCell>
                     </TableRow>
                   ))}
-                  {rows.length === 0 && <TableRow><TableCell colSpan={10} className="text-center text-muted-foreground">Aucun animal</TableCell></TableRow>}
+                  {rows.length === 0 && <TableRow><TableCell colSpan={10} className="text-center text-muted-foreground">{tx("Aucun animal")}</TableCell></TableRow>}
                 </TableBody>
               </Table>
             )}
@@ -155,34 +156,34 @@ export default function Register() {
           {edit && (
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
-                <div><Label>N° d'identification</Label><Input value={edit.identification_number || ""} onChange={(e) => set("identification_number", e.target.value)} placeholder="Puce, bague…" /></div>
-                <div><Label>N° CITES</Label><Input value={edit.cites_number || ""} onChange={(e) => set("cites_number", e.target.value)} /></div>
+                <div><Label>{tx("N° d'identification")}</Label><Input value={edit.identification_number || ""} onChange={(e) => set("identification_number", e.target.value)} placeholder={tx("Puce, bague…")} /></div>
+                <div><Label>{tx("N° CITES")}</Label><Input value={edit.cites_number || ""} onChange={(e) => set("cites_number", e.target.value)} /></div>
               </div>
-              <h3 className="font-semibold pt-2">Entrée</h3>
+              <h3 className="font-semibold pt-2">{tx("Entrée")}</h3>
               <div className="grid grid-cols-2 gap-3">
-                <div><Label>Date d'entrée</Label><Input type="date" value={edit.purchase_date || ""} onChange={(e) => set("purchase_date", e.target.value)} /></div>
-                <div><Label>Type</Label>
+                <div><Label>{tx("Date d'entrée")}</Label><Input type="date" value={edit.purchase_date || ""} onChange={(e) => set("purchase_date", e.target.value)} /></div>
+                <div><Label>{tx("Type")}</Label>
                   <Select value={edit.entry_type || undefined} onValueChange={(v) => set("entry_type", v)}>
-                    <SelectTrigger><SelectValue placeholder="Choisir" /></SelectTrigger>
-                    <SelectContent>{Object.entries(ENTRY_TYPES).map(([k, l]) => <SelectItem key={k} value={k}>{l}</SelectItem>)}</SelectContent>
+                    <SelectTrigger><SelectValue placeholder={tx("Choisir")} /></SelectTrigger>
+                    <SelectContent>{Object.entries(ENTRY_TYPES).map(([k, l]) => <SelectItem key={k} value={k}>{tx(l)}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
               </div>
-              <div><Label>Provenance (nom, adresse de l'éleveur…)</Label><Input value={edit.entry_origin || ""} onChange={(e) => set("entry_origin", e.target.value)} /></div>
-              <h3 className="font-semibold pt-2">Sortie</h3>
+              <div><Label>{tx("Provenance (nom, adresse de l'éleveur…)")}</Label><Input value={edit.entry_origin || ""} onChange={(e) => set("entry_origin", e.target.value)} /></div>
+              <h3 className="font-semibold pt-2">{tx("Sortie")}</h3>
               <div className="grid grid-cols-2 gap-3">
-                <div><Label>Date de sortie</Label><Input type="date" value={edit.exit_date || ""} onChange={(e) => set("exit_date", e.target.value)} /></div>
-                <div><Label>Type</Label>
+                <div><Label>{tx("Date de sortie")}</Label><Input type="date" value={edit.exit_date || ""} onChange={(e) => set("exit_date", e.target.value)} /></div>
+                <div><Label>{tx("Type")}</Label>
                   <Select value={edit.exit_type || undefined} onValueChange={(v) => set("exit_type", v)}>
-                    <SelectTrigger><SelectValue placeholder="Choisir" /></SelectTrigger>
-                    <SelectContent>{Object.entries(EXIT_TYPES).map(([k, l]) => <SelectItem key={k} value={k}>{l}</SelectItem>)}</SelectContent>
+                    <SelectTrigger><SelectValue placeholder={tx("Choisir")} /></SelectTrigger>
+                    <SelectContent>{Object.entries(EXIT_TYPES).map(([k, l]) => <SelectItem key={k} value={k}>{tx(l)}</SelectItem>)}</SelectContent>
                   </Select>
                 </div>
               </div>
-              <div><Label>Destination (nom, adresse du destinataire…)</Label><Input value={edit.exit_destination || ""} onChange={(e) => set("exit_destination", e.target.value)} /></div>
+              <div><Label>{tx("Destination (nom, adresse du destinataire…)")}</Label><Input value={edit.exit_destination || ""} onChange={(e) => set("exit_destination", e.target.value)} /></div>
             </div>
           )}
-          <DialogFooter><Button onClick={save} disabled={saving}>Enregistrer</Button></DialogFooter>
+          <DialogFooter><Button onClick={save} disabled={saving}>{tx("Enregistrer")}</Button></DialogFooter>
         </DialogContent>
       </Dialog>
     </div>

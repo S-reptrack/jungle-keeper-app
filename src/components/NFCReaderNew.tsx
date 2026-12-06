@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Capacitor, registerPlugin } from '@capacitor/core';
@@ -101,7 +102,7 @@ const NFC_PLUGIN_NOT_INSTALLED_ERROR = "Le plugin NFC Premium n'est pas installe
 const checkNfcAvailable = async (): Promise<{ available: boolean; error?: string }> => {
   try {
     if (!Capacitor.isNativePlatform()) {
-      return { available: false, error: "NFC disponible uniquement sur mobile" };
+      return { available: false, error: tx("NFC disponible uniquement sur mobile") };
     }
     
     console.log('[NFC] Verification du plugin premium...');
@@ -299,7 +300,7 @@ export const NFCReader = () => {
             toast.warning(friendlyMessage);
             try {
               await Nfc.startScanSession({
-                alertMessage: 'Réessayez - approchez le tag lentement',
+                alertMessage: tx("Réessayez - approchez le tag lentement"),
                 compatibilityMode: true,
               });
             } catch { /* session peut deja etre active */ }
@@ -332,7 +333,7 @@ export const NFCReader = () => {
       }
       await Nfc.startScanSession(sessionOptions);
       
-      toast.success("Lecteur NFC Premium active - Approchez un tag");
+      toast.success(tx("Lecteur NFC Premium active - Approchez un tag"));
     } catch (err: any) {
       console.error('[NFC] Erreur demarrage scan:', err);
       const errorMsg = err?.message || "Erreur lors du demarrage du scan NFC";
@@ -351,7 +352,7 @@ export const NFCReader = () => {
       
       nfcCallbackRef.current = null;
       setIsScanning(false);
-      toast.error("Plugin NFC non disponible");
+      toast.error(tx("Plugin NFC non disponible"));
     }
   };
 
@@ -381,7 +382,7 @@ export const NFCReader = () => {
   const startWriting = async () => {
     try {
       if (!selectedReptileId) {
-        toast.error("Veuillez selectionner un reptile");
+        toast.error(tx("Veuillez selectionner un reptile"));
         return;
       }
 
@@ -400,7 +401,7 @@ export const NFCReader = () => {
       const textToWrite = `reptile:${selectedReptileId}`;
       const record = createTextRecord(textToWrite);
 
-      toast.info("Approchez un tag NFC et gardez-le immobile");
+      toast.info(tx("Approchez un tag NFC et gardez-le immobile"));
       console.log('[NFC] Preparation ecriture avec record:', record);
 
       await Nfc.removeAllListeners();
@@ -445,7 +446,7 @@ export const NFCReader = () => {
           console.log('[NFC] Ecriture reussie !');
           await Nfc.stopScanSession();
           await Nfc.removeAllListeners();
-          toast.success("Tag NFC programme avec succes !");
+          toast.success(tx("Tag NFC programme avec succes !"));
           setIsWriting(false);
         } catch (writeErr: any) {
           console.error('[NFC] Erreur ecriture tag:', writeErr);
@@ -453,10 +454,10 @@ export const NFCReader = () => {
 
           const friendlyError = getNfcFriendlyError(rawError, 'write');
           setError(friendlyError);
-          toast.error("Erreur lors de l'ecriture: " + friendlyError);
+          toast.error(tx("Erreur lors de l'ecriture: ") + friendlyError);
 
           if (isTagConnectionLostError(rawError) && isIOS()) {
-            toast.info("Representez le tag sans le bouger pendant 2 secondes.");
+            toast.info(tx("Representez le tag sans le bouger pendant 2 secondes."));
             return;
           }
 
@@ -490,7 +491,7 @@ export const NFCReader = () => {
           toast.warning(friendlyError);
           try {
             await Nfc.startScanSession({
-              alertMessage: 'Réessayez - approchez le tag sans bouger',
+              alertMessage: tx("Réessayez - approchez le tag sans bouger"),
             });
           } catch { /* ignore */ }
           return;
@@ -518,7 +519,7 @@ export const NFCReader = () => {
       const friendlyError = getNfcFriendlyError(err?.message || "Erreur lors de l'ecriture NFC", 'write');
       setError(friendlyError);
       setIsWriting(false);
-      toast.error("Impossible d'ecrire sur le tag NFC");
+      toast.error(tx("Impossible d'ecrire sur le tag NFC"));
     }
   };
 
@@ -646,7 +647,7 @@ export const NFCReader = () => {
         setIsScanning(false);
         nfcCallbackRef.current = null;
         
-        toast.success("Fiche reptile trouvee !");
+        toast.success(tx("Fiche reptile trouvee !"));
         
         console.log('[NFC] Navigation vers:', foundReptileId);
         navigate(`/reptile/${foundReptileId}`);
@@ -656,7 +657,7 @@ export const NFCReader = () => {
 
       // Pas de reptile ID trouve mais le tag avait du contenu NDEF
       // Ne PAS arreter la session - laisser reessayer
-      toast.warning("Ce tag NFC ne contient pas de donnees reptile. Essayez un autre tag.");
+      toast.warning(tx("Ce tag NFC ne contient pas de donnees reptile. Essayez un autre tag."));
       console.log('[NFC] Aucun reptile ID, session maintenue active');
       // Sur iOS, relancer la session apres chaque scan
       if (isIOS()) {
@@ -672,7 +673,7 @@ export const NFCReader = () => {
       
     } catch (err: any) {
       console.error('[NFC] Erreur traitement tag:', err);
-      toast.error("Erreur lecture NFC");
+      toast.error(tx("Erreur lecture NFC"));
       // Ne pas arreter la session sur erreur de traitement - garder le scan actif
       console.log('[NFC] Session maintenue malgre l\'erreur');
     }
@@ -684,9 +685,9 @@ export const NFCReader = () => {
       <div className="container max-w-2xl mx-auto p-6">
         <Card className="p-8 text-center">
           <AlertCircle className="w-16 h-16 mx-auto mb-4 text-muted-foreground" />
-          <h2 className="text-2xl font-bold mb-2">Application mobile requise</h2>
+          <h2 className="text-2xl font-bold mb-2">{tx("Application mobile requise")}</h2>
           <p className="text-muted-foreground">
-            La fonctionnalite NFC n'est disponible que sur l'application mobile Android ou iOS.
+            {tx("La fonctionnalite NFC n'est disponible que sur l'application mobile Android ou iOS.")}
           </p>
         </Card>
       </div>
@@ -698,9 +699,9 @@ export const NFCReader = () => {
       <div className="container max-w-2xl mx-auto p-6">
         <Card className="p-8 text-center">
           <Waves className="w-16 h-16 mx-auto mb-4 text-primary animate-pulse" />
-          <h2 className="text-2xl font-bold mb-2">Verification NFC...</h2>
+          <h2 className="text-2xl font-bold mb-2">{tx("Verification NFC...")}</h2>
           <p className="text-muted-foreground">
-            Detection du plugin NFC Premium en cours
+            {tx("Detection du plugin NFC Premium en cours")}
           </p>
         </Card>
       </div>
@@ -712,16 +713,16 @@ export const NFCReader = () => {
       <div className="container max-w-2xl mx-auto p-6">
         <Card className="p-8 text-center">
           <AlertCircle className="w-16 h-16 mx-auto mb-4 text-amber-500" />
-          <h2 className="text-2xl font-bold mb-2">Plugin NFC Premium requis</h2>
+          <h2 className="text-2xl font-bold mb-2">{tx("Plugin NFC Premium requis")}</h2>
           <p className="text-muted-foreground mb-4">
-            Cette version de l'application ne dispose pas du plugin NFC Premium.
+            {tx("Cette version de l'application ne dispose pas du plugin NFC Premium.")}
           </p>
           <div className="bg-muted p-4 rounded-lg text-left text-sm mb-4">
-            <p className="font-semibold mb-2">Pour activer le NFC :</p>
+            <p className="font-semibold mb-2">{tx("Pour activer le NFC :")}</p>
             <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
-              <li>Ouvrez le projet localement (git pull)</li>
+              <li>{tx("Ouvrez le projet localement (git pull)")}</li>
               <li>Executez le script <code className="bg-background px-1 py-0.5 rounded">1-RECONSTRUCTION-COMPLETE-NFC.bat</code></li>
-              <li>Installez l'APK genere sur votre telephone</li>
+              <li>{tx("Installez l'APK genere sur votre telephone")}</li>
             </ol>
           </div>
         </Card>
@@ -734,10 +735,10 @@ export const NFCReader = () => {
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2 flex items-center gap-3">
           <Waves className="w-8 h-8" />
-          Lecteur NFC
+          {tx("Lecteur NFC")}
         </h1>
         <p className="text-muted-foreground">
-          Scannez ou programmez des tags NFC pour vos reptiles
+          {tx("Scannez ou programmez des tags NFC pour vos reptiles")}
         </p>
       </div>
 
@@ -747,7 +748,7 @@ export const NFCReader = () => {
             <AlertCircle className="w-5 h-5 text-destructive mt-0.5 flex-shrink-0" />
             <div className="flex-1">
               <p className="font-semibold text-destructive mb-2">
-                {isPluginUnavailableError(error) ? 'Plugin NFC non disponible' : 'Erreur NFC'}
+                {isPluginUnavailableError(error) ? tx("Plugin NFC non disponible") : tx("Erreur NFC")}
               </p>
               <div className="text-sm text-destructive/90 space-y-1">
                 {error.split('\n').map((line, i) => (
@@ -756,9 +757,9 @@ export const NFCReader = () => {
               </div>
               <div className="mt-3 pt-3 border-t border-destructive/20">
                 <p className="text-sm text-muted-foreground">
-                  <strong>Astuce :</strong> {isIOS() 
-                    ? 'Maintenez le tag colle au dos de l\'iPhone jusqu\'a la confirmation.'
-                    : 'Maintenez le tag contre le dos du telephone sans bouger.'}
+                  <strong>{tx("Astuce :")}</strong> {isIOS() 
+                    ? tx("Maintenez le tag collé au dos de l'iPhone jusqu'à la confirmation.")
+                    : tx("Maintenez le tag contre le dos du téléphone sans bouger.")}
                 </p>
               </div>
             </div>
@@ -770,11 +771,11 @@ export const NFCReader = () => {
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="read" className="gap-2">
             <ScanLine className="w-4 h-4" />
-            Lecture
+            {tx("Lecture")}
           </TabsTrigger>
           <TabsTrigger value="write" className="gap-2">
             <Edit className="w-4 h-4" />
-            Ecriture
+            {tx("Ecriture")}
           </TabsTrigger>
         </TabsList>
 
@@ -804,11 +805,11 @@ export const NFCReader = () => {
               {!isScanning ? (
                 <Button onClick={startScanning} size="lg" className="w-full">
                   <Waves className="w-5 h-5 mr-2" />
-                  Activer le lecteur NFC
+                  {tx("Activer le lecteur NFC")}
                 </Button>
               ) : (
                 <Button onClick={stopScanning} variant="outline" size="lg" className="w-full">
-                  Desactiver
+                  {tx("Desactiver")}
                 </Button>
               )}
             </div>
@@ -818,12 +819,12 @@ export const NFCReader = () => {
             <div className="flex items-start gap-3">
               <Info className="w-5 h-5 text-accent-foreground mt-0.5 flex-shrink-0" />
               <div className="text-sm space-y-2">
-                <p className="font-semibold">Comment scanner un tag NFC ?</p>
+                <p className="font-semibold">{tx("Comment scanner un tag NFC ?")}</p>
                 <ol className="list-decimal list-inside space-y-1 ml-2">
-                  <li>Cliquez sur "Activer le lecteur NFC"</li>
-                  <li>Approchez votre telephone d'un tag NFC programme</li>
-                  <li>Attendez la vibration/notification</li>
-                  <li>La fiche du reptile s'ouvrira automatiquement</li>
+                  <li>{tx("Cliquez sur \"Activer le lecteur NFC\"")}</li>
+                  <li>{tx("Approchez votre telephone d'un tag NFC programme")}</li>
+                  <li>{tx("Attendez la vibration/notification")}</li>
+                  <li>{tx("La fiche du reptile s'ouvrira automatiquement")}</li>
                 </ol>
               </div>
             </div>
@@ -834,11 +835,11 @@ export const NFCReader = () => {
           <Card className="p-6 space-y-6">
             <div>
               <label className="block text-sm font-medium mb-2">
-                Selectionnez un reptile
+                {tx("Selectionnez un reptile")}
               </label>
               <Select value={selectedReptileId} onValueChange={setSelectedReptileId}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Choisir un reptile..." />
+                  <SelectValue placeholder={tx("Choisir un reptile...")} />
                 </SelectTrigger>
                 <SelectContent>
                   {reptiles.map((reptile) => (
@@ -876,15 +877,15 @@ export const NFCReader = () => {
             <div className="flex items-start gap-3">
               <AlertCircle className="w-5 h-5 text-accent-foreground mt-0.5 flex-shrink-0" />
               <div className="text-sm space-y-2">
-                <p className="font-semibold">Programmation d'un tag NFC</p>
+                <p className="font-semibold">{tx("Programmation d'un tag NFC")}</p>
                 <ol className="list-decimal list-inside space-y-1 ml-2">
-                  <li>Selectionnez le reptile a associer au tag</li>
-                  <li>Cliquez sur "Programmer un tag NFC"</li>
-                  <li>Approchez un tag NFC vierge de votre telephone</li>
-                  <li>Attendez la confirmation de succes</li>
+                  <li>{tx("Selectionnez le reptile a associer au tag")}</li>
+                  <li>{tx("Cliquez sur \"Programmer un tag NFC\"")}</li>
+                  <li>{tx("Approchez un tag NFC vierge de votre telephone")}</li>
+                  <li>{tx("Attendez la confirmation de succes")}</li>
                 </ol>
                 <p className="text-xs mt-2 opacity-75">
-                  Note: Utilisez des tags NFC vierges ou reinscriptibles (NTAG213/215/216)
+                  {tx("Note: Utilisez des tags NFC vierges ou reinscriptibles (NTAG213/215/216)")}
                 </p>
               </div>
             </div>

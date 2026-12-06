@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useNavigate } from "react-router-dom";
 import { Crown, Gift } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,9 +20,9 @@ const PremiumNudges = () => {
         <CardContent className="flex flex-col sm:flex-row sm:items-center gap-3 py-4">
           <Gift className="h-6 w-6 text-primary shrink-0" />
           <p className="flex-1 text-sm">
-            <strong>Premium offert pendant 7 jours</strong> : il vous reste {days} jour{days > 1 ? "s" : ""} pour tout essayer (registre, génétique, fiches PDF, reptiles illimités…). Aucune carte demandée.
+            <strong>{tx("Premium offert pendant 7 jours")}</strong> : {tx(days > 1 ? "il vous reste {{count}} jours pour tout essayer (registre, génétique, fiches PDF, reptiles illimités…). Aucune carte demandée." : "il vous reste {{count}} jour pour tout essayer (registre, génétique, fiches PDF, reptiles illimités…). Aucune carte demandée.", { count: days })}
           </p>
-          <Button size="sm" variant="outline" onClick={() => navigate("/upgrade")}>Découvrir</Button>
+          <Button size="sm" variant="outline" onClick={() => navigate("/upgrade")}>{tx("Découvrir")}</Button>
         </CardContent>
       </Card>
     );
@@ -35,10 +36,10 @@ const PremiumNudges = () => {
           <Crown className="h-6 w-6 text-accent-foreground shrink-0" />
           <p className="flex-1 text-sm">
             {full
-              ? `Vous avez atteint la limite gratuite de ${FREE_TIER_LIMIT} reptiles. Passez à Premium pour en ajouter autant que vous voulez.`
-              : `Plus qu'une place gratuite (${count}/${FREE_TIER_LIMIT} reptiles). Avec Premium, ajoutez autant de reptiles que vous voulez.`}
+              ? tx("Vous avez atteint la limite gratuite de {{limit}} reptiles. Passez à Premium pour en ajouter autant que vous voulez.", { limit: FREE_TIER_LIMIT })
+              : tx("Plus qu'une place gratuite ({{count}}/{{limit}} reptiles). Avec Premium, ajoutez autant de reptiles que vous voulez.", { count, limit: FREE_TIER_LIMIT })}
           </p>
-          <Button size="sm" onClick={() => navigate("/upgrade")}>Passer à Premium</Button>
+          <Button size="sm" onClick={() => navigate("/upgrade")}>{tx("Passer à Premium")}</Button>
         </CardContent>
       </Card>
     );

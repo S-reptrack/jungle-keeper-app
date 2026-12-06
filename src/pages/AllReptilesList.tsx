@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -54,9 +55,9 @@ const AllReptilesList = () => {
     const months = today.getMonth() - birth.getMonth();
     
     if (years > 0) {
-      return `${years} an${years > 1 ? 's' : ''}`;
+      return tx(years > 1 ? "{{count}} ans" : "{{count}} an", { count: years });
     }
-    return `${months} mois`;
+    return tx("{{count}} mois", { count: months });
   };
 
   const getSexIcon = (sex: string | null) => {
@@ -67,7 +68,7 @@ const AllReptilesList = () => {
 
   const groupBySpecies = (reptileList: Reptile[]) => {
     const grouped = reptileList.reduce((acc, reptile) => {
-      const species = reptile.species || "Non spécifié";
+      const species = reptile.species || tx("Non spécifié");
       if (!acc[species]) {
         acc[species] = [];
       }
@@ -83,7 +84,7 @@ const AllReptilesList = () => {
       <div className="min-h-screen bg-background">
         <Navigation />
         <main className="max-w-7xl mx-auto px-4 py-8 md:mt-16">
-          <p className="text-center text-muted-foreground">Chargement...</p>
+          <p className="text-center text-muted-foreground">{tx("Chargement...")}</p>
         </main>
       </div>
     );
@@ -101,16 +102,16 @@ const AllReptilesList = () => {
             className="mb-4 -ml-2"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour
+            {tx("Retour")}
           </Button>
-          <h1 className="text-3xl font-bold text-foreground mb-2">Tous les reptiles</h1>
+          <h1 className="text-3xl font-bold text-foreground mb-2">{tx("Tous les reptiles")}</h1>
           <p className="text-muted-foreground">{reptiles.length} reptile{reptiles.length > 1 ? 's' : ''} actif{reptiles.length > 1 ? 's' : ''}</p>
         </div>
 
         {reptiles.length === 0 ? (
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-muted-foreground">Aucun reptile trouvé</p>
+              <p className="text-muted-foreground">{tx("Aucun reptile trouvé")}</p>
             </CardContent>
           </Card>
         ) : (
@@ -139,11 +140,11 @@ const AllReptilesList = () => {
                             </div>
                             <div className="hidden sm:flex items-center gap-6 text-sm">
                               <div className="text-right">
-                                <p className="text-muted-foreground">Âge</p>
+                                <p className="text-muted-foreground">{tx("Âge")}</p>
                                 <p className="font-medium">{calculateAge(reptile.birth_date)}</p>
                               </div>
                               <div className="text-right">
-                                <p className="text-muted-foreground">Poids</p>
+                                <p className="text-muted-foreground">{tx("Poids")}</p>
                                 <p className="font-medium">{reptile.weight}g</p>
                               </div>
                             </div>

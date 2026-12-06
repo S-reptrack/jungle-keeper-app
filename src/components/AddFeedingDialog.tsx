@@ -1,3 +1,4 @@
+import { dateFnsLocale } from "@/lib/dateLocale";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -211,7 +212,7 @@ const AddFeedingDialog = ({ reptileId, species, onFeedingAdded }: AddFeedingDial
                           )}
                         >
                           {field.value ? (
-                            format(field.value, "dd MMM yyyy", { locale: fr })
+                            format(field.value, "dd MMM yyyy", { locale: dateFnsLocale() })
                           ) : (
                             <span>{t("addFeeding.selectDate")}</span>
                           )}

@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -64,7 +65,7 @@ export function CloseHatchingDialog({
     setJuveniles(prev => {
       if (count > prev.length) {
         return [...prev, ...Array(count - prev.length).fill(null).map((_, i) => ({
-          name: `Juvénile ${prev.length + i + 1}`,
+          name: tx("Juvénile {{n}}", { n: prev.length + i + 1 }),
           sex: "unknown",
         }))];
       }
@@ -158,12 +159,12 @@ export function CloseHatchingDialog({
           }
         }
 
-        toast.success(`${liveCount} fiche(s) juvénile(s) créée(s) avec liens de parenté`);
+        toast.success(tx("{{count}} fiche(s) juvénile(s) créée(s) avec liens de parenté", { count: liveCount }));
       }
 
       const successMessage = reproductionType === "oviparous"
-        ? "Éclosion clôturée avec succès"
-        : "Mise bas clôturée avec succès";
+        ? tx("Éclosion clôturée avec succès")
+        : tx("Mise bas clôturée avec succès");
       toast.success(successMessage);
       onOpenChange(false);
       onSuccess();
@@ -179,7 +180,7 @@ export function CloseHatchingDialog({
       setJuveniles([]);
     } catch (error: any) {
       console.error("Error closing reproduction:", error);
-      toast.error("Erreur lors de la clôture");
+      toast.error(tx("Erreur lors de la clôture"));
     } finally {
       setSaving(false);
     }
@@ -191,28 +192,28 @@ export function CloseHatchingDialog({
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Check className="h-5 w-5 text-green-600" />
-            Clôturer la reproduction - {reptileName}
+            {tx("Clôturer la reproduction")} - {reptileName}
           </DialogTitle>
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="text-sm text-muted-foreground">
-            Date prévue : {new Date(expectedHatchDate).toLocaleDateString("fr-FR")}
+            {tx("Date prévue :")} {new Date(expectedHatchDate).toLocaleDateString(uiLocale())}
           </div>
 
           <div className="space-y-3">
-            <Label>Type de reproduction</Label>
+            <Label>{tx("Type de reproduction")}</Label>
             <RadioGroup value={reproductionType} onValueChange={(value: any) => setReproductionType(value)}>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="oviparous" id="oviparous" />
                 <Label htmlFor="oviparous" className="font-normal cursor-pointer">
-                  Ovipare (ponte d'œufs)
+                  {tx("Ovipare (ponte d'œufs)")}
                 </Label>
               </div>
               <div className="flex items-center space-x-2">
                 <RadioGroupItem value="viviparous" id="viviparous" />
                 <Label htmlFor="viviparous" className="font-normal cursor-pointer">
-                  Vivipare (mise bas)
+                  {tx("Vivipare (mise bas)")}
                 </Label>
               </div>
             </RadioGroup>
@@ -221,7 +222,7 @@ export function CloseHatchingDialog({
           {reproductionType === "oviparous" ? (
             <>
               <div className="space-y-2">
-                <Label htmlFor="hatched">Œufs éclos (juvéniles vivants)</Label>
+                <Label htmlFor="hatched">{tx("Œufs éclos (juvéniles vivants)")}</Label>
                 <Input
                   id="hatched"
                   type="number"
@@ -232,7 +233,7 @@ export function CloseHatchingDialog({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="unhatched">Œufs non éclos</Label>
+                <Label htmlFor="unhatched">{tx("Œufs non éclos")}</Label>
                 <Input
                   id="unhatched"
                   type="number"
@@ -242,7 +243,7 @@ export function CloseHatchingDialog({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="stillborn">Juvéniles mort-nés (éclos mais morts)</Label>
+                <Label htmlFor="stillborn">{tx("Juvéniles mort-nés (éclos mais morts)")}</Label>
                 <Input
                   id="stillborn"
                   type="number"
@@ -255,7 +256,7 @@ export function CloseHatchingDialog({
           ) : (
             <>
               <div className="space-y-2">
-                <Label htmlFor="liveborns">Juvéniles nés vivants</Label>
+                <Label htmlFor="liveborns">{tx("Juvéniles nés vivants")}</Label>
                 <Input
                   id="liveborns"
                   type="number"
@@ -266,7 +267,7 @@ export function CloseHatchingDialog({
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="stillborn-viv">Juvéniles mort-nés</Label>
+                <Label htmlFor="stillborn-viv">{tx("Juvéniles mort-nés")}</Label>
                 <Input
                   id="stillborn-viv"
                   type="number"
@@ -288,11 +289,11 @@ export function CloseHatchingDialog({
                   onCheckedChange={(checked) => setCreateJuveniles(checked === true)}
                 />
                 <Label htmlFor="create-juveniles" className="font-medium cursor-pointer">
-                  Créer automatiquement {liveCount} fiche{liveCount > 1 ? "s" : ""} juvénile{liveCount > 1 ? "s" : ""}
+                  {tx(liveCount > 1 ? "Créer automatiquement {{count}} fiches juvéniles" : "Créer automatiquement {{count}} fiche juvénile", { count: liveCount })}
                 </Label>
               </div>
               <p className="text-xs text-muted-foreground">
-                Les fiches seront pré-remplies avec l'espèce ({species}), la date de naissance et les liens de parenté.
+                {tx("Les fiches seront pré-remplies avec l'espèce ({{species}}), la date de naissance et les liens de parenté.", { species })}
               </p>
 
               {createJuveniles && juveniles.length > 0 && (
@@ -302,7 +303,7 @@ export function CloseHatchingDialog({
                       <Input
                         value={juvenile.name}
                         onChange={(e) => updateJuvenile(index, "name", e.target.value)}
-                        placeholder={`Nom juvénile ${index + 1}`}
+                        placeholder={tx("Nom juvénile {{n}}", { n: index + 1 })}
                         className="flex-1"
                       />
                       <select
@@ -310,9 +311,9 @@ export function CloseHatchingDialog({
                         onChange={(e) => updateJuvenile(index, "sex", e.target.value)}
                         className="h-10 px-3 rounded-md border border-input bg-background text-sm"
                       >
-                        <option value="unknown">Sexe ?</option>
-                        <option value="male">♂ Mâle</option>
-                        <option value="female">♀ Femelle</option>
+                        <option value="unknown">{tx("Sexe ?")}</option>
+                        <option value="male">{tx("♂ Mâle")}</option>
+                        <option value="female">{tx("♀ Femelle")}</option>
                       </select>
                     </div>
                   ))}
@@ -322,12 +323,12 @@ export function CloseHatchingDialog({
           )}
 
           <div className="space-y-2">
-            <Label htmlFor="notes">Notes complémentaires (facultatif)</Label>
+            <Label htmlFor="notes">{tx("Notes complémentaires (facultatif)")}</Label>
             <Textarea
               id="notes"
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Observations, problèmes rencontrés, durée de la mise bas, etc."
+              placeholder={tx("Observations, problèmes rencontrés, durée de la mise bas, etc.")}
               rows={3}
             />
           </div>
@@ -339,10 +340,10 @@ export function CloseHatchingDialog({
               onClick={() => onOpenChange(false)}
               disabled={saving}
             >
-              Annuler
+              {tx("Annuler")}
             </Button>
             <Button type="submit" disabled={saving}>
-              {saving ? "Enregistrement..." : "Clôturer"}
+              {saving ? tx("Enregistrement...") : tx("Clôturer")}
             </Button>
           </div>
         </form>

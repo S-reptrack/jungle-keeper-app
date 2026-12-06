@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -63,7 +64,7 @@ const FeedingIntervalCard = ({ reptileId, readOnly = false }: FeedingIntervalCar
     const intervalValue = tempInterval ? parseInt(tempInterval) : null;
     
     if (intervalValue !== null && (intervalValue < 1 || intervalValue > 365)) {
-      toast.error("L'intervalle doit être entre 1 et 365 jours");
+      toast.error(tx("L'intervalle doit être entre 1 et 365 jours"));
       return;
     }
 
@@ -77,10 +78,10 @@ const FeedingIntervalCard = ({ reptileId, readOnly = false }: FeedingIntervalCar
 
       setInterval(intervalValue);
       setEditing(false);
-      toast.success("Intervalle de repas mis à jour");
+      toast.success(tx("Intervalle de repas mis à jour"));
     } catch (error) {
       console.error("Error updating feeding interval:", error);
-      toast.error("Erreur lors de la mise à jour");
+      toast.error(tx("Erreur lors de la mise à jour"));
     }
   };
 

@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -97,7 +98,7 @@ const HealthReptilesList = () => {
 
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
-    return date.toLocaleDateString("fr-FR", {
+    return date.toLocaleDateString(uiLocale(), {
       day: "numeric",
       month: "short",
       year: "numeric",
@@ -109,7 +110,7 @@ const HealthReptilesList = () => {
       <div className="min-h-screen bg-background">
         <Navigation />
         <main className="max-w-7xl mx-auto px-4 py-8 md:mt-16">
-          <p className="text-center text-muted-foreground">Chargement...</p>
+          <p className="text-center text-muted-foreground">{tx("Chargement...")}</p>
         </main>
       </div>
     );
@@ -127,21 +128,21 @@ const HealthReptilesList = () => {
             className="mb-4 -ml-2"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour
+            {tx("Retour")}
           </Button>
           <div className="flex items-center gap-2 mb-2">
             <AlertCircle className="w-8 h-8 text-destructive" />
-            <h1 className="text-3xl font-bold text-foreground">Problèmes de santé</h1>
+            <h1 className="text-3xl font-bold text-foreground">{tx("Problèmes de santé")}</h1>
           </div>
           <p className="text-muted-foreground">
-            {healthRecords.length} reptile{healthRecords.length > 1 ? 's' : ''} avec des problèmes de santé actifs
+            {tx(healthRecords.length > 1 ? "{{count}} reptiles avec des problèmes de santé actifs" : "{{count}} reptile avec des problèmes de santé actifs", { count: healthRecords.length })}
           </p>
         </div>
 
         {healthRecords.length === 0 ? (
           <Card>
             <CardContent className="py-12 text-center">
-              <p className="text-muted-foreground">Aucun problème de santé actif</p>
+              <p className="text-muted-foreground">{tx("Aucun problème de santé actif")}</p>
             </CardContent>
           </Card>
         ) : (

@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { Wifi, WifiOff, RefreshCw, Cloud } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -18,7 +19,7 @@ const OfflineIndicator = () => {
             {!online && (
               <Badge variant="destructive" className="gap-1.5 py-1.5 px-3 shadow-lg">
                 <WifiOff className="w-3.5 h-3.5" />
-                Hors ligne
+                {tx("Hors ligne")}
               </Badge>
             )}
             {online && pendingCount > 0 && (
@@ -36,15 +37,15 @@ const OfflineIndicator = () => {
             {syncing && (
               <Badge variant="secondary" className="gap-1.5 py-1.5 px-3 shadow-lg">
                 <Cloud className="w-3.5 h-3.5 animate-pulse" />
-                Synchronisation...
+                {tx("Synchronisation...")}
               </Badge>
             )}
           </div>
         </TooltipTrigger>
         <TooltipContent>
           {!online 
-            ? `Mode hors ligne${lastCached ? ` — Dernière sync: ${new Date(lastCached).toLocaleString("fr-FR")}` : ""}` 
-            : `${pendingCount} action${pendingCount > 1 ? "s" : ""} en attente de synchronisation`
+            ? tx("Mode hors ligne") + (lastCached ? ` — ${tx("Dernière sync:")} ${new Date(lastCached).toLocaleString(uiLocale())}` : "") 
+            : tx(pendingCount > 1 ? "{{count}} actions en attente de synchronisation" : "{{count}} action en attente de synchronisation", { count: pendingCount })
           }
         </TooltipContent>
       </Tooltip>

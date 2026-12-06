@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -242,7 +243,7 @@ const SubscriptionCard = () => {
                   </div>
                   <p className="text-2xl font-bold text-primary">
                     {SUBSCRIPTION_TIERS.monthly.price}€
-                    <span className="text-sm font-normal text-muted-foreground">/mois</span>
+                    <span className="text-sm font-normal text-muted-foreground">{tx("/mois")}</span>
                   </p>
 
                   <ul className="space-y-2 text-sm">
@@ -288,7 +289,7 @@ const SubscriptionCard = () => {
                   </div>
                   <p className="text-2xl font-bold text-primary">
                     {SUBSCRIPTION_TIERS.yearly.price}€
-                    <span className="text-sm font-normal text-muted-foreground">/an</span>
+                    <span className="text-sm font-normal text-muted-foreground">{tx("/an")}</span>
                   </p>
                   <p className="text-xs text-amber-600 font-medium">
                     {t("subscription.yearlySavings") || "Économisez 2 mois !"}

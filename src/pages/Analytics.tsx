@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
@@ -106,7 +107,7 @@ const Analytics = () => {
       const feedingsPerMonth = Object.entries(feedingsByMonth)
         .sort((a, b) => a[0].localeCompare(b[0]))
         .map(([month, count]) => ({ 
-          month: new Date(month + "-01").toLocaleDateString("fr-FR", { month: "short", year: "2-digit" }), 
+          month: new Date(month + "-01").toLocaleDateString(uiLocale(), { month: "short", year: "2-digit" }), 
           count 
         }));
 
@@ -126,7 +127,7 @@ const Analytics = () => {
 
       const weightEvolution = Object.entries(weightsByMonth)
         .map(([date, weights]) => ({
-          date: new Date(date + "-01").toLocaleDateString("fr-FR", { month: "short", year: "2-digit" }),
+          date: new Date(date + "-01").toLocaleDateString(uiLocale(), { month: "short", year: "2-digit" }),
           avgWeight: Math.round(weights.reduce((a, b) => a + b, 0) / weights.length)
         }));
 
@@ -170,7 +171,7 @@ const Analytics = () => {
   };
 
   if (authLoading) {
-    return <div className="min-h-screen flex items-center justify-center">Chargement...</div>;
+    return <div className="min-h-screen flex items-center justify-center">{tx("Chargement...")}</div>;
   }
 
   if (!user) {
@@ -278,7 +279,7 @@ const Analytics = () => {
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="date" tick={{ fontSize: 11 }} />
                       <YAxis />
-                      <Tooltip content={<CustomTooltip valueLabel="Poids moyen" unit=" g" />} />
+                      <Tooltip content={<CustomTooltip valueLabel={tx("Poids moyen")} unit=" g" />} />
                       <Line 
                         type="monotone" 
                         dataKey="avgWeight" 
@@ -341,7 +342,7 @@ const Analytics = () => {
                       <CartesianGrid strokeDasharray="3 3" />
                       <XAxis dataKey="name" />
                       <YAxis />
-                      <Tooltip content={<CustomTooltip valueLabel="Nombre" unit="" />} />
+                      <Tooltip content={<CustomTooltip valueLabel={tx("Nombre")} unit="" />} />
                       <Bar dataKey="value" radius={[4, 4, 0, 0]}>
                         <Cell fill="hsl(var(--chart-4))" />
                         <Cell fill="hsl(var(--destructive))" />
