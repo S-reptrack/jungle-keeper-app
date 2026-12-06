@@ -138,8 +138,8 @@ const ReptileDetail = () => {
 
         toast.error(
           isMine
-            ? `🔴 REPTILE INTROUVABLE\nL'ID scanné vous appartient mais n'a pas été retourné (RLS/sync).`
-            : `🔴 REPTILE INTROUVABLE\nCet ID ne correspond à aucun de vos reptiles.`,
+            ? "🔴 " + tx("Reptile introuvable") + "\n" + tx("L'identifiant scanné vous appartient mais la fiche n'a pas pu être chargée.")
+            : "🔴 " + tx("Reptile introuvable") + "\n" + tx("Cet identifiant ne correspond à aucun de vos reptiles."),
           { duration: 8000 }
         );
         if (!isMine) {
@@ -220,7 +220,7 @@ const ReptileDetail = () => {
   const handleDeletePhoto = async () => {
     if (!reptile || !reptile.image_url) return;
     
-    const confirmDelete = window.confirm("Êtes-vous sûr de vouloir supprimer cette photo ?");
+    const confirmDelete = window.confirm(tx("Êtes-vous sûr de vouloir supprimer cette photo ?"));
     if (!confirmDelete) return;
     
     try {

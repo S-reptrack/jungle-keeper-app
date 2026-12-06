@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { ArrowLeft, Mail, MessageCircle, Clock } from "lucide-react";
@@ -14,8 +15,8 @@ const Support = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Support & Contact — S-reptrack"
-        description="Besoin d'aide ? Contactez l'équipe S-reptrack par email à contact@s-reptrack.app. Réponse sous 24-48h."
+        title={tx("Support & Contact — S-reptrack")}
+        description={tx("Besoin d'aide ? Contactez l'équipe S-reptrack par email à contact@s-reptrack.app. Réponse sous 24-48h.")}
         canonical="/support"
       />
       <Navigation />

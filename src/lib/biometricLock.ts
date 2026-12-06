@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { isNativeIOS } from "./platformUtils";
 
 const STORAGE_KEY = "biometricLockEnabled";
@@ -29,16 +30,16 @@ export const checkBiometricAvailable = async (): Promise<boolean> => {
  * Lance l'authentification biométrique. Renvoie true si succès.
  */
 export const authenticateBiometric = async (
-  reason = "Déverrouillez S-reptrack"
+  reason = tx("Déverrouillez S-reptrack")
 ): Promise<boolean> => {
   if (!isNativeIOS()) return true;
   try {
     const { BiometricAuth } = await import("@aparajita/capacitor-biometric-auth");
     await BiometricAuth.authenticate({
       reason,
-      cancelTitle: "Annuler",
+      cancelTitle: tx("Annuler"),
       allowDeviceCredential: true,
-      iosFallbackTitle: "Utiliser le code",
+      iosFallbackTitle: tx("Utiliser le code"),
     });
     return true;
   } catch (e: any) {

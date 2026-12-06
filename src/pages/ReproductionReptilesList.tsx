@@ -124,7 +124,7 @@ const ReproductionReptilesList = () => {
             <h1 className="text-3xl font-bold text-foreground">{tx("Reproduction")}</h1>
           </div>
           <p className="text-muted-foreground">
-            {reproductionRecords.length} reptile{reproductionRecords.length > 1 ? 's' : ''} avec des observations de reproduction
+            {reproductionRecords.length > 1 ? tx("{{count}} reptiles avec des observations de reproduction", { count: reproductionRecords.length }) : tx("{{count}} reptile avec des observations de reproduction", { count: reproductionRecords.length })}
           </p>
         </div>
 

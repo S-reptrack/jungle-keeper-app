@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -56,10 +57,10 @@ const Landing = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="S-reptrack — Gestion d'élevage de reptiles : suivi pro avec NFC"
-        description="Application professionnelle pour éleveurs de reptiles : nourrissage, reproduction, santé, poids, NFC, CITES. Serpents, geckos, pythons, boas. Gratuit jusqu'à 5 reptiles."
+        title={tx("S-reptrack — Gestion d'élevage de reptiles : suivi pro avec NFC")}
+        description={tx("Application professionnelle pour éleveurs de reptiles : nourrissage, reproduction, santé, poids, NFC, CITES. Serpents, geckos, pythons, boas. Gratuit jusqu'à 5 reptiles.")}
         canonical="/"
-        keywords="élevage reptiles, gestion reptiles, suivi serpent, gecko léopard, python regius, boa, NFC reptile, CITES, morph, reproduction reptile, application terrariophilie"
+        keywords={tx("élevage reptiles, gestion reptiles, suivi serpent, gecko léopard, python regius, boa, NFC reptile, CITES, morph, reproduction reptile, application terrariophilie")}
         jsonLd={[
           {
             "@context": "https://schema.org",

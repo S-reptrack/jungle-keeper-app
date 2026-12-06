@@ -1,10 +1,11 @@
+import { txKey } from "@/lib/txKey";
 import { SpeciesGenetics } from "./types";
 
 export const turtleGenetics: SpeciesGenetics[] = [
   // ========== TESTUDO HERMANNI ==========
   {
     species: "Testudo hermanni",
-    commonName: "Tortue d'Hermann",
+    commonName: txKey("Tortue d'Hermann"),
     category: "turtle",
     genes: [
       { name: "Albino", inheritance: "recessive" },
@@ -15,7 +16,7 @@ export const turtleGenetics: SpeciesGenetics[] = [
   // ========== CENTROCHELYS SULCATA ==========
   {
     species: "Centrochelys sulcata",
-    commonName: "Tortue sillonnée",
+    commonName: txKey("Tortue sillonnée"),
     category: "turtle",
     genes: [
       { name: "Ivory", inheritance: "recessive" },
@@ -27,7 +28,7 @@ export const turtleGenetics: SpeciesGenetics[] = [
   // ========== TRACHEMYS SCRIPTA (Red Eared Slider) ==========
   {
     species: "Trachemys scripta",
-    commonName: "Tortue de Floride",
+    commonName: txKey("Tortue de Floride"),
     category: "turtle",
     genes: [
       { name: "Albino", inheritance: "recessive" },

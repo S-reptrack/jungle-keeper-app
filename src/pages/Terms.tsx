@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -11,8 +12,8 @@ const Terms = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Conditions d'utilisation (CGU/EULA) — S-reptrack"
-        description="Conditions générales d'utilisation et licence (EULA) de l'application S-reptrack pour la gestion d'élevage de reptiles."
+        title={tx("Conditions d'utilisation (CGU/EULA) — S-reptrack")}
+        description={tx("Conditions générales d'utilisation et licence (EULA) de l'application S-reptrack pour la gestion d'élevage de reptiles.")}
         canonical="/terms"
       />
       <div className="container mx-auto px-4 py-8 max-w-4xl">

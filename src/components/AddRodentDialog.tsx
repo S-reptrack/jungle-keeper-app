@@ -1,4 +1,4 @@
-import { tx } from "@/lib/uiText";
+import { tx, txKey } from "@/lib/uiText";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
@@ -42,13 +42,13 @@ import { toast } from "sonner";
 
 const formSchema = z.object({
   type: z.enum(["rat", "mouse", "rabbit", "insect", "vegetable", "fruit", "pellet"], {
-    required_error: "Type requis",
+    required_error: txKey("Type requis"),
   }),
-  stage: z.string().min(1, "Stade requis"),
+  stage: z.string().min(1, txKey("Stade requis")),
   weight: z.coerce.number().optional(),
-  quantity: z.coerce.number().min(1, "La quantité doit être au moins 1"),
+  quantity: z.coerce.number().min(1, txKey("La quantité doit être au moins 1")),
   purchaseDate: z.date({
-    required_error: "Date requise",
+    required_error: txKey("Date requise"),
   }),
   notes: z.string().optional(),
 });

@@ -82,7 +82,7 @@ const TesterTrialBanner = () => {
               ) : (
                 <Crown className="h-4 w-4 mr-2" />
               )}
-              Mensuel - {SUBSCRIPTION_TIERS.monthly.price}€/mois
+              {tx("Mensuel")} - {SUBSCRIPTION_TIERS.monthly.price}€{tx("/mois")}
             </Button>
             <Button 
               onClick={() => handleSubscribe("yearly")}
@@ -94,7 +94,7 @@ const TesterTrialBanner = () => {
               ) : (
                 <Crown className="h-4 w-4 mr-2" />
               )}
-              Annuel - {SUBSCRIPTION_TIERS.yearly.price}€/an
+              {tx("Annuel")} - {SUBSCRIPTION_TIERS.yearly.price}€{tx("/an")}
               <Badge variant="secondary" className="ml-2 text-xs">-33%</Badge>
             </Button>
           </div>

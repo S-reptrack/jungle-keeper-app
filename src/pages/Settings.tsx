@@ -56,7 +56,7 @@ const Settings = () => {
     const { authenticateBiometric, setBiometricLockEnabled } = await import("@/lib/biometricLock");
     if (enabled) {
       // Demande une auth pour confirmer que ça marche avant d'activer
-      const ok = await authenticateBiometric("Activer le verrou Face ID");
+      const ok = await authenticateBiometric(tx("Activer le verrou Face ID"));
       if (!ok) {
         toast.error(tx("Authentification échouée. Verrou non activé."));
         return;

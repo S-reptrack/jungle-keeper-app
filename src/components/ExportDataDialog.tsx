@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState } from "react";
 import {
   AlertDialog,
@@ -25,7 +26,7 @@ const ExportDataDialog = () => {
     setLoading(true);
     try {
       const { data: { user } } = await supabase.auth.getUser();
-      if (!user) throw new Error("Non authentifié");
+      if (!user) throw new Error(tx("Non authentifié"));
 
       await exportUserDataToExcel(user.id);
       toast.success(t("gdpr.exportSuccess"));

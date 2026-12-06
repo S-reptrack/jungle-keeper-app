@@ -1,10 +1,11 @@
+import { dateFnsLocale } from "@/lib/dateLocale";
+import { tx, txKey } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Loader2, Activity, Star, MessageSquare, Clock, TrendingUp, Egg, Scale, Heart, Utensils, Eye, Navigation, MousePointer } from "lucide-react";
 import { format, formatDistanceToNow } from "date-fns";
-import { fr } from "date-fns/locale";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface TesterUsageStats {
@@ -45,10 +46,10 @@ interface ActivityLogItem {
 
 const categoryLabels: Record<string, string> = {
   bug: "Bug",
-  ui: "Interface",
-  feature: "Fonctionnalité",
+  ui: txKey("Interface"),
+  feature: txKey("Fonctionnalité"),
   performance: "Performance",
-  general: "Général",
+  general: txKey("Général"),
 };
 
 const categoryColors: Record<string, string> = {
@@ -238,7 +239,7 @@ const TesterActivityDashboard = () => {
               </div>
               <div>
                 <p className="text-2xl font-bold">{globalStats.totalReptiles}</p>
-                <p className="text-sm text-muted-foreground">Reptiles créés</p>
+                <p className="text-sm text-muted-foreground">{tx("Reptiles créés")}</p>
               </div>
             </div>
           </CardContent>
@@ -252,7 +253,7 @@ const TesterActivityDashboard = () => {
               </div>
               <div>
                 <p className="text-2xl font-bold">{globalStats.totalFeedings}</p>
-                <p className="text-sm text-muted-foreground">Repas enregistrés</p>
+                <p className="text-sm text-muted-foreground">{tx("Repas enregistrés")}</p>
               </div>
             </div>
           </CardContent>
@@ -266,7 +267,7 @@ const TesterActivityDashboard = () => {
               </div>
               <div>
                 <p className="text-2xl font-bold">{globalStats.totalWeights}</p>
-                <p className="text-sm text-muted-foreground">Pesées</p>
+                <p className="text-sm text-muted-foreground">{tx("Pesées")}</p>
               </div>
             </div>
           </CardContent>
@@ -280,7 +281,7 @@ const TesterActivityDashboard = () => {
               </div>
               <div>
                 <p className="text-2xl font-bold">{globalStats.totalHealth}</p>
-                <p className="text-sm text-muted-foreground">Suivis santé</p>
+                <p className="text-sm text-muted-foreground">{tx("Suivis santé")}</p>
               </div>
             </div>
           </CardContent>
@@ -297,7 +298,7 @@ const TesterActivityDashboard = () => {
               </div>
               <div>
                 <p className="text-2xl font-bold">{globalStats.totalReproduction}</p>
-                <p className="text-sm text-muted-foreground">Observations repro</p>
+                <p className="text-sm text-muted-foreground">{tx("Observations de reproduction")}</p>
               </div>
             </div>
           </CardContent>
@@ -327,7 +328,7 @@ const TesterActivityDashboard = () => {
                 <p className="text-2xl font-bold">
                   {globalStats.avgRating.toFixed(1)}/5
                 </p>
-                <p className="text-sm text-muted-foreground">Note moyenne</p>
+                <p className="text-sm text-muted-foreground">{tx("Note moyenne")}</p>
               </div>
             </div>
           </CardContent>
@@ -341,7 +342,7 @@ const TesterActivityDashboard = () => {
               </div>
               <div>
                 <p className="text-2xl font-bold">{globalStats.activeTesters}</p>
-                <p className="text-sm text-muted-foreground">Testeurs actifs</p>
+                <p className="text-sm text-muted-foreground">{tx("Testeurs actifs")}</p>
               </div>
             </div>
           </CardContent>
@@ -353,16 +354,16 @@ const TesterActivityDashboard = () => {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Activity className="h-5 w-5 text-primary" />
-            <CardTitle>Classement des testeurs</CardTitle>
+            <CardTitle>{tx("Classement des testeurs")}</CardTitle>
           </div>
           <CardDescription>
-            Basé sur l'utilisation réelle de l'application (reptiles, repas, pesées, santé)
+            {tx("Basé sur l'utilisation réelle de l'application (reptiles, repas, pesées, santé)")}
           </CardDescription>
         </CardHeader>
         <CardContent>
           {testerStats.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-4">
-              Aucun testeur enregistré
+              {tx("Aucun testeur enregistré")}
             </p>
           ) : (
             <div className="space-y-3">
@@ -422,7 +423,7 @@ const TesterActivityDashboard = () => {
                         <Clock className="h-3 w-3" />
                         {formatDistanceToNow(new Date(tester.last_activity), {
                           addSuffix: true,
-                          locale: fr,
+                          locale: dateFnsLocale(),
                         })}
                       </div>
                     )}
@@ -439,13 +440,13 @@ const TesterActivityDashboard = () => {
         <CardHeader>
           <div className="flex items-center gap-2">
             <MessageSquare className="h-5 w-5 text-primary" />
-            <CardTitle>Feedbacks récents</CardTitle>
+            <CardTitle>{tx("Feedbacks récents")}</CardTitle>
           </div>
         </CardHeader>
         <CardContent>
           {recentFeedback.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-4">
-              Aucun feedback reçu
+              {tx("Aucun feedback reçu")}
             </p>
           ) : (
             <div className="space-y-4">
@@ -461,7 +462,7 @@ const TesterActivityDashboard = () => {
                         variant="outline"
                         className={categoryColors[item.category] || ""}
                       >
-                        {categoryLabels[item.category] || item.category}
+                        {tx(categoryLabels[item.category] || item.category)}
                       </Badge>
                     </div>
                     <div className="flex items-center gap-1">
@@ -480,8 +481,8 @@ const TesterActivityDashboard = () => {
                   <p className="break-words text-sm text-muted-foreground">{item.feedback}</p>
                   <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                     <Clock className="h-3 w-3" />
-                    {format(new Date(item.created_at), "dd MMM yyyy à HH:mm", {
-                      locale: fr,
+                    {format(new Date(item.created_at), "PPp", {
+                      locale: dateFnsLocale(),
                     })}
                     {item.page_url && (
                       <span className="min-w-0 break-all text-primary">• {item.page_url}</span>
@@ -499,7 +500,7 @@ const TesterActivityDashboard = () => {
         <CardHeader>
           <div className="flex items-center gap-2">
             <Activity className="h-5 w-5 text-primary" />
-            <CardTitle>Historique des activités</CardTitle>
+            <CardTitle>{tx("Historique des activités")}</CardTitle>
           </div>
           <CardDescription>
             Toutes les actions effectuées par les testeurs (pages visitées, clics, etc.)
@@ -508,7 +509,7 @@ const TesterActivityDashboard = () => {
         <CardContent>
           {activityLog.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-4">
-              Aucune activité enregistrée
+              {tx("Aucune activité enregistrée")}
             </p>
           ) : (
             <ScrollArea className="h-[400px] min-w-0 pr-4 [&_[data-radix-scroll-area-viewport]>div]:!block">
@@ -547,7 +548,7 @@ const TesterActivityDashboard = () => {
                     <div className="w-full text-xs text-muted-foreground sm:w-auto sm:whitespace-nowrap">
                       {formatDistanceToNow(new Date(activity.created_at), {
                         addSuffix: true,
-                        locale: fr,
+                        locale: dateFnsLocale(),
                       })}
                     </div>
                   </div>

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState, useMemo } from "react";
 import { useSignedImageUrl } from "@/lib/storageUtils";
 import { useTranslation } from "react-i18next";
@@ -373,7 +374,7 @@ const MorphCalculator = () => {
                     <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground">{category}</div>
                     {species.map(s => (
                       <SelectItem key={s.species} value={s.species}>
-                        {s.species} — {s.commonName}
+                        {s.species} — {tx(s.commonName)}
                       </SelectItem>
                     ))}
                   </div>
@@ -388,7 +389,7 @@ const MorphCalculator = () => {
             <div className="flex items-center gap-2 mb-4 p-3 rounded-lg bg-muted/50 border border-border/50">
               <Info className="w-4 h-4 text-muted-foreground flex-shrink-0" />
               <p className="text-xs text-muted-foreground">
-                {t("morphCalculator.genesAvailable", { count: speciesData.genes.length, name: speciesData.commonName })}
+                {t("morphCalculator.genesAvailable", { count: speciesData.genes.length, name: tx(speciesData.commonName) })}
               </p>
             </div>
 

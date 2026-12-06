@@ -48,7 +48,7 @@ const TesterSuspendedScreen = () => {
               variant="default"
               className="w-full"
               onClick={() => {
-                window.location.href = `mailto:${CONTACT_EMAIL}?subject=Réactivation compte testeur S-RepTrack&body=Bonjour, je souhaite réactiver mon compte testeur sur S-RepTrack. Merci.`;
+                window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(tx("Réactivation compte testeur S-RepTrack"))}&body=${encodeURIComponent(tx("Bonjour, je souhaite réactiver mon compte testeur sur S-RepTrack. Merci."))}`;
               }}
             >
               <Mail className="h-4 w-4 mr-2" />

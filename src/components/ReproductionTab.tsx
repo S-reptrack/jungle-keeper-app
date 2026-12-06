@@ -1,4 +1,4 @@
-import { tx } from "@/lib/uiText";
+import { tx, txKey } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus, Calendar, Eye, Trash2, CheckCircle, ImagePlus, Images } from "lucide-react";
@@ -97,13 +97,13 @@ interface Observation {
 }
 
 const observationSchema = z.object({
-  partnerIds: z.array(z.string()).min(1, "Au moins un partenaire requis"),
+  partnerIds: z.array(z.string()).min(1, txKey("Au moins un partenaire requis")),
   date: z.date({
-    required_error: "Date requise",
+    required_error: txKey("Date requise"),
   }),
   observation: z.string().optional(),
   action: z.enum(["introduction", "mating", "separation", "prelaying_shed", "laying", "birth", "other"], {
-    required_error: "Action requise",
+    required_error: txKey("Action requise"),
   }),
   matingPartnerId: z.string().optional(),
   incubationDays: z.number().optional(),

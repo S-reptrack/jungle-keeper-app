@@ -1,4 +1,4 @@
-import { tx } from "@/lib/uiText";
+import { tx, txKey } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
@@ -45,13 +45,13 @@ import { getAllSpecies, getSpeciesByAnnex } from "@/data/citesSpecies";
 import { getMorphsForSpecies } from "@/lib/morphUtils";
 
 const formSchema = z.object({
-  name: z.string().min(2, "Le nom doit contenir au moins 2 caractères"),
-  species: z.string().min(1, "L'espèce est requise"),
+  name: z.string().min(2, txKey("Le nom doit contenir au moins 2 caractères")),
+  species: z.string().min(1, txKey("L'espèce est requise")),
   birthDate: z.date().optional(),
   purchaseDate: z.date().optional(),
   weight: z.coerce.number().optional(),
   sex: z.enum(["male", "female", "unknown"], {
-    required_error: "Le sexe est requis",
+    required_error: txKey("Le sexe est requis"),
   }),
   morphs: z.array(z.string()).optional(),
 });

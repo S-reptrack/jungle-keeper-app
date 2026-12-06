@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { escapeHtml } from "./escapeHtml";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -50,13 +51,13 @@ export async function fetchReptilePDFData(reptileId: string): Promise<ReptilePDF
 
 function formatDate(d: string | null): string {
   if (!d) return "—";
-  return new Date(d).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+  return new Date(d).toLocaleDateString(uiLocale(), { day: "numeric", month: "long", year: "numeric" });
 }
 
 function sexLabel(sex: string | null): string {
-  if (sex === "male") return "Mâle";
-  if (sex === "female") return "Femelle";
-  return "Indéterminé";
+  if (sex === "male") return tx("Mâle");
+  if (sex === "female") return tx("Femelle");
+  return tx("Indéterminé");
 }
 
 export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | null): void {
@@ -65,10 +66,10 @@ export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | n
   // Build HTML content for PDF
   const html = `
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="${uiLocale().slice(0, 2)}">
 <head>
   <meta charset="UTF-8">
-  <title>Fiche Santé - ${escapeHtml(reptile.name)}</title>
+  <title>${tx("Fiche santé")} - ${escapeHtml(reptile.name)}</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #1a1a1a; padding: 40px; font-size: 12px; line-height: 1.5; }
@@ -104,35 +105,35 @@ export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | n
       <h1>🦎 ${escapeHtml(reptile.name)}</h1>
       <div class="species">${escapeHtml(reptile.species)} — ${escapeHtml(reptile.category)}</div>
       <div style="margin-top: 8px;">
-        <span class="badge badge-status">${reptile.status === "active" ? "Actif" : escapeHtml(reptile.status)}</span>
+        <span class="badge badge-status">${reptile.status === "active" ? tx("Actif") : escapeHtml(reptile.status)}</span>
         <span class="badge badge-morph">${sexLabel(reptile.sex)}</span>
         ${(reptile.morphs || []).map(m => `<span class="badge badge-morph">${escapeHtml(m)}</span>`).join("")}
       </div>
     </div>
     <div class="date">
-      Généré le ${formatDate(new Date().toISOString())}<br>
+      ${tx("Généré le {{date}}", { date: formatDate(new Date().toISOString()) })}<br>
       S-reptrack
     </div>
   </div>
 
   <div class="info-grid">
     <div class="info-item">
-      <div class="label">Date de naissance</div>
+      <div class="label">${tx("Date de naissance")}</div>
       <div class="value">${formatDate(reptile.birth_date)}</div>
     </div>
     <div class="info-item">
-      <div class="label">Poids actuel</div>
+      <div class="label">${tx("Poids actuel")}</div>
       <div class="value">${reptile.weight ? reptile.weight + " g" : "—"}</div>
     </div>
     <div class="info-item">
-      <div class="label">Ajouté le</div>
+      <div class="label">${tx("Ajouté le")}</div>
       <div class="value">${formatDate(reptile.created_at)}</div>
     </div>
   </div>
 
   ${weights.length > 0 ? `
   <div class="section">
-    <h2>📊 Historique de poids</h2>
+    <h2>📊 ${tx("Historique de poids")}</h2>
     <div class="weight-chart">
       ${(() => {
         const sorted = [...weights].reverse();
@@ -141,7 +142,7 @@ export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | n
       })()}
     </div>
     <table>
-      <thead><tr><th>Date</th><th>Poids (g)</th><th>Variation</th></tr></thead>
+      <thead><tr><th>${tx("Date")}</th><th>${tx("Poids (g)")}</th><th>${tx("Variation")}</th></tr></thead>
       <tbody>
         ${weights.slice(0, 20).map((w, i) => {
           const prev = weights[i + 1];
@@ -155,16 +156,16 @@ export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | n
 
   ${healthRecords.length > 0 ? `
   <div class="section">
-    <h2>🏥 Historique de santé</h2>
+    <h2>🏥 ${tx("Historique de santé")}</h2>
     <table>
-      <thead><tr><th>Date</th><th>Condition</th><th>Traitement</th><th>Statut</th></tr></thead>
+      <thead><tr><th>${tx("Date")}</th><th>${tx("Problème")}</th><th>${tx("Traitement")}</th><th>${tx("Statut")}</th></tr></thead>
       <tbody>
         ${healthRecords.map(h => `
           <tr>
             <td>${formatDate(h.diagnosis_date)}</td>
             <td>${escapeHtml(h.condition)}</td>
             <td>${escapeHtml(h.treatment || "—")}</td>
-            <td class="${h.resolved ? 'resolved' : 'unresolved'}">${h.resolved ? "✓ Résolu" : "⚠ En cours"}</td>
+            <td class="${h.resolved ? 'resolved' : 'unresolved'}">${h.resolved ? "✓ " + tx("Résolu") : "⚠ " + tx("En cours")}</td>
           </tr>
         `).join("")}
       </tbody>
@@ -173,9 +174,9 @@ export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | n
 
   ${feedings.length > 0 ? `
   <div class="section">
-    <h2>🍽️ Derniers repas (${Math.min(feedings.length, 20)} sur ${feedings.length})</h2>
+    <h2>🍽️ ${tx("Derniers repas ({{shown}} sur {{total}})", { shown: Math.min(feedings.length, 20), total: feedings.length })}</h2>
     <table>
-      <thead><tr><th>Date</th><th>Type</th><th>Stade</th><th>Qté</th><th>Notes</th></tr></thead>
+      <thead><tr><th>${tx("Date")}</th><th>${tx("Type")}</th><th>${tx("Stade")}</th><th>${tx("Qté")}</th><th>${tx("Notes")}</th></tr></thead>
       <tbody>
         ${feedings.slice(0, 20).map(f => `
           <tr>
@@ -192,14 +193,14 @@ export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | n
 
   ${sheddings.length > 0 ? `
   <div class="section">
-    <h2>🐍 Historique des mues</h2>
+    <h2>🐍 ${tx("Historique des mues")}</h2>
     <table>
-      <thead><tr><th>Date</th><th>Qualité</th></tr></thead>
+      <thead><tr><th>${tx("Date")}</th><th>${tx("Qualité")}</th></tr></thead>
       <tbody>
         ${sheddings.map(s => `
           <tr>
             <td>${formatDate(s.shedding_date)}</td>
-            <td>${s.quality === "complete" ? "✓ Complète" : s.quality === "partial" ? "⚠ Partielle" : escapeHtml(s.quality)}</td>
+            <td>${s.quality === "complete" ? "✓ " + tx("Complète") : s.quality === "partial" ? "⚠ " + tx("Partielle") : escapeHtml(s.quality)}</td>
           </tr>
         `).join("")}
       </tbody>
@@ -207,7 +208,7 @@ export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | n
   </div>` : ""}
 
   <div class="footer">
-    Fiche santé générée par S-reptrack — ${new Date().toLocaleDateString("fr-FR")} — Document non officiel à titre informatif
+    ${tx("Fiche santé générée par S-reptrack — {{date}} — Document non officiel à titre informatif", { date: new Date().toLocaleDateString(uiLocale()) })}
   </div>
 </body>
 </html>`;

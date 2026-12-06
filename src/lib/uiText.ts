@@ -9,6 +9,8 @@ import pl from "@/i18n/ui/pl.json";
 import ja from "@/i18n/ui/ja.json";
 import zh from "@/i18n/ui/zh.json";
 
+export { txKey } from "./txKey";
+
 type Table = Record<string, string>;
 
 export const UI_TABLES: Record<string, Table> = { fr, en, es, de, pt, nl, pl, ja, zh };

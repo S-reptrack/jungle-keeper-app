@@ -1,3 +1,4 @@
+import { tx, uiLocale } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { supabase } from "@/integrations/supabase/client";
@@ -66,7 +67,7 @@ export const BetaTesterManagement = () => {
       setBetaTesters(testers);
     } catch (error) {
       console.error("[BetaTesterManagement] Error fetching:", error);
-      toast.error("Erreur lors du chargement des beta testers");
+      toast.error(tx("Erreur lors du chargement des beta testers"));
     } finally {
       setLoading(false);
     }
@@ -91,14 +92,14 @@ export const BetaTesterManagement = () => {
       if (profileError) throw profileError;
 
       if (!profile) {
-        toast.error("Aucun utilisateur trouvé avec cet email");
+        toast.error(tx("Aucun utilisateur trouvé avec cet email"));
         return;
       }
 
       // Check if already a beta tester
       const existing = betaTesters.find(t => t.user_id === profile.user_id);
       if (existing) {
-        toast.error("Cet utilisateur est déjà beta tester");
+        toast.error(tx("Cet utilisateur est déjà beta tester"));
         return;
       }
 
@@ -112,12 +113,12 @@ export const BetaTesterManagement = () => {
 
       if (insertError) throw insertError;
 
-      toast.success("Beta tester ajouté avec succès !");
+      toast.success(tx("Beta tester ajouté avec succès !"));
       setAddingEmail("");
       fetchBetaTesters();
     } catch (error: any) {
       console.error("[BetaTesterManagement] Error adding:", error);
-      toast.error(error.message || "Erreur lors de l'ajout");
+      toast.error(error.message || tx("Erreur lors de l'ajout"));
     } finally {
       setIsAdding(false);
     }
@@ -133,11 +134,11 @@ export const BetaTesterManagement = () => {
 
       if (error) throw error;
 
-      toast.success(`${email} retiré des beta testers`);
+      toast.success(tx("{{email}} retiré des beta testers", { email }));
       fetchBetaTesters();
     } catch (error: any) {
       console.error("[BetaTesterManagement] Error removing:", error);
-      toast.error(error.message || "Erreur lors de la suppression");
+      toast.error(error.message || tx("Erreur lors de la suppression"));
     }
   };
 
@@ -150,7 +151,7 @@ export const BetaTesterManagement = () => {
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
           <FlaskConical className="w-5 h-5 text-amber-500" />
-          Gestion des Beta Testers
+          {tx("Gestion des Beta Testers")}
         </CardTitle>
         <CardDescription>
           Les beta testers (abonnés payants) peuvent accéder aux nouvelles fonctionnalités avant leur déploiement général.
@@ -160,7 +161,7 @@ export const BetaTesterManagement = () => {
         {/* Add new beta tester */}
         <div className="flex gap-2">
           <Input
-            placeholder="Email de l'abonné à ajouter..."
+            placeholder={tx("Email de l'abonné à ajouter...")}
             value={addingEmail}
             onChange={(e) => setAddingEmail(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleAddBetaTester()}
@@ -174,7 +175,7 @@ export const BetaTesterManagement = () => {
             ) : (
               <Plus className="w-4 h-4 mr-2" />
             )}
-            Ajouter
+            {tx("Ajouter")}
           </Button>
         </div>
 
@@ -182,7 +183,7 @@ export const BetaTesterManagement = () => {
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input
-            placeholder="Rechercher un beta tester..."
+            placeholder={tx("Rechercher un beta tester...")}
             value={searchEmail}
             onChange={(e) => setSearchEmail(e.target.value)}
             className="pl-9"
@@ -197,15 +198,15 @@ export const BetaTesterManagement = () => {
         ) : filteredTesters.length === 0 ? (
           <div className="text-center py-8 text-muted-foreground">
             <FlaskConical className="w-12 h-12 mx-auto mb-2 opacity-20" />
-            <p>Aucun beta tester pour le moment</p>
-            <p className="text-sm">Ajoutez des abonnés payants pour leur donner accès aux nouvelles fonctionnalités</p>
+            <p>{tx("Aucun beta tester pour le moment")}</p>
+            <p className="text-sm">{tx("Ajoutez des abonnés payants pour leur donner accès aux nouvelles fonctionnalités")}</p>
           </div>
         ) : (
           <Table>
             <TableHeader>
               <TableRow>
                 <TableHead>Email</TableHead>
-                <TableHead>Ajouté le</TableHead>
+                <TableHead>{tx("Ajouté le")}</TableHead>
                 <TableHead className="w-[100px]">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -222,7 +223,7 @@ export const BetaTesterManagement = () => {
                     </div>
                   </TableCell>
                   <TableCell className="text-muted-foreground">
-                    {new Date(tester.created_at).toLocaleDateString("fr-FR")}
+                    {new Date(tester.created_at).toLocaleDateString(uiLocale())}
                   </TableCell>
                   <TableCell>
                     <Button
@@ -241,8 +242,8 @@ export const BetaTesterManagement = () => {
         )}
 
         <div className="text-xs text-muted-foreground bg-muted/50 p-3 rounded-lg">
-          <strong>Comment utiliser :</strong> Encapsulez vos nouvelles fonctionnalités avec le composant{" "}
-          <code className="bg-muted px-1 rounded">&lt;BetaFeature&gt;</code> pour qu'elles ne soient visibles que par les beta testers.
+          <strong>{tx("Comment utiliser :")}</strong> {tx("Encapsulez vos nouvelles fonctionnalités avec le composant")}{" "}
+          <code className="bg-muted px-1 rounded">&lt;BetaFeature&gt;</code> {tx("pour qu'elles ne soient visibles que par les beta testers.")}
         </div>
       </CardContent>
     </Card>

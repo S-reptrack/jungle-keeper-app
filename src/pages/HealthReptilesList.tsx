@@ -173,7 +173,7 @@ const HealthReptilesList = () => {
                             {record.condition}
                           </Badge>
                           <span className="text-xs text-muted-foreground">
-                            Depuis le {formatDate(record.diagnosis_date)}
+                            {tx("Depuis le {{date}}", { date: formatDate(record.diagnosis_date) })}
                           </span>
                         </div>
                       </div>

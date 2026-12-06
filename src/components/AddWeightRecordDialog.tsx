@@ -1,3 +1,4 @@
+import { txKey } from "@/lib/uiText";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -37,7 +38,7 @@ import { toast } from "sonner";
 const localeMap: Record<string, any> = { fr, en: enUS, de, es, it, pt, nl, pl, ru, ja, zh: zhCN, hi, th, id: idLocale };
 
 const formSchema = z.object({
-  weight: z.string().min(1, "Weight is required"),
+  weight: z.string().min(1, txKey("Le poids est requis")),
   measurement_date: z.date(),
   notes: z.string().optional(),
 });

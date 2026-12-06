@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -11,8 +12,8 @@ const Privacy = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Politique de confidentialité — S-reptrack"
-        description="Politique de confidentialité de S-reptrack : données personnelles, RGPD, cookies, droits des utilisateurs."
+        title={tx("Politique de confidentialité — S-reptrack")}
+        description={tx("Politique de confidentialité de S-reptrack : données personnelles, RGPD, cookies, droits des utilisateurs.")}
         canonical="/privacy"
       />
       <div className="container mx-auto px-4 py-8 max-w-4xl">

@@ -1,17 +1,18 @@
 import { supabase } from "@/integrations/supabase/client";
+import { tx, txKey } from "@/lib/uiText";
 
 type Col = [key: string, header: string];
 
 const SHEETS: { table: string; title: string; cols: Col[]; noReptile?: boolean }[] = [
-  { table: "reptiles", title: "Reptiles", cols: [["name", "Nom"], ["species", "Espèce"], ["category", "Catégorie"], ["sex", "Sexe"], ["morphs", "Phases"], ["birth_date", "Naissance"], ["weight", "Poids (g)"], ["status", "Statut"], ["identification_number", "N° identification"], ["cites_number", "N° CITES"], ["entry_type", "Type d'entrée"], ["entry_origin", "Provenance"], ["purchase_date", "Date d'entrée"], ["exit_type", "Type de sortie"], ["exit_date", "Date de sortie"], ["exit_destination", "Destination"]] },
-  { table: "feedings", title: "Repas", cols: [["feeding_date", "Date"], ["rodent_type", "Proie"], ["rodent_stage", "Taille"], ["rodent_weight", "Poids proie (g)"], ["quantity", "Quantité"], ["prey_state", "État"], ["calcium", "Calcium"], ["vitamins", "Vitamines"], ["notes", "Notes"]] },
-  { table: "weight_records", title: "Pesées", cols: [["measurement_date", "Date"], ["weight", "Poids (g)"], ["notes", "Notes"]] },
-  { table: "health_records", title: "Santé", cols: [["diagnosis_date", "Date"], ["condition", "Problème"], ["treatment", "Traitement"], ["resolved", "Résolu"], ["notes", "Notes"]] },
-  { table: "shedding_records", title: "Mues", cols: [["shedding_date", "Date"], ["quality", "Qualité"], ["notes", "Notes"]] },
-  { table: "bowel_records", title: "Selles", cols: [["bowel_date", "Date"], ["consistency", "Consistance"], ["notes", "Notes"]] },
-  { table: "reproduction_observations", title: "Reproduction", cols: [["observation_date", "Date"], ["partner_id", "Partenaire"], ["action", "Action"], ["expected_hatch_date", "Éclosion prévue"], ["fertilized_eggs", "Œufs fécondés"], ["unfertilized_eggs", "Œufs non fécondés"], ["hatched_eggs", "Éclos"], ["notes", "Notes"]] },
-  { table: "terrariums", title: "Terrariums", noReptile: true, cols: [["name", "Nom"], ["temp_min", "Température min (°C)"], ["temp_max", "Température max (°C)"], ["humidity_min", "Humidité min (%)"], ["humidity_max", "Humidité max (%)"], ["notes", "Notes"]] },
-  { table: "terrarium_readings", title: "Relevés terrariums", noReptile: true, cols: [["terrarium_id", "Terrarium"], ["measured_at", "Date"], ["temp_hot", "Point chaud (°C)"], ["temp_cold", "Point froid (°C)"], ["humidity", "Humidité (%)"], ["uvb_index", "Indice UVB"], ["notes", "Notes"]] },
+  { table: "reptiles", title: txKey("Reptiles"), cols: [["name", txKey("Nom")], ["species", txKey("Espèce")], ["category", txKey("Catégorie")], ["sex", txKey("Sexe")], ["morphs", txKey("Phases")], ["birth_date", txKey("Naissance")], ["weight", txKey("Poids (g)")], ["status", txKey("Statut")], ["identification_number", txKey("N° identification")], ["cites_number", txKey("N° CITES")], ["entry_type", txKey("Type d'entrée")], ["entry_origin", txKey("Provenance")], ["purchase_date", txKey("Date d'entrée")], ["exit_type", txKey("Type de sortie")], ["exit_date", txKey("Date de sortie")], ["exit_destination", txKey("Destination")]] },
+  { table: "feedings", title: txKey("Repas"), cols: [["feeding_date", txKey("Date")], ["rodent_type", txKey("Proie")], ["rodent_stage", txKey("Taille")], ["rodent_weight", txKey("Poids proie (g)")], ["quantity", txKey("Quantité")], ["prey_state", txKey("État")], ["calcium", txKey("Calcium")], ["vitamins", txKey("Vitamines")], ["notes", txKey("Notes")]] },
+  { table: "weight_records", title: txKey("Pesées"), cols: [["measurement_date", txKey("Date")], ["weight", txKey("Poids (g)")], ["notes", txKey("Notes")]] },
+  { table: "health_records", title: txKey("Santé"), cols: [["diagnosis_date", txKey("Date")], ["condition", txKey("Problème")], ["treatment", txKey("Traitement")], ["resolved", txKey("Résolu")], ["notes", txKey("Notes")]] },
+  { table: "shedding_records", title: txKey("Mues"), cols: [["shedding_date", txKey("Date")], ["quality", txKey("Qualité")], ["notes", txKey("Notes")]] },
+  { table: "bowel_records", title: txKey("Selles"), cols: [["bowel_date", txKey("Date")], ["consistency", txKey("Consistance")], ["notes", txKey("Notes")]] },
+  { table: "reproduction_observations", title: txKey("Reproduction"), cols: [["observation_date", txKey("Date")], ["partner_id", txKey("Partenaire")], ["action", txKey("Action")], ["expected_hatch_date", txKey("Éclosion prévue")], ["fertilized_eggs", txKey("Œufs fécondés")], ["unfertilized_eggs", txKey("Œufs non fécondés")], ["hatched_eggs", txKey("Éclos")], ["notes", txKey("Notes")]] },
+  { table: "terrariums", title: txKey("Terrariums"), noReptile: true, cols: [["name", txKey("Nom")], ["temp_min", txKey("Température min (°C)")], ["temp_max", txKey("Température max (°C)")], ["humidity_min", txKey("Humidité min (%)")], ["humidity_max", txKey("Humidité max (%)")], ["notes", txKey("Notes")]] },
+  { table: "terrarium_readings", title: txKey("Relevés terrariums"), noReptile: true, cols: [["terrarium_id", txKey("Terrarium")], ["measured_at", txKey("Date")], ["temp_hot", txKey("Point chaud (°C)")], ["temp_cold", txKey("Point froid (°C)")], ["humidity", txKey("Humidité (%)")], ["uvb_index", txKey("Indice UVB")], ["notes", txKey("Notes")]] },
 ];
 
 const PAGE = 1000;
@@ -30,7 +31,7 @@ const loadAll = async (table: string, userId: string): Promise<any[]> => {
 
 const fmt = (v: unknown) => {
   if (v === null || v === undefined) return "";
-  if (typeof v === "boolean") return v ? "Oui" : "Non";
+  if (typeof v === "boolean") return v ? tx("Oui") : tx("Non");
   if (Array.isArray(v)) return v.join(", ");
   return v as string | number;
 };
@@ -48,9 +49,10 @@ export const exportUserDataToExcel = async (userId: string) => {
   });
 
   SHEETS.forEach((s, i) => {
-    const ws = wb.addWorksheet(s.title);
+    // Excel refuses sheet names over 31 characters or holding \ / ? * [ ] :
+    const ws = wb.addWorksheet(tx(s.title).replace(/[\\/?*[\]:]/g, " ").slice(0, 31));
     const withReptile = s.table !== "reptiles" && !s.noReptile;
-    const cols: Col[] = withReptile ? [["reptile_id", "Reptile"], ...s.cols] : s.cols;
+    const cols: Col[] = (withReptile ? [["reptile_id", txKey("Reptile")] as Col, ...s.cols] : s.cols).map(([key, header]) => [key, tx(header)]);
     ws.columns = cols.map(([key, header]) => ({ key, header, width: Math.max(12, header.length + 4) }));
     ws.getRow(1).font = { bold: true, name: "Arial" };
     ws.views = [{ state: "frozen", ySplit: 1 }];

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,7 @@ export const PremiumFeatureGate = ({
           </div>
           <CardTitle className="flex items-center justify-center gap-2">
             <Crown className="w-5 h-5 text-yellow-500" />
-            {featureName}
+            {tx(featureName)}
           </CardTitle>
           <CardDescription>
             {featureDescription || t("premium.featureLockedDescription")}

@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
@@ -11,8 +12,8 @@ const Legal = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Mentions légales — S-reptrack"
-        description="Mentions légales de S-reptrack : éditeur, hébergeur, propriété intellectuelle et contact."
+        title={tx("Mentions légales — S-reptrack")}
+        description={tx("Mentions légales de S-reptrack : éditeur, hébergeur, propriété intellectuelle et contact.")}
         canonical="/legal"
       />
       <div className="container mx-auto px-4 py-8 max-w-4xl">

@@ -1,3 +1,4 @@
+import { txKey } from "@/lib/uiText";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -108,9 +109,9 @@ const App = () => {
             <Route path="/cost-breakdown" element={<TesterSuspensionGuard><MaintenanceGuard><CostBreakdown /></MaintenanceGuard></TesterSuspensionGuard>} />
             <Route path="/analytics" element={<TesterSuspensionGuard><MaintenanceGuard><Analytics /></MaintenanceGuard></TesterSuspensionGuard>} />
             <Route path="/genealogy" element={<TesterSuspensionGuard><MaintenanceGuard><Genealogy /></MaintenanceGuard></TesterSuspensionGuard>} />
-            <Route path="/morph-calculator" element={<TesterSuspensionGuard><MaintenanceGuard><PremiumFeatureGate featureName="Calculateur de morphs"><MorphCalculator /></PremiumFeatureGate></MaintenanceGuard></TesterSuspensionGuard>} />
-            <Route path="/health-dashboard" element={<TesterSuspensionGuard><MaintenanceGuard><PremiumFeatureGate featureName="Tableau de bord santé"><HealthDashboard /></PremiumFeatureGate></MaintenanceGuard></TesterSuspensionGuard>} />
-            <Route path="/register" element={<TesterSuspensionGuard><MaintenanceGuard><PremiumFeatureGate featureName="Registre des entrées et sorties"><Register /></PremiumFeatureGate></MaintenanceGuard></TesterSuspensionGuard>} />
+            <Route path="/morph-calculator" element={<TesterSuspensionGuard><MaintenanceGuard><PremiumFeatureGate featureName={txKey("Calculateur de morphs")}><MorphCalculator /></PremiumFeatureGate></MaintenanceGuard></TesterSuspensionGuard>} />
+            <Route path="/health-dashboard" element={<TesterSuspensionGuard><MaintenanceGuard><PremiumFeatureGate featureName={txKey("Tableau de bord santé")}><HealthDashboard /></PremiumFeatureGate></MaintenanceGuard></TesterSuspensionGuard>} />
+            <Route path="/register" element={<TesterSuspensionGuard><MaintenanceGuard><PremiumFeatureGate featureName={txKey("Registre des entrées et sorties")}><Register /></PremiumFeatureGate></MaintenanceGuard></TesterSuspensionGuard>} />
             
             {/* Catch-all route - TOUJOURS en dernier */}
             <Route path="*" element={<NotFound />} />

@@ -1,3 +1,4 @@
+import { txKey } from "@/lib/uiText";
 import { dateFnsLocale } from "@/lib/dateLocale";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -35,9 +36,9 @@ import { getAllowedFoodTypes, type FoodType } from "@/data/speciesDiets";
 import FoodTypePicker, { allFoodTypes } from "@/components/FoodTypePicker";
 
 const formSchema = z.object({
-  rodentType: z.string().min(1, "Le type d'aliment est requis"),
-  rodentStage: z.string().min(1, "Le stade est requis"),
-  quantity: z.coerce.number().min(0, "La quantité doit être positive"),
+  rodentType: z.string().min(1, txKey("Le type d'aliment est requis")),
+  rodentStage: z.string().min(1, txKey("Le stade est requis")),
+  quantity: z.coerce.number().min(0, txKey("La quantité doit être positive")),
   feedingDate: z.date(),
   preyState: z.enum(["live", "dead"]).default("dead"),
   calcium: z.boolean().default(false),

@@ -1,4 +1,4 @@
-import { tx } from "@/lib/uiText";
+import { tx, txKey } from "@/lib/uiText";
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Capacitor, registerPlugin } from '@capacitor/core';
@@ -47,12 +47,12 @@ const Nfc = registerPlugin<NfcPlugin>('Nfc', {
     return {
       addListener: async () => ({ remove: async () => {} }),
       removeAllListeners: async () => {},
-      startScanSession: async () => { throw new Error('NFC non disponible sur le web'); },
+      startScanSession: async () => { throw new Error(tx("NFC non disponible sur le web")); },
       stopScanSession: async () => {},
-      write: async () => { throw new Error('NFC non disponible sur le web'); },
+      write: async () => { throw new Error(tx("NFC non disponible sur le web")); },
       isSupported: async () => ({ isSupported: false }),
-      erase: async () => { throw new Error('NFC non disponible sur le web'); },
-      format: async () => { throw new Error('NFC non disponible sur le web'); },
+      erase: async () => { throw new Error(tx("NFC non disponible sur le web")); },
+      format: async () => { throw new Error(tx("NFC non disponible sur le web")); },
     };
   },
 });
@@ -97,7 +97,7 @@ const createTextRecord = (text: string): NdefRecord => {
 
 let nfcError: string | null = null;
 
-const NFC_PLUGIN_NOT_INSTALLED_ERROR = "Le plugin NFC Premium n'est pas installe dans cette version de l'application.\n\nPour utiliser le NFC, vous devez :\n1. Installer l'APK avec le plugin NFC Premium\n2. Utiliser le script \"reinstall-android-nfc.bat\"\n\nInstallez la version avec le plugin NFC pour profiter de cette fonctionnalite.";
+const NFC_PLUGIN_NOT_INSTALLED_ERROR = txKey("Le plugin NFC Premium n'est pas installe dans cette version de l'application.\n\nPour utiliser le NFC, vous devez :\n1. Installer l'APK avec le plugin NFC Premium\n2. Utiliser le script \"reinstall-android-nfc.bat\"\n\nInstallez la version avec le plugin NFC pour profiter de cette fonctionnalite.");
 
 const checkNfcAvailable = async (): Promise<{ available: boolean; error?: string }> => {
   try {
@@ -176,13 +176,13 @@ const isPluginUnavailableError = (message?: string) => {
 const getNfcFriendlyError = (message: string, _mode: 'read' | 'write') => {
   if (isTagConnectionLostError(message)) {
     return isIOS()
-      ? 'Connexion au tag perdue. Gardez le tag immobile contre le haut de l\'iPhone pendant 2 secondes.'
-      : 'Connexion au tag perdue. Maintenez le tag contre le dos du telephone sans bouger.';
+      ? tx("Connexion au tag perdue. Gardez le tag immobile contre le haut de l'iPhone pendant 2 secondes.")
+      : tx("Connexion au tag perdue. Maintenez le tag contre le dos du telephone sans bouger.");
   }
   if (isTagNotNdefError(message)) {
     return isIOS()
-      ? 'Ce tag n\'est pas formate NDEF. Formatez-le d\'abord avec un Android (app NFC Tools).'
-      : 'Ce tag n\'est pas formate NDEF. Formatage automatique en cours...';
+      ? tx("Ce tag n'est pas formate NDEF. Formatez-le d'abord avec un Android (app NFC Tools).")
+      : tx("Ce tag n'est pas formate NDEF. Formatage automatique en cours...");
   }
   return message;
 };
@@ -260,7 +260,7 @@ export const NFCReader = () => {
       setIsScanning(true);
 
       if (!Capacitor.isNativePlatform()) {
-        throw new Error("La lecture NFC n'est disponible que sur l'application mobile");
+        throw new Error(tx("La lecture NFC n'est disponible que sur l'application mobile"));
       }
 
       const checkResult = await checkNfcAvailable();
@@ -326,7 +326,7 @@ export const NFCReader = () => {
       // iOS: compatibilityMode pour stabilite NDEF
       // Android: session standard sans options restrictives
       const sessionOptions: StartScanSessionOptions = {
-        alertMessage: 'Approchez un tag NFC S-reptrack',
+        alertMessage: tx("Approchez un tag NFC S-reptrack"),
       };
       if (isIOS()) {
         sessionOptions.compatibilityMode = true;
@@ -336,10 +336,10 @@ export const NFCReader = () => {
       toast.success(tx("Lecteur NFC Premium active - Approchez un tag"));
     } catch (err: any) {
       console.error('[NFC] Erreur demarrage scan:', err);
-      const errorMsg = err?.message || "Erreur lors du demarrage du scan NFC";
+      const errorMsg = err?.message || tx("Erreur lors du demarrage du scan NFC");
       
       if (errorMsg.includes('not implemented') || errorMsg.includes('not available')) {
-        setError(NFC_PLUGIN_NOT_INSTALLED_ERROR);
+        setError(tx(NFC_PLUGIN_NOT_INSTALLED_ERROR));
       } else {
         setError(errorMsg);
       }
@@ -387,7 +387,7 @@ export const NFCReader = () => {
       }
 
       if (!Capacitor.isNativePlatform()) {
-        throw new Error("L'ecriture NFC n'est disponible que sur l'application mobile");
+        throw new Error(tx("L'ecriture NFC n'est disponible que sur l'application mobile"));
       }
 
       const checkResult = await checkNfcAvailable();
@@ -437,7 +437,7 @@ export const NFCReader = () => {
                 throw directWriteErr;
               }
             } else if (isTagNotNdefError(rawDirect) && isIOS()) {
-              throw new Error("Ce tag n'est pas formate NDEF. Formatez-le avec un Android (app NFC Tools) puis reessayez sur iPhone.");
+              throw new Error(tx("Ce tag n'est pas formate NDEF. Formatez-le avec un Android (app NFC Tools) puis reessayez sur iPhone."));
             } else {
               throw directWriteErr;
             }
@@ -450,7 +450,7 @@ export const NFCReader = () => {
           setIsWriting(false);
         } catch (writeErr: any) {
           console.error('[NFC] Erreur ecriture tag:', writeErr);
-          const rawError = writeErr?.message || writeErr?.code || JSON.stringify(writeErr) || 'Erreur inconnue';
+          const rawError = writeErr?.message || writeErr?.code || JSON.stringify(writeErr) || tx("Erreur inconnue");
 
           const friendlyError = getNfcFriendlyError(rawError, 'write');
           setError(friendlyError);
@@ -481,7 +481,7 @@ export const NFCReader = () => {
             || rawMsg.toLowerCase().includes('tag');
           if (isTagError) {
             console.log('[NFC] [Android] Erreur de tag non fatale en ecriture, session maintenue');
-            toast.warning(friendlyError + '\nReessayez avec le meme tag.');
+            toast.warning(friendlyError + "\n" + tx("Reessayez avec le meme tag."));
             return;
           }
         }
@@ -512,11 +512,11 @@ export const NFCReader = () => {
 
       // iOS et Android: session standard pour ecriture
       await Nfc.startScanSession({
-        alertMessage: 'Approchez un tag NFC et ne le bougez pas pendant 2 secondes',
+        alertMessage: tx("Approchez un tag NFC et ne le bougez pas pendant 2 secondes"),
       });
     } catch (err: any) {
       console.error('[NFC] Erreur ecriture:', err);
-      const friendlyError = getNfcFriendlyError(err?.message || "Erreur lors de l'ecriture NFC", 'write');
+      const friendlyError = getNfcFriendlyError(err?.message || tx("Erreur lors de l'ecriture NFC"), 'write');
       setError(friendlyError);
       setIsWriting(false);
       toast.error(tx("Impossible d'ecrire sur le tag NFC"));
@@ -545,15 +545,15 @@ export const NFCReader = () => {
 
         // Ne PAS arreter la session - laisser l'utilisateur reessayer avec un autre tag
         const hint = isIOS()
-          ? 'Ce tag est vide ou non formate. Essayez un autre tag (NTAG215 recommande).'
-          : 'Ce tag est vide ou non formate. Essayez un autre tag ou formatez-le avec NFC Tools.';
+          ? tx("Ce tag est vide ou non formate. Essayez un autre tag (NTAG215 recommande).")
+          : tx("Ce tag est vide ou non formate. Essayez un autre tag ou formatez-le avec NFC Tools.");
         toast.warning(hint);
         console.log('[NFC] Session maintenue active pour reessayer');
         // Sur iOS, la session se ferme automatiquement apres un scan - relancer
         if (isIOS()) {
           try {
             await Nfc.startScanSession({
-              alertMessage: 'Approchez un autre tag NFC',
+              alertMessage: tx("Approchez un autre tag NFC"),
               compatibilityMode: true,
             });
           } catch {
@@ -663,7 +663,7 @@ export const NFCReader = () => {
       if (isIOS()) {
         try {
           await Nfc.startScanSession({
-            alertMessage: 'Approchez un autre tag NFC',
+            alertMessage: tx("Approchez un autre tag NFC"),
             compatibilityMode: true,
           });
         } catch {
@@ -721,7 +721,7 @@ export const NFCReader = () => {
             <p className="font-semibold mb-2">{tx("Pour activer le NFC :")}</p>
             <ol className="list-decimal list-inside space-y-1 text-muted-foreground">
               <li>{tx("Ouvrez le projet localement (git pull)")}</li>
-              <li>Executez le script <code className="bg-background px-1 py-0.5 rounded">1-RECONSTRUCTION-COMPLETE-NFC.bat</code></li>
+              <li>{tx("Executez le script")} <code className="bg-background px-1 py-0.5 rounded">1-RECONSTRUCTION-COMPLETE-NFC.bat</code></li>
               <li>{tx("Installez l'APK genere sur votre telephone")}</li>
             </ol>
           </div>
@@ -793,12 +793,12 @@ export const NFCReader = () => {
 
               <div>
                 <h3 className="text-xl font-semibold mb-2">
-                  {isScanning ? 'Approchez un tag NFC' : 'Pret a scanner'}
+                  {isScanning ? tx("Approchez un tag NFC") : tx("Pret a scanner")}
                 </h3>
                 <p className="text-muted-foreground">
                   {isScanning 
-                    ? 'Maintenez votre appareil pres du tag NFC'
-                    : 'Activez le lecteur NFC et approchez un tag'}
+                    ? tx("Maintenez votre appareil pres du tag NFC")
+                    : tx("Activez le lecteur NFC et approchez un tag")}
                 </p>
               </div>
 
@@ -868,7 +868,7 @@ export const NFCReader = () => {
                 className="w-full"
               >
                 <Edit className="w-5 h-5 mr-2" />
-                {isWriting ? 'Approchez le tag...' : 'Programmer un tag NFC'}
+                {isWriting ? tx("Approchez le tag...") : tx("Programmer un tag NFC")}
               </Button>
             </div>
           </Card>

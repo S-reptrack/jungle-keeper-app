@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -44,13 +45,13 @@ const MarketingAIStudio = () => {
       if (data?.error) throw new Error(data.error);
       const list: Post[] = data?.posts ?? [];
       if (list.length === 0) {
-        toast.error("Aucun contenu généré, réessayez.");
+        toast.error(tx("Aucun contenu généré, réessayez."));
       } else {
         setPosts(list);
-        toast.success(`${list.length} publication(s) générée(s) !`);
+        toast.success(tx("{{count}} publication(s) générée(s) !", { count: list.length }));
       }
     } catch (e: any) {
-      toast.error(e?.message ?? "Erreur de génération");
+      toast.error(e?.message ?? tx("Erreur de génération"));
     } finally {
       setLoading(false);
     }
@@ -59,7 +60,7 @@ const MarketingAIStudio = () => {
   const copyPost = (p: Post) => {
     const text = `${p.content}\n\n${p.hashtags.join(" ")}`;
     navigator.clipboard.writeText(text);
-    toast.success("Copié dans le presse-papier !");
+    toast.success(tx("Copié dans le presse-papier !"));
   };
 
   const CurrentIcon = NETWORKS.find((n) => n.value === network)?.icon ?? Sparkles;
@@ -70,16 +71,16 @@ const MarketingAIStudio = () => {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Sparkles className="h-5 w-5 text-primary" />
-            Studio Marketing IA
+            {tx("Studio Marketing IA")}
           </CardTitle>
           <CardDescription>
-            Générez des publications prêtes à copier-coller sur vos réseaux sociaux pour promouvoir S-reptrack.
+            {tx("Générez des publications prêtes à copier-coller sur vos réseaux sociaux pour promouvoir S-reptrack.")}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid gap-4 md:grid-cols-3">
             <div className="space-y-2">
-              <Label>Réseau social</Label>
+              <Label>{tx("Réseau social")}</Label>
               <Select value={network} onValueChange={(v) => setNetwork(v as Network)}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -94,7 +95,7 @@ const MarketingAIStudio = () => {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Nombre de posts</Label>
+              <Label>{tx("Nombre de posts")}</Label>
               <Select value={String(count)} onValueChange={(v) => setCount(Number(v))}>
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -103,9 +104,9 @@ const MarketingAIStudio = () => {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Thème (optionnel)</Label>
+              <Label>{tx("Thème (optionnel)")}</Label>
               <Input
-                placeholder="ex: mue du gecko, morphs, NFC…"
+                placeholder={tx("ex: mue du gecko, morphs, NFC…")}
                 value={theme}
                 onChange={(e) => setTheme(e.target.value)}
               />
@@ -114,9 +115,9 @@ const MarketingAIStudio = () => {
 
           <Button onClick={handleGenerate} disabled={loading} className="w-full md:w-auto">
             {loading ? (
-              <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Génération en cours…</>
+              <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> {tx("Génération en cours…")}</>
             ) : (
-              <><Sparkles className="h-4 w-4 mr-2" /> Générer les publications</>
+              <><Sparkles className="h-4 w-4 mr-2" /> {tx("Générer les publications")}</>
             )}
           </Button>
         </CardContent>
@@ -149,7 +150,7 @@ const MarketingAIStudio = () => {
                 {p.visualIdea && (
                   <div className="flex items-start gap-2 text-xs text-muted-foreground border-t pt-3">
                     <ImageIcon className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
-                    <span><strong>Idée visuelle :</strong> {p.visualIdea}</span>
+                    <span><strong>{tx("Idée visuelle :")}</strong> {p.visualIdea}</span>
                   </div>
                 )}
               </CardContent>

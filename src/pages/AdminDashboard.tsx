@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
@@ -160,7 +161,7 @@ const AdminDashboard = () => {
             <TabsList className="grid h-auto w-full grid-cols-2 gap-1 mb-6 sm:grid-cols-4">
               <TabsTrigger value="testers" className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
-                Testeurs
+                {tx("Testeurs")}
               </TabsTrigger>
               <TabsTrigger value="beta" className="flex items-center gap-2">
                 <FlaskConical className="h-4 w-4" />
@@ -172,7 +173,7 @@ const AdminDashboard = () => {
               </TabsTrigger>
               <TabsTrigger value="marketing" className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4" />
-                Marketing IA
+                {tx("Marketing IA")}
               </TabsTrigger>
             </TabsList>
 

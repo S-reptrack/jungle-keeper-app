@@ -22,4 +22,5 @@
 - Keep the document viewport-bound, allow grid children to shrink, and contain wide tables in local scroll wrappers; navigation and page controls must fit without horizontal document scrolling.
 - Use `overflow-x: hidden` on the document and app root rather than `clip`, so horizontal offsets are clamped in iOS WebViews as well as desktop browsers.
 - Screen text is never a bare French literal: use a `t()` key present in all 9 locale JSON files, or `tx("phrase française")` from `src/lib/uiText.ts` with its translations in `src/i18n/ui/<lang>.json`; `src/lib/uiText.test.ts` fails when a language misses an entry (untranslated screens were the cause of mixed-language pages).
+- French texts kept in module-level tables or form schemas are wrapped in `txKey("…")` and passed through `tx(value)` where they are displayed or exported (form errors go through `FormMessage`), because `tx()` at load time would freeze the language.
 - Dates shown to users take `uiLocale()` / `dateFnsLocale()` instead of a fixed `fr` locale, so they follow the chosen language.

@@ -41,6 +41,8 @@ const usedTexts = () => {
     for (const call of code.matchAll(/\btx\(([^\n]*?)(?:,\s*\{|\))/g)) {
       for (const m of call[1].matchAll(literal)) found.add(JSON.parse(`"${m[1]}"`));
     }
+    // Sentences holding a ")" and those marked with txKey() for later display.
+    for (const m of code.matchAll(/\b(?:tx|txKey)\(\s*"((?:[^"\\]|\\.)*)"/g)) found.add(JSON.parse(`"${m[1]}"`));
   }
   return [...found];
 };

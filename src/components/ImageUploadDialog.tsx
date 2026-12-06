@@ -124,7 +124,7 @@ const ImageUploadDialog = ({
             saveToGallery: false,
           });
 
-          if (!photo.webPath) throw new Error('Impossible de capturer la photo');
+          if (!photo.webPath) throw new Error(tx("Impossible de capturer la photo"));
           const blob = await fetch(photo.webPath).then((r: Response) => r.blob());
           const file = new File([blob], `${reptileId}-${Date.now()}.jpg`, { type: blob.type || 'image/jpeg' });
           return uploadFile(file);
@@ -220,7 +220,7 @@ const ImageUploadDialog = ({
               onClick={handleTakePhoto}
             >
               <CameraIcon className="mr-2 h-4 w-4" />
-              {uploading ? "Enregistrement de la photo..." : "Prendre une photo"}
+              {uploading ? tx("Enregistrement de la photo...") : tx("Prendre une photo")}
             </Button>
             <input
               id="camera-upload"

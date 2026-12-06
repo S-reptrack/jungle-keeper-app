@@ -1,3 +1,4 @@
+import { txKey } from "@/lib/txKey";
 import { SpeciesGenetics } from "./types";
 
 /**
@@ -12,7 +13,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== EUBLEPHARIS MACULARIUS (Leopard Gecko) ==========
   {
     species: "Eublepharis macularius",
-    commonName: "Gecko léopard",
+    commonName: txKey("Gecko léopard"),
     category: "lizard",
     genes: [
       { name: "Abyssinian", inheritance: "dominant" },
@@ -81,7 +82,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== CORRELOPHUS CILIATUS (Crested Gecko) ==========
   {
     species: "Correlophus ciliatus",
-    commonName: "Gecko à crête",
+    commonName: txKey("Gecko à crête"),
     category: "lizard",
     genes: [
       // Lilly White : incomplete dominant — super létal
@@ -107,7 +108,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== POGONA VITTICEPS (Bearded Dragon) ==========
   {
     species: "Pogona vitticeps",
-    commonName: "Dragon barbu",
+    commonName: txKey("Dragon barbu"),
     category: "lizard",
     genes: [
       // ----- Récessif -----
@@ -135,7 +136,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== CHAMAELEO CALYPTRATUS (Veiled Chameleon) ==========
   {
     species: "Chamaeleo calyptratus",
-    commonName: "Caméléon casqué",
+    commonName: txKey("Caméléon casqué"),
     category: "lizard",
     genes: [
       { name: "Translucent", inheritance: "recessive" },
@@ -147,7 +148,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== FURCIFER PARDALIS (Panther Chameleon) ==========
   {
     species: "Furcifer pardalis",
-    commonName: "Caméléon panthère",
+    commonName: txKey("Caméléon panthère"),
     category: "lizard",
     genes: [
       // Localités (pas de morphs génétiques simples)
@@ -168,7 +169,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== TILIQUA SCINCOIDES (Blue Tongue Skink) ==========
   {
     species: "Tiliqua scincoides",
-    commonName: "Scinque à langue bleue",
+    commonName: txKey("Scinque à langue bleue"),
     category: "lizard",
     genes: [
       { name: "Albino (T-)", inheritance: "recessive" },
@@ -181,7 +182,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== VARANUS ACANTHURUS (Monitor) ==========
   {
     species: "Varanus acanthurus",
-    commonName: "Varan à queue épineuse",
+    commonName: txKey("Varan à queue épineuse"),
     category: "lizard",
     genes: [
       { name: "Hypo", inheritance: "recessive" },
@@ -194,7 +195,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== RHACODACTYLUS LEACHIANUS (Giant Gecko) ==========
   {
     species: "Rhacodactylus leachianus",
-    commonName: "Gecko géant de Nouvelle-Calédonie",
+    commonName: txKey("Gecko géant de Nouvelle-Calédonie"),
     category: "lizard",
     genes: [
       { name: "Phantom", inheritance: "dominant" },
@@ -214,7 +215,7 @@ export const lizardGenetics: SpeciesGenetics[] = [
   // ========== MNIAROGEKKO CHAHOUA (Chahoua Gecko) ==========
   {
     species: "Mniarogekko chahoua",
-    commonName: "Gecko chahoua",
+    commonName: txKey("Gecko chahoua"),
     category: "lizard",
     genes: [
       // Localités

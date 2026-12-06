@@ -1,3 +1,4 @@
+import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -218,8 +219,8 @@ const Install = () => {
   return (
     <div className="min-h-screen bg-background">
       <SEO
-        title="Installer S-reptrack sur iPhone, iPad et Android"
-        description="Guide d'installation de S-reptrack en application sur iOS et Android. Profitez du NFC, des notifications et du mode hors ligne."
+        title={tx("Installer S-reptrack sur iPhone, iPad et Android")}
+        description={tx("Guide d'installation de S-reptrack en application sur iOS et Android. Profitez du NFC, des notifications et du mode hors ligne.")}
         canonical="/install"
       />
       <Navigation />

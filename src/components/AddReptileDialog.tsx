@@ -1,4 +1,4 @@
-import { tx } from "@/lib/uiText";
+import { tx, txKey } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useTranslation } from "react-i18next";
@@ -49,17 +49,17 @@ import { useReptileCount } from "@/hooks/useReptileCount";
 import { useNavigate } from "react-router-dom";
 
 const formSchema = z.object({
-  name: z.string().min(2, "validation.nameMin"),
+  name: z.string().min(2, txKey("Le nom doit contenir au moins 2 caractères")),
   category: z.enum(["snake", "lizard", "turtle"], {
-    required_error: "validation.categoryRequired",
+    required_error: txKey("La catégorie est requise"),
   }),
-  species: z.string().min(1, "validation.speciesRequired"),
+  species: z.string().min(1, txKey("L'espèce est requise")),
   sex: z.enum(["male", "female", "unknown"], {
-    required_error: "validation.sexRequired",
+    required_error: txKey("Le sexe est requis"),
   }),
   morphs: z.array(z.string()).optional(),
   birthDate: z.date({
-    required_error: "validation.dateRequired",
+    required_error: txKey("Date requise"),
   }),
   weight: z.coerce.number().optional(),
   bornInCaptivity: z.boolean().optional(),

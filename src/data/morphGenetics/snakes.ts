@@ -1,3 +1,4 @@
+import { txKey } from "@/lib/txKey";
 import { SpeciesGenetics } from "./types";
 
 /**
@@ -14,7 +15,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== PYTHON REGIUS (Ball Python) ==========
   {
     species: "Python regius",
-    commonName: "Python royal",
+    commonName: txKey("Python royal"),
     category: "snake",
     genes: [
       { name: "210 Hypo", inheritance: "recessive" },
@@ -248,7 +249,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== BOA CONSTRICTOR (vrai Boa constrictor - principalement localités) ==========
   {
     species: "Boa constrictor",
-    commonName: "Boa constricteur",
+    commonName: txKey("Boa constricteur"),
     category: "snake",
     genes: [
       // Récessifs prouvés chez le vrai Boa constrictor
@@ -271,7 +272,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== BOA IMPERATOR (la majorité des morphs captifs) ==========
   {
     species: "Boa imperator",
-    commonName: "Boa impérator",
+    commonName: txKey("Boa impérator"),
     category: "snake",
     genes: [
       { name: "Albino (Argentine)", inheritance: "recessive" },
@@ -314,7 +315,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== PANTHEROPHIS GUTTATUS (Corn Snake) ==========
   {
     species: "Pantherophis guttatus",
-    commonName: "Serpent des blés",
+    commonName: txKey("Serpent des blés"),
     category: "snake",
     genes: [
       { name: "Amelanistic", inheritance: "recessive" },
@@ -355,7 +356,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== LAMPROPELTIS (King Snake) ==========
   {
     species: "Lampropeltis",
-    commonName: "Serpent roi",
+    commonName: txKey("Serpent roi"),
     category: "snake",
     genes: [
       { name: "Albino", inheritance: "recessive" },
@@ -373,7 +374,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== MORELIA SPILOTA (Carpet Python) ==========
   {
     species: "Morelia spilota",
-    commonName: "Python tapis",
+    commonName: txKey("Python tapis"),
     category: "snake",
     genes: [
       { name: "Albino (Darwin)", inheritance: "recessive" },
@@ -392,7 +393,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== MORELIA VIRIDIS (Green Tree Python) ==========
   {
     species: "Morelia viridis",
-    commonName: "Python vert",
+    commonName: txKey("Python vert"),
     category: "snake",
     genes: [
       { name: "Albino", inheritance: "recessive" },
@@ -418,7 +419,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== PYTHON BIVITTATUS (Burmese Python) ==========
   {
     species: "Python bivittatus",
-    commonName: "Python molure bivittatus",
+    commonName: txKey("Python molure bivittatus"),
     category: "snake",
     genes: [
       { name: "Albino", inheritance: "recessive" },
@@ -435,7 +436,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== HETERODON NASICUS (Western Hognose) ==========
   {
     species: "Heterodon nasicus",
-    commonName: "Serpent à groin",
+    commonName: txKey("Serpent à groin"),
     category: "snake",
     genes: [
       // ----- Récessif -----
@@ -463,7 +464,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== PITUOPHIS (Bullsnakes / Gopher snakes / Pine snakes) ==========
   {
     species: "Pituophis",
-    commonName: "Pituophis",
+    commonName: txKey("Pituophis"),
     category: "snake",
     genes: [
       { name: "Albino", inheritance: "recessive" },
@@ -481,7 +482,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== PYTHON RETICULATUS ==========
   {
     species: "Python reticulatus",
-    commonName: "Python réticulé",
+    commonName: txKey("Python réticulé"),
     category: "snake",
     genes: [
       { name: "Albino (Lavender)", inheritance: "recessive" },
@@ -504,7 +505,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== CROTALUS ATROX (Rattlesnake) ==========
   {
     species: "Crotalus atrox",
-    commonName: "Crotale diamantin",
+    commonName: txKey("Crotale diamantin"),
     category: "snake",
     genes: [
       { name: "Albino", inheritance: "recessive" },
@@ -516,7 +517,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== EPICRATES CENCHRIA (Rainbow Boa) ==========
   {
     species: "Epicrates cenchria",
-    commonName: "Boa arc-en-ciel",
+    commonName: txKey("Boa arc-en-ciel"),
     category: "snake",
     genes: [
       { name: "Anery", inheritance: "recessive" },
@@ -531,7 +532,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== PYTHON BRONGERSMAI (Blood Python) ==========
   {
     species: "Python brongersmai",
-    commonName: "Python sanguin",
+    commonName: txKey("Python sanguin"),
     category: "snake",
     genes: [
       { name: "Albino (T-)", inheritance: "recessive" },
@@ -547,7 +548,7 @@ export const snakeGenetics: SpeciesGenetics[] = [
   // ========== ASPIDITES RAMSAYI (Woma Python) ==========
   {
     species: "Aspidites ramsayi",
-    commonName: "Python woma",
+    commonName: txKey("Python woma"),
     category: "snake",
     genes: [
       { name: "Albino", inheritance: "recessive" },
