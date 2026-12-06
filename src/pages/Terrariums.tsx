@@ -13,7 +13,7 @@ import { useFormerTesterLock } from "@/hooks/useFormerTesterLock";
 import { PremiumFeatureGate } from "@/components/PremiumFeatureGate";
 import TerrariumFormDialog from "@/components/TerrariumFormDialog";
 import TerrariumDetail from "@/components/TerrariumDetail";
-import { readingAlerts } from "@/lib/dailyTasks";
+import { latestTerrariumMeasures, readingAlerts } from "@/lib/dailyTasks";
 import { dailyT } from "@/lib/dailyI18n";
 
 const TerrariumsContent = () => {
@@ -43,15 +43,22 @@ const TerrariumsContent = () => {
       ]);
       if (terrRes.error) throw terrRes.error;
       if (animalsRes.error) throw animalsRes.error;
-      const last = await Promise.all(
+      const readings = await Promise.all(
         terrRes.data.map(async (terr) => {
-          const { data: reading, error } = await supabase.from("terrarium_readings").select("measured_at, temp_hot, temp_cold, humidity, uvb_index")
-            .eq("terrarium_id", terr.id).order("measured_at", { ascending: false }).limit(1).maybeSingle();
+          const { data, error } = await supabase.from("terrarium_readings").select("measured_at, temp_hot, temp_cold, humidity, uvb_index")
+            .eq("terrarium_id", terr.id).order("measured_at", { ascending: false });
           if (error) throw error;
-          return reading;
+          return data || [];
         }),
       );
-      return { terrariums: terrRes.data.map((terr, i) => ({ ...terr, last: last[i] })), animals: animalsRes.data };
+      return {
+        terrariums: terrRes.data.map((terr, i) => ({
+          ...terr,
+          last: readings[i][0] || null,
+          latestMeasures: latestTerrariumMeasures(readings[i]),
+        })),
+        animals: animalsRes.data,
+      };
     },
   });
 
@@ -93,7 +100,7 @@ const TerrariumsContent = () => {
           ) : (
             <div className="space-y-3">
               {data!.terrariums.map((terr) => {
-                const alerts = readingAlerts(terr.last, terr);
+                const alerts = readingAlerts(terr.latestMeasures, terr);
                 const housed = animals.filter((a) => a.terrarium_id === terr.id);
                 return (
                   <Card key={terr.id} className="cursor-pointer hover:shadow-md transition-shadow" onClick={() => select(terr.id)}>

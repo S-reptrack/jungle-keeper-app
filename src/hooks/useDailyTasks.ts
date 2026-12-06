@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
 import { useFormerTesterLock } from "@/hooks/useFormerTesterLock";
-import { daysUntil, daysUntilNextMeal, readingAlerts, type TerrariumAlert } from "@/lib/dailyTasks";
+import { daysUntil, daysUntilNextMeal, latestTerrariumMeasures, readingAlerts, type TerrariumAlert } from "@/lib/dailyTasks";
 
 export interface DailyReptile {
   id: string;
@@ -59,9 +59,9 @@ export const useDailyTasks = () => {
       const lastReadings = await Promise.all(
         terrariums.map(async (t) => {
           const { data, error } = await supabase.from("terrarium_readings").select("temp_hot, temp_cold, humidity")
-            .eq("terrarium_id", t.id).order("measured_at", { ascending: false }).limit(1).maybeSingle();
+            .eq("terrarium_id", t.id).order("measured_at", { ascending: false });
           fail(error);
-          return data;
+          return latestTerrariumMeasures(data || []);
         }),
       );
 

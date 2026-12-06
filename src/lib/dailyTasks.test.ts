@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildBulkFeedingRows, daysUntilNextMeal, parseMeasure, readingAlerts } from "./dailyTasks";
+import { buildBulkFeedingRows, daysUntilNextMeal, latestTerrariumMeasures, parseMeasure, readingAlerts } from "./dailyTasks";
 
 const today = new Date(2026, 11, 4, 15, 30);
 
@@ -48,6 +48,21 @@ describe("terrarium alerts", () => {
     const none = { temp_min: null, temp_max: null, humidity_min: null, humidity_max: null };
     expect(readingAlerts({ temp_hot: 50, temp_cold: 5, humidity: 99 }, none)).toEqual([]);
     expect(readingAlerts(null, targets)).toEqual([]);
+  });
+  it("keeps the last known temperature when a newer reading only contains humidity", () => {
+    const latest = latestTerrariumMeasures([
+      { temp_hot: null, temp_cold: null, humidity: 60 },
+      { temp_hot: 35, temp_cold: 26, humidity: 55 },
+    ]);
+    expect(latest).toEqual({ temp_hot: 35, temp_cold: 26, humidity: 60 });
+    expect(readingAlerts(latest, targets)).toEqual(["tooHot"]);
+  });
+  it("uses each measure's most recent non-empty value", () => {
+    expect(latestTerrariumMeasures([
+      { temp_hot: 29, temp_cold: null, humidity: null },
+      { temp_hot: 35, temp_cold: 25, humidity: 65 },
+    ])).toEqual({ temp_hot: 29, temp_cold: 25, humidity: 65 });
+    expect(latestTerrariumMeasures([])).toBeNull();
   });
 });
 

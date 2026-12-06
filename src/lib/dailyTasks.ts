@@ -82,6 +82,21 @@ export interface TerrariumMeasures {
   humidity: number | null;
 }
 
+/**
+ * Latest known value for each measure, from readings sorted newest first.
+ * A partial reading must not erase an alert for a measure it did not update.
+ */
+export const latestTerrariumMeasures = <T extends TerrariumMeasures>(readings: T[]): TerrariumMeasures | null => {
+  if (readings.length === 0) return null;
+  const latest = <K extends keyof TerrariumMeasures>(key: K): number | null =>
+    readings.find((reading) => reading[key] !== null && reading[key] !== undefined)?.[key] ?? null;
+  return {
+    temp_hot: latest("temp_hot"),
+    temp_cold: latest("temp_cold"),
+    humidity: latest("humidity"),
+  };
+};
+
 /** Which measures of a reading are outside the ranges the owner chose; no range = no alert. */
 export const readingAlerts = (r: TerrariumMeasures | null | undefined, t: TerrariumTargets): TerrariumAlert[] => {
   if (!r) return [];

@@ -6,7 +6,7 @@ import { format } from "date-fns";
 import { ArrowLeft, Search } from "lucide-react";
 import { toast } from "sonner";
 import Navigation from "@/components/Navigation";
-import FoodTypePicker, { allFoodTypes } from "@/components/FoodTypePicker";
+import FoodTypePicker from "@/components/FoodTypePicker";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -17,7 +17,7 @@ import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { useDailyTasks } from "@/hooks/useDailyTasks";
-import { getAllowedFoodTypes, type FoodType } from "@/data/speciesDiets";
+import { getCommonAllowedFoodTypes, type FoodType } from "@/data/speciesDiets";
 import { buildBulkFeedingRows } from "@/lib/dailyTasks";
 import { dailyT, fill } from "@/lib/dailyI18n";
 import { cn } from "@/lib/utils";
@@ -61,13 +61,10 @@ const BulkFeeding = () => {
     return q ? reptiles.filter((r) => `${r.name} ${r.species}`.toLowerCase().includes(q)) : reptiles;
   }, [reptiles, search]);
 
-  // Foods every selected species can eat; all foods when nothing is common or nothing is selected.
+  // Foods every selected species can eat; an empty intersection stays empty.
   const allowedFoods = useMemo<FoodType[]>(() => {
-    const all = allFoodTypes.map((f) => f.value);
     const chosen = reptiles.filter((r) => selected.has(r.id));
-    if (chosen.length === 0) return all;
-    const common = all.filter((food) => chosen.every((r) => getAllowedFoodTypes(r.species).includes(food)));
-    return common.length > 0 ? common : all;
+    return getCommonAllowedFoodTypes(chosen.map((r) => r.species));
   }, [reptiles, selected]);
 
   useEffect(() => {
@@ -106,6 +103,7 @@ const BulkFeeding = () => {
 
   const submit = () => {
     if (selected.size === 0) return toast.error(d.pickAnimal);
+    if (allowedFoods.length === 0) return toast.error(d.noCommonFood);
     if (!rodentType || !rodentStage) return toast.error(d.pickFood);
     const qty = Number(quantity);
     if (!refused && (!Number.isFinite(qty) || qty < 1)) return toast.error(t("addFeeding.quantity"));
@@ -186,6 +184,9 @@ const BulkFeeding = () => {
                       setRodentStage(stage);
                     }}
                   />
+                  {selected.size > 0 && allowedFoods.length === 0 && (
+                    <p role="alert" className="text-sm text-destructive">{d.noCommonFood}</p>
+                  )}
                 </div>
 
                 <label className="flex cursor-pointer items-center gap-3 rounded-md border border-destructive/30 p-3">

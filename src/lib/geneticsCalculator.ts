@@ -3,7 +3,7 @@
  * Supporte : dominant, codominant, récessif, hétérozygote, possible hétérozygote.
  */
 
-import { tx } from "@/lib/uiText";
+import { translateUiText } from "@/lib/uiText";
 import { InheritanceMode, MorphGene } from "@/data/morphGenetics";
 
 /**
@@ -25,9 +25,18 @@ export interface ParentGene {
 export interface OffspringResult {
   genotype: string;
   percentage: number;
+  /** French source text, translated at display time so a language change updates existing results. */
   description: string;
   genes: { geneName: string; status: string; inheritance?: string }[];
 }
+
+export const translateOffspringDescription = (description: string, lang: string): string => {
+  const match = /^(.*) \((visuel|homozygote|dominant)\)$/.exec(description);
+  if (match) {
+    return translateUiText(`{{name}} (${match[2]})`, lang, { name: match[1] });
+  }
+  return translateUiText(description, lang);
+};
 
 /**
  * Calcule les résultats d'un croisement pour un seul gène.
@@ -104,7 +113,7 @@ function calculateRecessive(
     results.push({
       genotype: name,
       percentage: round(pVisual / total * 100),
-      description: tx("{{name}} (visuel)", { name }),
+      description: `${name} (visuel)`,
       genes: [{ geneName: name, status: "visual", inheritance: "recessive" }],
     });
   }
@@ -130,7 +139,7 @@ function calculateRecessive(
     results.push({
       genotype: "Normal",
       percentage: round(pNormal / total * 100),
-      description: tx("Normal (pas de gène)"),
+      description: "Normal (pas de gène)",
       genes: [{ geneName: name, status: "none", inheritance: "recessive" }],
     });
   }
@@ -244,7 +253,7 @@ function calculateCodominant(
     results.push({
       genotype: superName,
       percentage: round(pSuper / total * 100),
-      description: tx("{{name}} (homozygote)", { name: superName }),
+      description: `${superName} (homozygote)`,
       genes: [{ geneName: name, status: "super", inheritance: "codominant" }],
     });
   }
@@ -252,7 +261,7 @@ function calculateCodominant(
     results.push({
       genotype: name,
       percentage: round(pVisual / total * 100),
-      description: tx("{{name}} (visuel)", { name }),
+      description: `${name} (visuel)`,
       genes: [{ geneName: name, status: "visual", inheritance: "codominant" }],
     });
   }
@@ -260,7 +269,7 @@ function calculateCodominant(
     results.push({
       genotype: "Normal",
       percentage: round(pNormal / total * 100),
-      description: tx("Normal (type sauvage)"),
+      description: "Normal (type sauvage)",
       genes: [{ geneName: name, status: "none", inheritance: "codominant" }],
     });
   }
@@ -313,7 +322,7 @@ function calculateDominant(
     results.push({
       genotype: name,
       percentage: round(pVisual / total * 100),
-      description: tx("{{name}} (dominant)", { name }),
+      description: `${name} (dominant)`,
       genes: [{ geneName: name, status: "visual", inheritance: "dominant" }],
     });
   }
@@ -381,7 +390,7 @@ export function calculateMultiGeneCross(
   }
 
   if (perGeneResults.length === 0) {
-    return [{ genotype: "Normal", percentage: 100, description: tx("Normal (aucun gène sélectionné)"), genes: [] }];
+    return [{ genotype: "Normal", percentage: 100, description: "Normal (aucun gène sélectionné)", genes: [] }];
   }
 
   // Combiner les résultats par produit cartésien

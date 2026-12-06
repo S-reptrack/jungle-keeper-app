@@ -57,7 +57,7 @@ const TodayPanel = () => {
   const d = dailyT(i18n.language);
   const { reptiles, meals, health, hatchings, terrariumAlerts, isLoading, isError } = useDailyTasks();
 
-  if (isLoading || (!isError && reptiles.length === 0)) return null;
+  if (isLoading || (!isError && reptiles.length === 0 && terrariumAlerts.length === 0)) return null;
 
   const dueBadge = (days: number) =>
     days < 0 ? (

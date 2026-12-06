@@ -200,3 +200,10 @@ export function getAllowedFoodTypes(species: string): FoodType[] {
   // Fallback: tous les types si espèce non reconnue
   return ["rat", "mouse", "rabbit", "insect", "vegetable", "fruit", "pellet", "fish", "crustacean", "wholePrey"];
 }
+
+/** Foods shared by every selected species; an empty intersection must stay empty. */
+export function getCommonAllowedFoodTypes(species: string[]): FoodType[] {
+  const allFoods: FoodType[] = ["rat", "mouse", "rabbit", "insect", "vegetable", "fruit", "pellet", "fish", "crustacean", "wholePrey"];
+  if (species.length === 0) return allFoods;
+  return allFoods.filter((food) => species.every((name) => getAllowedFoodTypes(name).includes(food)));
+}

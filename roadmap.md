@@ -80,3 +80,13 @@
 - [x] Renforcer la limitation horizontale à la racine de l’application et conserver `overflow-x: hidden` plutôt que `clip`.
 - [x] Vérifier les quatre onglets connectés à cinq largeurs de 320 à 1440 px : aucun débordement ni déplacement horizontal, aucune erreur d’exécution ; 48 tests réussis.
 - [ ] Confirmer sur iPhone avec une archive contenant les derniers fichiers — nécessite une nouvelle archive et un essai TestFlight.
+
+## 17. Contrôle avant le build 36
+- [x] Exécuter tous les contrôles automatiques et corriger les défauts confirmés : 62 tests réussis.
+- [x] Vérifier les parcours principaux connectés, les neuf langues et l’absence de déplacement horizontal : ajout de deux animaux, repas groupé relu sur la fiche, alertes de terrarium et confidentialité contrôlés à 320/390 px.
+- [x] Contrôler les signalements de sécurité et de Project monitoring : aucun constat en attente.
+- [x] Remplacer le nom personnel par « S-reptrack » dans la page Confidentialité des 9 langues, à la demande de l’utilisateur.
+- [x] Corriger les alertes de terrarium masquées sans reptile actif ou par un relevé partiel ; vérifié avec deux relevés réels et sans animal actif.
+- [x] Empêcher les aliments incompatibles dans les repas groupés et traduire les résultats génétiques après changement de langue.
+- [x] Traduire les types et tailles de proies dans la fiche santé PDF ; les 9 dictionnaires sont couverts par les tests.
+- [ ] Confirmer sur iPhone/iPad avec le build 36 — nécessite l’archive native et un essai TestFlight.

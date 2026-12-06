@@ -16,6 +16,7 @@ import zh from "@/i18n/locales/zh.json";
 
 const OTHER = ["en", "es", "de", "pt", "nl", "pl", "ja", "zh"] as const;
 const LOCALES: Record<string, unknown> = { en, es, de, pt, nl, pl, ja, zh };
+const ALL_LOCALES: Record<string, unknown> = { fr, ...LOCALES };
 
 const flatten = (obj: unknown, prefix = "", out: Record<string, string> = {}) => {
   for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
@@ -82,5 +83,13 @@ describe("interface translations", () => {
     expect(translateUiText("{{count}} ans", "en", { count: 7 })).toBe("7 years");
     expect(translateUiText("Actifs", "fr")).toBe("Actifs");
     expect(translateUiText("Actifs", "xx")).toBe("Actifs");
+  });
+
+  it("shows S-reptrack instead of a personal name in every public privacy policy", () => {
+    for (const [lang, locale] of Object.entries(ALL_LOCALES)) {
+      const content = flatten(locale)["privacy.dataController.content"];
+      expect(content, lang).toContain("S-reptrack");
+      expect(content, lang).not.toContain("F.M. BERTIN");
+    }
   });
 });

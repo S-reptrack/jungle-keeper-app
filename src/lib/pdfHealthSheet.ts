@@ -1,4 +1,6 @@
+import i18n from "@/i18n/config";
 import { tx, uiLocale } from "@/lib/uiText";
+import { foodStageLabel, foodTypeLabel } from "./foodLabels";
 import { escapeHtml } from "./escapeHtml";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -181,8 +183,8 @@ export function generateHealthPDF(data: ReptilePDFData, printWindow?: Window | n
         ${feedings.slice(0, 20).map(f => `
           <tr>
             <td>${formatDate(f.feeding_date)}</td>
-            <td>${escapeHtml(f.rodent_type)}</td>
-            <td>${escapeHtml(f.rodent_stage)}</td>
+            <td>${escapeHtml(foodTypeLabel(f.rodent_type, i18n.t))}</td>
+            <td>${escapeHtml(foodStageLabel(f.rodent_type, f.rodent_stage, i18n.t))}</td>
             <td>${f.quantity}</td>
             <td>${escapeHtml(f.notes || "—")}</td>
           </tr>

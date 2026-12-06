@@ -12,7 +12,7 @@ import { ArrowLeft, Dna, Plus, X, Baby, FlaskConical, Info, Search, AlertTriangl
 import { RotateCcw } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { speciesGenetics, MorphGene, findSpeciesGenetics } from "@/data/morphGenetics";
-import { AlleleStatus, ParentGene, calculateMultiGeneCross, OffspringResult } from "@/lib/geneticsCalculator";
+import { AlleleStatus, ParentGene, calculateMultiGeneCross, OffspringResult, translateOffspringDescription } from "@/lib/geneticsCalculator";
 import { getAllSpecies } from "@/data/citesSpecies";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -87,7 +87,7 @@ const ReptilePickerItem = ({ reptile, onPick }: { reptile: any; onPick: (r: any)
 };
 
 const MorphCalculator = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const { user } = useAuth();
   
@@ -455,7 +455,7 @@ const MorphCalculator = () => {
                       <div key={i} className={`flex items-center justify-between p-3 rounded-lg border ${getResultColor(result)}`}>
                         <div className="flex-1 min-w-0">
                           <p className="font-semibold text-sm truncate">{result.genotype}</p>
-                          <p className="text-xs opacity-75">{result.description}</p>
+                          <p className="text-xs opacity-75">{translateOffspringDescription(result.description, i18n.language)}</p>
                         </div>
                         <div className="flex items-center gap-2 flex-shrink-0 ml-3">
                           <div className="text-right">

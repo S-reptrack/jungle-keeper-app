@@ -262,7 +262,7 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
                 className="flex-1 gap-2"
                 onClick={() => {
                   setShowLimitDialog(false);
-                  navigate("/settings");
+                  navigate("/upgrade");
                 }}
               >
                 <Crown className="w-4 h-4" />
