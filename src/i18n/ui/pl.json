@@ -602,5 +602,6 @@
   "Testeurs actuels": "Obecni testerzy",
   "pour qu'elles ne soient visibles que par les beta testers.": "aby były widoczne tylko dla beta testerów.",
   "{{count}} reptile avec des observations de reproduction": "{{count}} gad z obserwacjami rozrodu",
-  "{{count}} reptiles avec des observations de reproduction": "{{count}} gadów z obserwacjami rozrodu"
+  "{{count}} reptiles avec des observations de reproduction": "{{count}} gadów z obserwacjami rozrodu",
+  "Authentification impossible. Réessayez, ou déconnectez-vous pour retirer le verrou.": "Uwierzytelnianie nie powiodło się. Spróbuj ponownie lub wyloguj się, aby usunąć blokadę."
 }

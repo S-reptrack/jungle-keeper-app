@@ -14,7 +14,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
 import { useNavigate, Link } from "react-router-dom";
 import { toast } from "sonner";
-import { languages } from "@/i18n/config";
+import { languages, setUserLanguage } from "@/i18n/config";
 import { isNativeIOS } from "@/lib/platformUtils";
 import { useState, useEffect } from "react";
 import ExportDataDialog from "@/components/ExportDataDialog";
@@ -84,7 +84,7 @@ const Settings = () => {
   };
 
   const handleLanguageChange = (languageCode: string) => {
-    i18n.changeLanguage(languageCode);
+    setUserLanguage(languageCode);
     toast.success(t("settings.languageChanged"));
   };
 

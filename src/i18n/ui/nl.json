@@ -602,5 +602,6 @@
   "Testeurs actuels": "Huidige testers",
   "pour qu'elles ne soient visibles que par les beta testers.": "zodat ze alleen zichtbaar zijn voor bètatesters.",
   "{{count}} reptile avec des observations de reproduction": "{{count}} reptiel met voortplantingsobservaties",
-  "{{count}} reptiles avec des observations de reproduction": "{{count}} reptielen met voortplantingsobservaties"
+  "{{count}} reptiles avec des observations de reproduction": "{{count}} reptielen met voortplantingsobservaties",
+  "Authentification impossible. Réessayez, ou déconnectez-vous pour retirer le verrou.": "Verificatie mislukt. Probeer het opnieuw of meld u af om de vergrendeling te verwijderen."
 }

@@ -11,8 +11,10 @@ const getSecureStorage = async () => {
   return SecureStorage;
 };
 
-export const isBiometricLockEnabled = async (): Promise<boolean> => {
-  if (!isNativeIOS()) return false;
+// Lu une seule fois par session : évite de relire le trousseau à chaque retour dans l'app.
+let cachedEnabled: boolean | null = null;
+
+const readEnabled = async (): Promise<boolean> => {
   const legacyValue = localStorage.getItem(STORAGE_KEY) === "true";
   try {
     const storage = await getSecureStorage();
@@ -25,9 +27,20 @@ export const isBiometricLockEnabled = async (): Promise<boolean> => {
     return legacyValue;
   } catch (error) {
     console.warn("[BiometricLock] Secure storage unavailable", error);
-    // En cas d'erreur de lecture, on conserve le verrou plutôt que d'exposer les données.
-    return true;
+    // Trousseau illisible : on ne verrouille que si l'utilisateur l'avait demandé,
+    // sinon tout le monde resterait bloqué devant un verrou jamais activé.
+    return legacyValue;
   }
+};
+
+export const isBiometricLockEnabled = async (): Promise<boolean> => {
+  if (!isNativeIOS()) return false;
+  if (cachedEnabled !== null) return cachedEnabled;
+  const timeout = new Promise<boolean>((resolve) =>
+    setTimeout(() => resolve(localStorage.getItem(STORAGE_KEY) === "true"), 4000)
+  );
+  cachedEnabled = await Promise.race([readEnabled(), timeout]);
+  return cachedEnabled;
 };
 
 export const setBiometricLockEnabled = async (enabled: boolean): Promise<void> => {
@@ -39,6 +52,19 @@ export const setBiometricLockEnabled = async (enabled: boolean): Promise<void> =
     await storage.remove(STORAGE_KEY, false);
   }
   localStorage.removeItem(STORAGE_KEY);
+  cachedEnabled = enabled;
+};
+
+/** Retire le verrou après une déconnexion : le mot de passe du compte protège alors les données. */
+export const clearBiometricLock = async (): Promise<void> => {
+  cachedEnabled = false;
+  localStorage.removeItem(STORAGE_KEY);
+  try {
+    const storage = await getSecureStorage();
+    await storage.remove(STORAGE_KEY, false);
+  } catch (error) {
+    console.warn("[BiometricLock] Could not clear lock", error);
+  }
 };
 
 /** Vérifie si Face ID / Touch ID est disponible sur l'appareil. */
@@ -54,11 +80,13 @@ export const checkBiometricAvailable = async (): Promise<boolean> => {
   }
 };
 
-/** Lance l'authentification biométrique. Renvoie true si succès. */
-export const authenticateBiometric = async (
+export type BiometricResult = { ok: boolean; code?: string };
+
+/** Lance Face ID / Touch ID, avec le code de l'appareil en secours. */
+export const authenticateBiometricResult = async (
   reason = tx("Déverrouillez S-reptrack")
-): Promise<boolean> => {
-  if (!isNativeIOS()) return true;
+): Promise<BiometricResult> => {
+  if (!isNativeIOS()) return { ok: true };
   try {
     const { BiometricAuth } = await import("@aparajita/capacitor-biometric-auth");
     await BiometricAuth.authenticate({
@@ -67,9 +95,14 @@ export const authenticateBiometric = async (
       allowDeviceCredential: true,
       iosFallbackTitle: tx("Utiliser le code"),
     });
-    return true;
-  } catch (e: any) {
-    console.warn("[BiometricLock] authenticate failed", e?.message || e);
-    return false;
+    return { ok: true };
+  } catch (e) {
+    const err = e as { code?: string; message?: string };
+    console.warn("[BiometricLock] authenticate failed", err?.code || err?.message || e);
+    return { ok: false, code: err?.code };
   }
 };
+
+/** Renvoie true si l'authentification réussit. */
+export const authenticateBiometric = async (reason?: string): Promise<boolean> =>
+  (await authenticateBiometricResult(reason)).ok;

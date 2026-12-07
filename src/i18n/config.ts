@@ -22,10 +22,16 @@ export const languages = [
   { code: 'zh', name: '简体中文', flag: '🇨🇳' },
 ];
 
-import { detectLanguageFromIP } from './detectLanguage';
+import { pickInitialLanguage, LANGUAGE_KEY, LANGUAGE_CHOSEN_KEY } from './initialLanguage';
 
-// Get saved language from localStorage
-const savedLanguage = localStorage.getItem('language');
+// Langue de départ : choix de l'utilisateur, sinon langue de l'appareil, sinon français.
+const deviceLanguages =
+  typeof navigator === 'undefined' ? [] : navigator.languages?.length ? navigator.languages : [navigator.language];
+const initialLanguage = pickInitialLanguage(
+  localStorage.getItem(LANGUAGE_KEY),
+  localStorage.getItem(LANGUAGE_CHOSEN_KEY) === '1',
+  deviceLanguages,
+);
 
 i18n
   .use(initReactI18next)
@@ -41,25 +47,21 @@ i18n
       ja: { translation: ja },
       zh: { translation: zh },
     },
-    lng: savedLanguage || 'fr',
+    lng: initialLanguage,
     fallbackLng: 'fr',
     interpolation: {
       escapeValue: false,
     },
   });
 
-// Save language to localStorage whenever it changes
 i18n.on('languageChanged', (lng) => {
-  localStorage.setItem('language', lng);
+  localStorage.setItem(LANGUAGE_KEY, lng);
 });
 
-// Auto-detect language from IP on first visit only
-if (!savedLanguage) {
-  detectLanguageFromIP().then((lang) => {
-    if (lang && lang !== i18n.language) {
-      i18n.changeLanguage(lang);
-    }
-  });
-}
+/** Change la langue à la demande de l'utilisateur et retient ce choix. */
+export const setUserLanguage = (code: string) => {
+  localStorage.setItem(LANGUAGE_CHOSEN_KEY, '1');
+  return i18n.changeLanguage(code);
+};
 
 export default i18n;

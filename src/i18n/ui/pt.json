@@ -602,5 +602,6 @@
   "Testeurs actuels": "Testadores atuais",
   "pour qu'elles ne soient visibles que par les beta testers.": "para que sejam visíveis apenas para os testadores beta.",
   "{{count}} reptile avec des observations de reproduction": "{{count}} réptil com observações de reprodução",
-  "{{count}} reptiles avec des observations de reproduction": "{{count}} répteis com observações de reprodução"
+  "{{count}} reptiles avec des observations de reproduction": "{{count}} répteis com observações de reprodução",
+  "Authentification impossible. Réessayez, ou déconnectez-vous pour retirer le verrou.": "Não foi possível autenticar. Tente novamente ou termine a sessão para remover o bloqueio."
 }

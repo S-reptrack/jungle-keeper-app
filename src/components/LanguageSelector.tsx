@@ -8,7 +8,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { languages } from "@/i18n/config";
+import { languages, setUserLanguage } from "@/i18n/config";
 
 const LanguageSelector = () => {
   const { i18n } = useTranslation();
@@ -29,7 +29,7 @@ const LanguageSelector = () => {
         {languages.map((lang) => (
           <DropdownMenuItem
             key={lang.code}
-            onClick={() => i18n.changeLanguage(lang.code)}
+            onClick={() => setUserLanguage(lang.code)}
             className={`cursor-pointer ${
               i18n.language === lang.code ? "bg-accent" : ""
             }`}

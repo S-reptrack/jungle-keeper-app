@@ -602,5 +602,6 @@
   "Testeurs actuels": "現在のテスター",
   "pour qu'elles ne soient visibles que par les beta testers.": "ベータテスターにのみ表示されます。",
   "{{count}} reptile avec des observations de reproduction": "繁殖の観察記録がある爬虫類{{count}}匹",
-  "{{count}} reptiles avec des observations de reproduction": "繁殖の観察記録がある爬虫類{{count}}匹"
+  "{{count}} reptiles avec des observations de reproduction": "繁殖の観察記録がある爬虫類{{count}}匹",
+  "Authentification impossible. Réessayez, ou déconnectez-vous pour retirer le verrou.": "認証できませんでした。もう一度お試しいただくか、ログアウトしてロックを解除してください。"
 }
