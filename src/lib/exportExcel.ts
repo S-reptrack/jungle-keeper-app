@@ -13,6 +13,7 @@ const SHEETS: { table: string; title: string; cols: Col[]; noReptile?: boolean }
   { table: "reproduction_observations", title: txKey("Reproduction"), cols: [["observation_date", txKey("Date")], ["partner_id", txKey("Partenaire")], ["action", txKey("Action")], ["expected_hatch_date", txKey("Éclosion prévue")], ["fertilized_eggs", txKey("Œufs fécondés")], ["unfertilized_eggs", txKey("Œufs non fécondés")], ["hatched_eggs", txKey("Éclos")], ["notes", txKey("Notes")]] },
   { table: "terrariums", title: txKey("Terrariums"), noReptile: true, cols: [["name", txKey("Nom")], ["temp_min", txKey("Température min (°C)")], ["temp_max", txKey("Température max (°C)")], ["humidity_min", txKey("Humidité min (%)")], ["humidity_max", txKey("Humidité max (%)")], ["notes", txKey("Notes")]] },
   { table: "terrarium_readings", title: txKey("Relevés terrariums"), noReptile: true, cols: [["terrarium_id", txKey("Terrarium")], ["measured_at", txKey("Date")], ["temp_hot", txKey("Point chaud (°C)")], ["temp_cold", txKey("Point froid (°C)")], ["humidity", txKey("Humidité (%)")], ["uvb_index", txKey("Indice UVB")], ["notes", txKey("Notes")]] },
+  { table: "subscription_entitlements", title: txKey("Statut"), noReptile: true, cols: [["subscribed", txKey("Actif")], ["product_id", "ID"], ["price_id", "ID"], ["subscription_end", txKey("Date")], ["checked_at", txKey("Date")]] },
 ];
 
 const PAGE = 1000;

@@ -721,6 +721,42 @@ export type Database = {
           },
         ]
       }
+      subscription_entitlements: {
+        Row: {
+          checked_at: string
+          price_id: string | null
+          product_id: string | null
+          subscribed: boolean
+          subscription_end: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string
+          price_id?: string | null
+          product_id?: string | null
+          subscribed?: boolean
+          subscription_end?: string | null
+          user_id: string
+        }
+        Update: {
+          checked_at?: string
+          price_id?: string | null
+          product_id?: string | null
+          subscribed?: boolean
+          subscription_end?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_entitlements_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       terrarium_readings: {
         Row: {
           created_at: string
@@ -969,9 +1005,25 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_access_record: {
+        Args: {
+          allow_previous_owner: boolean
+          record_owner_id: string
+          target_reptile_id: string
+        }
+        Returns: boolean
+      }
+      can_access_reptile: {
+        Args: { target_reptile_id: string }
+        Returns: boolean
+      }
       can_see_transfer_sender: {
         Args: { sender_user_id: string }
         Returns: boolean
+      }
+      cancel_animal_transfer: {
+        Args: { transfer_id: string }
+        Returns: undefined
       }
       check_email_exists: { Args: { check_email: string }; Returns: boolean }
       generate_referral_code: {
@@ -1000,6 +1052,7 @@ export type Database = {
           weights_count: number
         }[]
       }
+      has_premium_access: { Args: { check_user_id: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1009,6 +1062,11 @@ export type Database = {
       }
       is_admin: { Args: { check_user_id: string }; Returns: boolean }
       is_beta_tester: { Args: { check_user_id: string }; Returns: boolean }
+      is_expired_tester: { Args: { check_user_id: string }; Returns: boolean }
+      is_former_tester_locked: {
+        Args: { check_user_id: string }
+        Returns: boolean
+      }
       is_tester: { Args: { check_user_id: string }; Returns: boolean }
       is_transfer_recipient: {
         Args: { transfer_to_email: string; transfer_to_user_id: string }
@@ -1017,6 +1075,10 @@ export type Database = {
       mask_email: { Args: { email: string }; Returns: string }
       remove_tester_role_on_subscribe: {
         Args: { user_email: string }
+        Returns: undefined
+      }
+      respond_to_animal_transfer: {
+        Args: { response: string; transfer_id: string }
         Returns: undefined
       }
       validate_referral_code: { Args: { p_code: string }; Returns: Json }

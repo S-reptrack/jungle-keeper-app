@@ -195,18 +195,8 @@ const SoldTab = ({ reptileId, reptileName }: SoldTabProps) => {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error("Not authenticated");
 
-      // Get buyer's user_id - use the secure function result
-      // If buyer exists (verified by check_email_exists), we can proceed
-      // The to_user_id will be resolved by the recipient when they accept
-      const { data: buyerProfile } = await supabase
-        .from("profiles")
-        .select("user_id")
-        .eq("email", buyerEmail.trim())
-        .maybeSingle();
-
-      // Even if we can't read the profile due to RLS, we know the user exists
-      // because check_email_exists returned true
-      const recipientUserId = buyerProfile?.user_id || null;
+      // L'identifiant de l'acheteur sera résolu lors de l'acceptation avec
+      // l'adresse vérifiée de sa session, pas avec celle modifiable du profil.
 
       // Create transfer request
       const { error } = await supabase
@@ -215,7 +205,7 @@ const SoldTab = ({ reptileId, reptileName }: SoldTabProps) => {
           reptile_id: reptileId,
           from_user_id: user.id,
           to_user_email: buyerEmail.trim(),
-          to_user_id: recipientUserId,
+          to_user_id: null,
           message: transferMessage.trim() || t("soldTab.defaultTransferMessage", { name: reptileName }),
         });
 

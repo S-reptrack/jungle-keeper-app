@@ -14,15 +14,10 @@ interface Props {
   children: ReactNode;
 }
 
-/**
- * Affiche un écran de verrouillage Face ID au lancement et à chaque retour
- * depuis l'arrière-plan, si l'utilisateur a activé l'option dans Réglages.
- * Sur Web/Android : ne fait rien (passe-plat).
- */
+/** Verrouille les données au lancement et dès que l'app passe en arrière-plan. */
 const BiometricLockGate = ({ children }: Props) => {
-  const [locked, setLocked] = useState<boolean>(() => {
-    return isNativeIOS() && isBiometricLockEnabled();
-  });
+  // Sur iOS, les données restent masquées pendant la lecture du trousseau sécurisé.
+  const [locked, setLocked] = useState<boolean>(() => isNativeIOS());
   const [authenticating, setAuthenticating] = useState(false);
   const promptingRef = useRef(false);
 
@@ -32,11 +27,7 @@ const BiometricLockGate = ({ children }: Props) => {
     setAuthenticating(true);
     try {
       const available = await checkBiometricAvailable();
-      if (!available) {
-        // Si la biométrie n'est plus dispo, on ne bloque pas l'utilisateur.
-        setLocked(false);
-        return;
-      }
+      if (!available) return;
       const ok = await authenticateBiometric(tx("Déverrouillez S-reptrack"));
       if (ok) setLocked(false);
     } finally {
@@ -45,27 +36,42 @@ const BiometricLockGate = ({ children }: Props) => {
     }
   };
 
-  // Lancement initial
   useEffect(() => {
-    if (locked) {
+    if (!isNativeIOS()) return;
+    let mounted = true;
+    const initialize = async () => {
+      const enabled = await isBiometricLockEnabled();
+      if (!mounted) return;
+      if (!enabled) {
+        setLocked(false);
+        return;
+      }
+      setLocked(true);
       tryUnlock();
-    }
+    };
+    initialize();
+    return () => {
+      mounted = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Re-verrouille au retour depuis l'arrière-plan
   useEffect(() => {
     if (!isNativeIOS()) return;
-    const sub = CapApp.addListener("appStateChange", ({ isActive }) => {
-      if (!isActive) return; // app passe en arrière-plan
-      if (isBiometricLockEnabled()) {
-        setLocked(true);
-        tryUnlock();
+    const sub = CapApp.addListener("appStateChange", async ({ isActive }) => {
+      const enabled = await isBiometricLockEnabled();
+      if (!enabled) {
+        if (isActive) setLocked(false);
+        return;
       }
+      // Masque aussi les données dans l'aperçu iOS des applications récentes.
+      setLocked(true);
+      if (isActive) tryUnlock();
     });
     return () => {
       sub.then((s) => s.remove());
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!locked) return <>{children}</>;
@@ -82,12 +88,7 @@ const BiometricLockGate = ({ children }: Props) => {
             {tx("Authentifiez-vous avec Face ID ou Touch ID pour accéder à vos reptiles.")}
           </p>
         </div>
-        <Button
-          onClick={tryUnlock}
-          disabled={authenticating}
-          size="lg"
-          className="w-full"
-        >
+        <Button onClick={tryUnlock} disabled={authenticating} size="lg" className="w-full">
           <Fingerprint className="w-5 h-5 mr-2" />
           {authenticating ? tx("Authentification...") : tx("Déverrouiller")}
         </Button>

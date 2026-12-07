@@ -43,6 +43,27 @@
       "when": 1796347489201,
       "tag": "0005_create_terrariums",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796652648523,
+      "tag": "0006_secure_transfers_and_premium_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796652799997,
+      "tag": "0007_verify_pending_transfer_recipients",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796653266656,
+      "tag": "0008_verify_transfer_recipient_visibility",
+      "breakpoints": true
     }
   ]
 }

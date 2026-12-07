@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { dateFnsLocale } from "@/lib/dateLocale";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import Navigation from "@/components/Navigation";
@@ -105,13 +106,10 @@ export default function Transfers() {
 
   const handleAccept = async (transferId: string) => {
     try {
-      const { error } = await supabase
-        .from("animal_transfers")
-        .update({ 
-          status: "accepted",
-          to_user_id: user!.id
-        })
-        .eq("id", transferId);
+      const { error } = await supabase.rpc("respond_to_animal_transfer", {
+        transfer_id: transferId,
+        response: "accepted",
+      });
 
       if (error) throw error;
 
@@ -125,10 +123,10 @@ export default function Transfers() {
 
   const handleReject = async (transferId: string) => {
     try {
-      const { error } = await supabase
-        .from("animal_transfers")
-        .update({ status: "rejected" })
-        .eq("id", transferId);
+      const { error } = await supabase.rpc("respond_to_animal_transfer", {
+        transfer_id: transferId,
+        response: "rejected",
+      });
 
       if (error) throw error;
 
@@ -142,10 +140,9 @@ export default function Transfers() {
 
   const handleCancel = async (transferId: string) => {
     try {
-      const { error } = await supabase
-        .from("animal_transfers")
-        .update({ status: "cancelled" })
-        .eq("id", transferId);
+      const { error } = await supabase.rpc("cancel_animal_transfer", {
+        transfer_id: transferId,
+      });
 
       if (error) throw error;
 
@@ -220,7 +217,7 @@ export default function Transfers() {
                       <p className="text-sm text-muted-foreground mb-4">{transfer.message}</p>
                     )}
                     <p className="text-xs text-muted-foreground mb-4">
-                      {format(new Date(transfer.created_at), "PPp")}
+                      {format(new Date(transfer.created_at), "PPp", { locale: dateFnsLocale() })}
                     </p>
                     {transfer.status === "pending" && (
                       <div className="flex gap-2">
@@ -264,7 +261,7 @@ export default function Transfers() {
                       <p className="text-sm text-muted-foreground mb-4">{transfer.message}</p>
                     )}
                     <p className="text-xs text-muted-foreground mb-4">
-                      {format(new Date(transfer.created_at), "PPp")}
+                      {format(new Date(transfer.created_at), "PPp", { locale: dateFnsLocale() })}
                     </p>
                     {transfer.status === "pending" && (
                       <Button onClick={() => handleCancel(transfer.id)} variant="outline" size="sm">

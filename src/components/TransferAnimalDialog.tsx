@@ -47,20 +47,12 @@ export const TransferAnimalDialog = ({
       const user = session.user;
 
       // Check if recipient exists using the secure function
-      const { data: recipientExists } = await supabase.rpc('check_email_exists', {
+      await supabase.rpc('check_email_exists', {
         check_email: toEmail.trim()
       });
 
-      // Get recipient user_id if they exist
-      let recipientUserId = null;
-      if (recipientExists) {
-        const { data: recipientProfile } = await supabase
-          .from("profiles")
-          .select("user_id")
-          .eq("email", toEmail.trim())
-          .maybeSingle();
-        recipientUserId = recipientProfile?.user_id || null;
-      }
+      // Le destinataire sera identifié par l'adresse vérifiée de sa session
+      // au moment de l'acceptation, jamais par l'adresse modifiable du profil.
 
       // Create transfer request
       const { error } = await supabase
@@ -69,7 +61,7 @@ export const TransferAnimalDialog = ({
           reptile_id: reptileId,
           from_user_id: user.id,
           to_user_email: toEmail.trim(),
-          to_user_id: recipientUserId,
+          to_user_id: null,
           message: message.trim() || null,
         });
 

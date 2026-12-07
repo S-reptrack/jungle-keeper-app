@@ -102,11 +102,21 @@ serve(async (req) => {
     });
 
     const isSubscribed = !!activeSubscription;
-    logStep("Subscription check", {
-      isSubscribed,
-      activeProductId: activeSubscription?.product_id,
-      expiresDate: activeSubscription?.expires_date,
-    });
+    const expiresAt = activeSubscription?.expires_date_ms
+      ? new Date(Number(activeSubscription.expires_date_ms)).toISOString()
+      : null;
+    const { error: entitlementError } = await supabaseClient
+      .from("subscription_entitlements")
+      .upsert({
+        user_id: user.id,
+        subscribed: isSubscribed,
+        product_id: activeSubscription?.product_id || null,
+        price_id: null,
+        subscription_end: expiresAt,
+        checked_at: new Date().toISOString(),
+      }, { onConflict: "user_id" });
+    if (entitlementError) throw new Error("Could not save subscription status");
+    logStep("Subscription status saved");
 
     return new Response(JSON.stringify({
       valid: true,

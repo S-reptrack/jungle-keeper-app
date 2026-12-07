@@ -90,3 +90,11 @@
 - [x] Empêcher les aliments incompatibles dans les repas groupés et traduire les résultats génétiques après changement de langue.
 - [x] Traduire les types et tailles de proies dans la fiche santé PDF ; les 9 dictionnaires sont couverts par les tests.
 - [ ] Confirmer sur iPhone/iPad avec le build 36 — nécessite l’archive native et un essai TestFlight.
+
+## 18. Sécurité bloquante avant le build 36
+- [x] Empêcher le détournement ou le forçage des transferts d’animaux et protéger tous les historiques associés ; modification directe refusée et acceptation normale vérifiées avec deux comptes temporaires.
+- [x] Empêcher la consultation des rôles d’autres comptes et la modification des dates d’activité des testeurs.
+- [x] Appliquer côté serveur la limite gratuite et les fonctions Premium (vente, transferts, généalogie, terrariums).
+- [x] Restreindre les tarifs de paiement et utiliser l’adresse officielle pour les invitations de testeurs.
+- [x] Conserver le verrouillage biométrique dans le trousseau sécurisé et exiger une authentification pour le désactiver ; essai iPhone toujours nécessaire.
+- [ ] Terminer le contrôle de sécurité approfondi avant d’autoriser le build 36 — analyse relancée, résultat en attente ; contrôle rapide sans problème et 62 tests réussis.

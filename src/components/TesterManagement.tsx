@@ -284,13 +284,9 @@ const TesterManagement = () => {
 
       if (insertError) throw insertError;
 
-      // Envoyer l'email d'invitation - toujours utiliser l'URL publiée
-      const appUrl = "https://jungle-keeper-app.lovable.app";
+      // L'adresse officielle est fixée par la fonction sécurisée.
       const response = await supabase.functions.invoke("invite-tester", {
-        body: {
-          email: emailLower,
-          appUrl,
-        },
+        body: { email: emailLower },
       });
 
       if (response.error) {

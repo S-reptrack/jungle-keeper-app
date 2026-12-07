@@ -47,24 +47,28 @@ const Settings = () => {
   // Vérifie la disponibilité de Face ID / Touch ID au montage
   useEffect(() => {
     if (!isNativeIOS()) return;
-    import("@/lib/biometricLock").then(({ checkBiometricAvailable }) => {
+    import("@/lib/biometricLock").then(({ checkBiometricAvailable, isBiometricLockEnabled }) => {
       checkBiometricAvailable().then(setBiometricAvailable);
+      isBiometricLockEnabled().then(setBiometricLockState);
     });
   }, []);
 
   const handleToggleBiometric = async (enabled: boolean) => {
     const { authenticateBiometric, setBiometricLockEnabled } = await import("@/lib/biometricLock");
-    if (enabled) {
-      // Demande une auth pour confirmer que ça marche avant d'activer
-      const ok = await authenticateBiometric(tx("Activer le verrou Face ID"));
-      if (!ok) {
-        toast.error(tx("Authentification échouée. Verrou non activé."));
-        return;
-      }
+    const ok = await authenticateBiometric(
+      enabled ? tx("Activer le verrou Face ID") : tx("Déverrouillez S-reptrack")
+    );
+    if (!ok) {
+      toast.error(tx("Authentification échouée. Verrou non activé."));
+      return;
     }
-    setBiometricLockEnabled(enabled);
-    setBiometricLockState(enabled);
-    toast.success(enabled ? tx("Verrou Face ID activé") : tx("Verrou Face ID désactivé"));
+    try {
+      await setBiometricLockEnabled(enabled);
+      setBiometricLockState(enabled);
+      toast.success(enabled ? tx("Verrou Face ID activé") : tx("Verrou Face ID désactivé"));
+    } catch {
+      toast.error(tx("Authentification échouée. Verrou non activé."));
+    }
   };
 
   const handleSignOut = async () => {

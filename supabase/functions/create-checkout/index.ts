@@ -26,8 +26,18 @@ serve(async (req) => {
     logStep("Function started");
 
     const { priceId } = await req.json();
-    if (!priceId) throw new Error("Price ID is required");
-    logStep("Price ID received");
+    const allowedPriceIds = [
+      Deno.env.get("STRIPE_MONTHLY_PRICE_ID"),
+      Deno.env.get("STRIPE_YEARLY_PRICE_ID"),
+    ].filter((id): id is string => Boolean(id));
+    if (allowedPriceIds.length !== 2) throw new Error("Stripe prices are not configured");
+    if (typeof priceId !== "string" || !allowedPriceIds.includes(priceId)) {
+      return new Response(JSON.stringify({ error: "This subscription price is not allowed" }), {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+        status: 400,
+      });
+    }
+    logStep("Approved price ID received");
 
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) throw new Error("Authorization header required - please log in first");

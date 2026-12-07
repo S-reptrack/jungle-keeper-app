@@ -66,6 +66,7 @@ Deno.serve(async (req) => {
       "terrariums",
       "reptiles",
       "user_roles",
+      "subscription_entitlements",
       "profiles",
     ];
 

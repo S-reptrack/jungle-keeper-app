@@ -12,7 +12,6 @@ const corsHeaders = {
 
 interface InviteTesterRequest {
   email: string;
-  appUrl: string;
 }
 
 const handler = async (req: Request): Promise<Response> => {
@@ -67,7 +66,7 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    const { email, appUrl }: InviteTesterRequest = await req.json();
+    const { email }: InviteTesterRequest = await req.json();
 
     if (!email || typeof email !== "string") {
       return new Response(JSON.stringify({ error: "Email is required" }), {
@@ -85,25 +84,20 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    // Validate appUrl to prevent injection in email template
-    if (appUrl && typeof appUrl === "string") {
-      try {
-        const parsed = new URL(appUrl);
-        if (!["http:", "https:"].includes(parsed.protocol)) {
-          return new Response(JSON.stringify({ error: "Invalid appUrl" }), {
-            status: 400,
-            headers: { "Content-Type": "application/json", ...corsHeaders },
-          });
-        }
-      } catch {
-        return new Response(JSON.stringify({ error: "Invalid appUrl" }), {
-          status: 400,
-          headers: { "Content-Type": "application/json", ...corsHeaders },
-        });
-      }
+    const { data: pendingInvitation } = await adminClient
+      .from("tester_invitations")
+      .select("id")
+      .eq("email", normalizedEmail)
+      .eq("status", "pending")
+      .maybeSingle();
+    if (!pendingInvitation) {
+      return new Response(JSON.stringify({ error: "A pending invitation is required" }), {
+        status: 400,
+        headers: { "Content-Type": "application/json", ...corsHeaders },
+      });
     }
 
-    const signupUrl = `${appUrl}/auth?mode=signup&tester=true`;
+    const signupUrl = "https://s-reptrack.app/auth?mode=signup&tester=true";
 
     const emailResponse = await resend.emails.send({
       from: "S-RepTrack <contact@s-reptrack.app>",
@@ -157,7 +151,7 @@ const handler = async (req: Request): Promise<Response> => {
       `,
     });
 
-    console.log("Invitation email sent successfully:", emailResponse);
+    console.log("Invitation email sent successfully");
 
     return new Response(JSON.stringify({ success: true, ...emailResponse }), {
       status: 200,

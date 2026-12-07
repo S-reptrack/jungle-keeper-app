@@ -7,7 +7,7 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const logStep = (step: string, details?: any) => {
+const logStep = (step: string) => {
   console.log(`[CHECK-SUBSCRIPTION] ${step}`);
 };
 
@@ -27,83 +27,84 @@ serve(async (req) => {
 
     const stripeKey = Deno.env.get("STRIPE_SECRET_KEY");
     if (!stripeKey) throw new Error("STRIPE_SECRET_KEY is not set");
-    logStep("Stripe key verified");
+
+    const allowedPriceIds = new Set([
+      Deno.env.get("STRIPE_MONTHLY_PRICE_ID"),
+      Deno.env.get("STRIPE_YEARLY_PRICE_ID"),
+    ].filter((id): id is string => Boolean(id)));
+    if (allowedPriceIds.size !== 2) throw new Error("Stripe prices are not configured");
 
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) throw new Error("No authorization header provided");
-    logStep("Authorization header found");
-
     const token = authHeader.replace("Bearer ", "");
-    logStep("Authenticating user with token");
-    
     const { data: userData, error: userError } = await supabaseClient.auth.getUser(token);
-    if (userError) throw new Error(`Authentication error: ${userError.message}`);
+    if (userError || !userData.user?.email) throw new Error("User not authenticated");
     const user = userData.user;
-    if (!user?.email) throw new Error("User not authenticated or email not available");
     logStep("User authenticated");
+
+    const saveEntitlement = async (entitlement: {
+      subscribed: boolean;
+      product_id?: string | null;
+      price_id?: string | null;
+      subscription_end?: string | null;
+    }) => {
+      const { error } = await supabaseClient.from("subscription_entitlements").upsert({
+        user_id: user.id,
+        subscribed: entitlement.subscribed,
+        product_id: entitlement.product_id ?? null,
+        price_id: entitlement.price_id ?? null,
+        subscription_end: entitlement.subscription_end ?? null,
+        checked_at: new Date().toISOString(),
+      }, { onConflict: "user_id" });
+      if (error) throw new Error("Could not save subscription status");
+    };
 
     const stripe = new Stripe(stripeKey, { apiVersion: "2025-08-27.basil" });
     const customers = await stripe.customers.list({ email: user.email, limit: 1 });
-    
+
     if (customers.data.length === 0) {
-      logStep("No customer found, returning unsubscribed state");
+      await saveEntitlement({ subscribed: false });
+      logStep("No customer found");
       return new Response(JSON.stringify({ subscribed: false }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 200,
       });
     }
 
-    const customerId = customers.data[0].id;
-    logStep("Found Stripe customer", { customerId });
-
     const subscriptions = await stripe.subscriptions.list({
-      customer: customerId,
+      customer: customers.data[0].id,
       status: "active",
-      limit: 1,
+      limit: 10,
     });
-    const hasActiveSub = subscriptions.data.length > 0;
-    let productId = null;
-    let priceId = null;
-    let subscriptionEnd = null;
+    const subscription = subscriptions.data.find((candidate) =>
+      candidate.items.data.some((item) => allowedPriceIds.has(item.price.id))
+    );
+    const item = subscription?.items.data.find((candidate) => allowedPriceIds.has(candidate.price.id));
+    let subscriptionEnd: string | null = null;
 
-    if (hasActiveSub) {
-      const subscription = subscriptions.data[0];
-      logStep("Active subscription found", { subscriptionId: subscription.id });
-      
-      // Safely handle current_period_end which may be number or undefined
-      if (subscription.current_period_end) {
-        try {
-          const endTimestamp = typeof subscription.current_period_end === 'number' 
-            ? subscription.current_period_end 
-            : parseInt(String(subscription.current_period_end), 10);
-          if (!isNaN(endTimestamp)) {
-            subscriptionEnd = new Date(endTimestamp * 1000).toISOString();
-          }
-        } catch (e) {
-          logStep("Warning: Could not parse subscription end date", { raw: subscription.current_period_end });
-        }
+    if (subscription?.current_period_end) {
+      const endTimestamp = Number(subscription.current_period_end);
+      if (Number.isFinite(endTimestamp)) {
+        subscriptionEnd = new Date(endTimestamp * 1000).toISOString();
       }
-      
-      logStep("Subscription end date", { endDate: subscriptionEnd });
-      productId = subscription.items.data[0]?.price?.product || null;
-      priceId = subscription.items.data[0]?.price?.id || null;
-      logStep("Determined subscription details", { productId, priceId });
-    } else {
-      logStep("No active subscription found");
     }
 
-    return new Response(JSON.stringify({
-      subscribed: hasActiveSub,
-      product_id: productId,
-      price_id: priceId,
-      subscription_end: subscriptionEnd
-    }), {
+    const result = {
+      subscribed: Boolean(subscription),
+      product_id: item?.price.product || null,
+      price_id: item?.price.id || null,
+      subscription_end: subscriptionEnd,
+    };
+    await saveEntitlement(result);
+    logStep(subscription ? "Approved active subscription found" : "No approved active subscription found");
+
+    return new Response(JSON.stringify(result), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    logStep("ERROR in check-subscription", { message: errorMessage });
+    logStep("ERROR");
     return new Response(JSON.stringify({ error: errorMessage }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
