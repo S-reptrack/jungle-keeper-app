@@ -1,4 +1,4 @@
-import { parseDay } from "@/lib/localDate";
+import { parseDay, toDayISO } from "@/lib/localDate";
 import { tx, uiLocale } from "@/lib/uiText";
 import { useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -379,7 +379,7 @@ const ReptileDetail = () => {
                     {isPreviousOwner && (
                       <Badge variant="outline" className="border-yellow-500 text-yellow-700 dark:text-yellow-400">
                         {t("transfer.transferred")}
-                        {reptile.transferred_at && ` - ${formatDate(reptile.transferred_at.split('T')[0])}`}
+                        {reptile.transferred_at && ` - ${formatDate(toDayISO(new Date(reptile.transferred_at)))}`}
                       </Badge>
                     )}
                     {reptile.status === "for_sale" && (
