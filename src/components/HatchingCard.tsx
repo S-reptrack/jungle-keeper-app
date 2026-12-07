@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Egg } from "lucide-react";
@@ -25,7 +26,7 @@ export const HatchingCard = ({
   const { t, i18n } = useTranslation();
   
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString(i18n.language, {
+    return parseDay(dateString).toLocaleDateString(i18n.language, {
       day: "numeric",
       month: "long",
       year: "numeric"

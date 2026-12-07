@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
@@ -164,7 +165,7 @@ const FeedingTab = ({ reptileId, species, readOnly = false }: FeedingTabProps) =
               <TableBody>
                 {paginatedFeedings.map((feeding) => (
                   <TableRow key={feeding.id}>
-                    <TableCell>{format(new Date(feeding.feeding_date), "dd MMM yyyy", { locale: dateLocale })}</TableCell>
+                    <TableCell>{format(parseDay(feeding.feeding_date), "dd MMM yyyy", { locale: dateLocale })}</TableCell>
                     <TableCell className="font-medium">{getTypeLabel(feeding.rodent_type)}</TableCell>
                     <TableCell>{getStageLabel(feeding.rodent_type, feeding.rodent_stage)}</TableCell>
                     <TableCell>{feeding.quantity}</TableCell>
@@ -238,7 +239,7 @@ const FeedingTab = ({ reptileId, species, readOnly = false }: FeedingTabProps) =
                     <TableCell>{getStageLabel(rodent.type, rodent.stage)}</TableCell>
                     <TableCell>{rodent.weight ? `${rodent.weight}g` : "-"}</TableCell>
                     <TableCell>{rodent.quantity}</TableCell>
-                    <TableCell>{format(new Date(rodent.purchase_date), "dd MMM yyyy", { locale: dateLocale })}</TableCell>
+                    <TableCell>{format(parseDay(rodent.purchase_date), "dd MMM yyyy", { locale: dateLocale })}</TableCell>
                     <TableCell className="max-w-[200px] truncate">{rodent.notes || "-"}</TableCell>
                     <TableCell className="text-right">
                       <Button variant="ghost" size="sm" onClick={() => handleDeleteRodent(rodent.id)} className="text-destructive hover:text-destructive">

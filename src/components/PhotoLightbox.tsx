@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { dateFnsLocale } from "@/lib/dateLocale";
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -101,7 +102,7 @@ export const PhotoLightbox = ({ photos, initialIndex, open, onClose, onDelete }:
       <div className="flex items-center justify-between p-4 text-white shrink-0" onClick={e => e.stopPropagation()}>
         <div className="flex items-center gap-2 text-sm text-white/70">
           <Calendar className="w-4 h-4" />
-          {format(new Date(currentPhoto.taken_at), "d MMMM yyyy", { locale: dateFnsLocale() })}
+          {format(parseDay(currentPhoto.taken_at), "d MMMM yyyy", { locale: dateFnsLocale() })}
           <span className="ml-2">{currentIndex + 1} / {photos.length}</span>
         </div>
         <div className="flex items-center gap-2">

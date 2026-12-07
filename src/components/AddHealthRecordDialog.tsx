@@ -1,3 +1,4 @@
+import { todayISO } from "@/lib/localDate";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Plus } from "lucide-react";
@@ -39,7 +40,7 @@ const AddHealthRecordDialog = ({ reptileId, onRecordAdded }: AddHealthRecordDial
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const [condition, setCondition] = useState("");
-  const [diagnosisDate, setDiagnosisDate] = useState(new Date().toISOString().split('T')[0]);
+  const [diagnosisDate, setDiagnosisDate] = useState(todayISO());
   const [notes, setNotes] = useState("");
   const [treatment, setTreatment] = useState("");
   const [resolved, setResolved] = useState(false);
@@ -90,7 +91,7 @@ const AddHealthRecordDialog = ({ reptileId, onRecordAdded }: AddHealthRecordDial
 
   const resetForm = () => {
     setCondition("");
-    setDiagnosisDate(new Date().toISOString().split('T')[0]);
+    setDiagnosisDate(todayISO());
     setNotes("");
     setTreatment("");
     setResolved(false);
@@ -133,7 +134,7 @@ const AddHealthRecordDialog = ({ reptileId, onRecordAdded }: AddHealthRecordDial
               type="date"
               value={diagnosisDate}
               onChange={(e) => setDiagnosisDate(e.target.value)}
-              max={new Date().toISOString().split('T')[0]}
+              max={todayISO()}
               required
             />
           </div>

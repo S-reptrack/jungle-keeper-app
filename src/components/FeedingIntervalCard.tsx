@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { tx } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -98,7 +99,7 @@ const FeedingIntervalCard = ({ reptileId, readOnly = false }: FeedingIntervalCar
   const calculateNextFeeding = () => {
     if (!lastFeedingDate || !interval) return null;
     
-    const lastDate = new Date(lastFeedingDate);
+    const lastDate = parseDay(lastFeedingDate);
     const nextDate = new Date(lastDate);
     nextDate.setDate(lastDate.getDate() + interval);
     
@@ -115,7 +116,7 @@ const FeedingIntervalCard = ({ reptileId, readOnly = false }: FeedingIntervalCar
   const nextFeeding = calculateNextFeeding();
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+    const date = parseDay(dateString);
     return date.toLocaleDateString(i18n.language, {
       day: "numeric",
       month: "long",

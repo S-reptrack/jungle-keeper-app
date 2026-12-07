@@ -1,3 +1,4 @@
+import { parseDay, toDayISO } from "@/lib/localDate";
 import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { Users, Calendar, Activity, TrendingUp } from "lucide-react";
@@ -201,7 +202,7 @@ const Index = () => {
         let nextFeedingDate: Date;
         
         if (lastFeeding) {
-          const lastFeedDate = new Date(lastFeeding.feeding_date);
+          const lastFeedDate = parseDay(lastFeeding.feeding_date);
           lastFeedDate.setHours(0, 0, 0, 0);
           nextFeedingDate = new Date(lastFeedDate);
           nextFeedingDate.setDate(nextFeedingDate.getDate() + (reptile.feeding_interval_days || 0));
@@ -241,7 +242,7 @@ const Index = () => {
         `)
         .eq("user_id", authUser.id)
         .not("expected_hatch_date", "is", null)
-        .gte("expected_hatch_date", hatchingToday.toISOString())
+        .gte("expected_hatch_date", toDayISO(hatchingToday))
         .eq("reptiles.status", "active")
         .eq("reptiles.sex", "female")
         .eq("closed", false)
@@ -255,7 +256,7 @@ const Index = () => {
         .filter((hatching: any) => hatching.reptiles)
         .map((hatching: any) => {
           const reptileData = hatching.reptiles;
-          const hatchDate = new Date(hatching.expected_hatch_date);
+          const hatchDate = parseDay(hatching.expected_hatch_date);
           hatchDate.setHours(0, 0, 0, 0);
           const diffTime = hatchDate.getTime() - hatchingToday.getTime();
           const daysUntilHatch = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
@@ -278,7 +279,7 @@ const Index = () => {
   };
 
   const calculateDaysSince = (dateString: string) => {
-    const feedDate = new Date(dateString);
+    const feedDate = parseDay(dateString);
     const today = new Date();
     today.setHours(0, 0, 0, 0);
     feedDate.setHours(0, 0, 0, 0);
@@ -300,7 +301,7 @@ const Index = () => {
   };
 
   const calculateAge = (birthDate: string) => {
-    const birth = new Date(birthDate);
+    const birth = parseDay(birthDate);
     const today = new Date();
     const years = today.getFullYear() - birth.getFullYear();
     const months = today.getMonth() - birth.getMonth();

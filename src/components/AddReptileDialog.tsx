@@ -1,3 +1,4 @@
+import { todayISO } from "@/lib/localDate";
 import { tx, txKey } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useUserRole } from "@/hooks/useUserRole";
@@ -152,7 +153,7 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
           reptile_id: insertedReptile.id,
           user_id: user.id,
           weight: data.weight,
-          measurement_date: new Date().toISOString().split('T')[0],
+          measurement_date: todayISO(),
           notes: t("addReptile.initialWeight"),
         });
       }

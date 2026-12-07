@@ -1,3 +1,4 @@
+import { toDayISO } from "@/lib/localDate";
 import { tx, txKey } from "@/lib/uiText";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -114,7 +115,7 @@ const AddRodentDialog = ({ onRodentAdded }: AddRodentDialogProps = {}) => {
         stage: data.stage,
         weight: data.weight || null,
         quantity: data.quantity,
-        purchase_date: data.purchaseDate.toISOString().split('T')[0],
+        purchase_date: toDayISO(data.purchaseDate),
         notes: data.notes || null,
       });
 

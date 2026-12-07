@@ -1,3 +1,4 @@
+import { parseDay, todayISO } from "@/lib/localDate";
 import { tx } from "@/lib/uiText";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -49,7 +50,7 @@ export const PhotoHistoryTab = ({ reptileId }: PhotoHistoryTabProps) => {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [caption, setCaption] = useState("");
-  const [takenAt, setTakenAt] = useState(new Date().toISOString().split('T')[0]);
+  const [takenAt, setTakenAt] = useState(todayISO());
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState<number | null>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
@@ -121,7 +122,7 @@ export const PhotoHistoryTab = ({ reptileId }: PhotoHistoryTabProps) => {
       setDialogOpen(false);
       setSelectedFile(null);
       setCaption("");
-      setTakenAt(new Date().toISOString().split('T')[0]);
+      setTakenAt(todayISO());
       fetchPhotos();
     } catch (error) {
       console.error("Upload error:", error);
@@ -366,7 +367,7 @@ const PhotoCard = ({ photo, onSelect, onDelete }: { photo: Photo; onSelect: () =
       <CardContent className="p-2">
         <div className="flex items-center gap-1 text-xs text-muted-foreground">
           <Calendar className="w-3 h-3" />
-          {format(new Date(photo.taken_at), "d MMM yyyy", { locale: localeMap[i18n.language] || enUS })}
+          {format(parseDay(photo.taken_at), "d MMM yyyy", { locale: localeMap[i18n.language] || enUS })}
         </div>
         {photo.caption && (
           <p className="text-sm line-clamp-1 mt-1">{photo.caption}</p>

@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { tx, uiLocale } from "@/lib/uiText";
 import { useParams, useNavigate, useSearchParams, useLocation } from "react-router-dom";
 import { useState, useEffect } from "react";
@@ -164,7 +165,7 @@ const ReptileDetail = () => {
         today.setHours(0, 0, 0, 0);
         
         for (const obs of observations) {
-          const hatchDate = new Date(obs.expected_hatch_date);
+          const hatchDate = parseDay(obs.expected_hatch_date);
           hatchDate.setHours(0, 0, 0, 0);
           const diffTime = hatchDate.getTime() - today.getTime();
           const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));

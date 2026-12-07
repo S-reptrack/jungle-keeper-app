@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -55,7 +56,7 @@ export const useFeedingNotifications = () => {
         let nextFeedingDate: Date;
 
         if (lastFeeding) {
-          const lastDate = new Date(lastFeeding.feeding_date);
+          const lastDate = parseDay(lastFeeding.feeding_date);
           lastDate.setHours(0, 0, 0, 0);
           nextFeedingDate = new Date(lastDate);
           nextFeedingDate.setDate(lastDate.getDate() + (reptile.feeding_interval_days || 0));

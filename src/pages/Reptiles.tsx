@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -198,7 +199,7 @@ const Reptiles = () => {
 
       // Process feedings - get latest per reptile
       const calculateDaysSince = (dateString: string) => {
-        const feedDate = new Date(dateString);
+        const feedDate = parseDay(dateString);
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         feedDate.setHours(0, 0, 0, 0);
@@ -234,7 +235,7 @@ const Reptiles = () => {
       for (const obs of observationsResult.data || []) {
         if (hatchMap[obs.reptile_id] !== undefined) continue;
         
-        const hatchDate = new Date(obs.expected_hatch_date);
+        const hatchDate = parseDay(obs.expected_hatch_date);
         hatchDate.setHours(0, 0, 0, 0);
         const diffDays = Math.ceil((hatchDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
         
@@ -262,7 +263,7 @@ const Reptiles = () => {
   const calculateAge = (birthDate: string | null | undefined) => {
     if (!birthDate) return tx("Inconnu");
     
-    const birth = new Date(birthDate);
+    const birth = parseDay(birthDate);
     if (isNaN(birth.getTime())) return tx("Inconnu");
     
     const today = new Date();
@@ -539,7 +540,7 @@ const Reptiles = () => {
                                   className="absolute top-4 right-4 z-10"
                                 >
                                   {reptile.status === "deceased" ? t("reptile.deceased") : t("reptile.sold")}
-                                  {reptile.status_date && ` - ${new Date(reptile.status_date).toLocaleDateString(i18n.language)}`}
+                                  {reptile.status_date && ` - ${parseDay(reptile.status_date).toLocaleDateString(i18n.language)}`}
                                 </Badge>
                               </div>
                             ))}

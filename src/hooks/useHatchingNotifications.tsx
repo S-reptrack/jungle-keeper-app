@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "./useAuth";
@@ -64,7 +65,7 @@ export function useHatchingNotifications() {
       const upcomingHatches: HatchingNotification[] = [];
 
       for (const obs of observations) {
-        const hatchDate = new Date(obs.expected_hatch_date);
+        const hatchDate = parseDay(obs.expected_hatch_date);
         hatchDate.setHours(0, 0, 0, 0);
         
         const diffTime = hatchDate.getTime() - today.getTime();

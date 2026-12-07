@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -84,7 +85,7 @@ export function HatchingNotificationDialog() {
                     </p>
                   )}
                   <p className="text-sm text-muted-foreground mt-1">
-                    {t("reproduction.expectedDate")}: {new Date(notif.expectedHatchDate).toLocaleDateString()}
+                    {t("reproduction.expectedDate")}: {parseDay(notif.expectedHatchDate).toLocaleDateString()}
                   </p>
                 </div>
                 <Badge

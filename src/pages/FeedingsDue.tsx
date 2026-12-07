@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -57,7 +58,7 @@ const FeedingsDue = () => {
 
         if (lastFeeding) {
           lastFeedingDate = lastFeeding.feeding_date;
-          const lastFeedDate = new Date(lastFeeding.feeding_date);
+          const lastFeedDate = parseDay(lastFeeding.feeding_date);
           lastFeedDate.setHours(0, 0, 0, 0);
           nextFeedingDate = new Date(lastFeedDate);
           nextFeedingDate.setDate(nextFeedingDate.getDate() + (reptile.feeding_interval_days || 0));
@@ -96,7 +97,7 @@ const FeedingsDue = () => {
   };
 
   const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString(i18n.language, {
+    return parseDay(date).toLocaleDateString(i18n.language, {
       day: "numeric",
       month: "long",
       year: "numeric",

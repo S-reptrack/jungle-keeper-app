@@ -1,3 +1,4 @@
+import { parseDay, todayISO } from "@/lib/localDate";
 import { tx, uiLocale } from "@/lib/uiText";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -87,7 +88,7 @@ export function CloseHatchingDialog({
       const updateData: any = reproductionType === "oviparous"
         ? {
             closed: true,
-            closed_at: new Date().toISOString().split('T')[0],
+            closed_at: todayISO(),
             hatched_eggs: hatchedEggs,
             unhatched_eggs: unhatchedEggs,
             stillborn_juveniles: stillbornJuveniles,
@@ -95,7 +96,7 @@ export function CloseHatchingDialog({
           }
         : {
             closed: true,
-            closed_at: new Date().toISOString().split('T')[0],
+            closed_at: todayISO(),
             hatched_eggs: liveborns,
             unhatched_eggs: 0,
             stillborn_juveniles: stillbornJuveniles,
@@ -111,7 +112,7 @@ export function CloseHatchingDialog({
 
       // 2. Create juvenile records if requested
       if (createJuveniles && liveCount > 0) {
-        const birthDate = new Date().toISOString().split('T')[0];
+        const birthDate = todayISO();
 
         for (const juvenile of juveniles) {
           // Create reptile record
@@ -198,7 +199,7 @@ export function CloseHatchingDialog({
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="text-sm text-muted-foreground">
-            {tx("Date prévue :")} {new Date(expectedHatchDate).toLocaleDateString(uiLocale())}
+            {tx("Date prévue :")} {parseDay(expectedHatchDate).toLocaleDateString(uiLocale())}
           </div>
 
           <div className="space-y-3">

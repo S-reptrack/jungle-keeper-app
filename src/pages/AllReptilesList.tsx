@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -49,7 +50,7 @@ const AllReptilesList = () => {
   };
 
   const calculateAge = (birthDate: string) => {
-    const birth = new Date(birthDate);
+    const birth = parseDay(birthDate);
     const today = new Date();
     const years = today.getFullYear() - birth.getFullYear();
     const months = today.getMonth() - birth.getMonth();

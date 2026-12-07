@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { tx, uiLocale } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -73,7 +74,7 @@ const ReproductionReptilesList = () => {
   };
 
   const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
+    const date = parseDay(dateString);
     return date.toLocaleDateString(uiLocale(), {
       day: "numeric",
       month: "short",

@@ -1,3 +1,4 @@
+import { toDayISO } from "@/lib/localDate";
 import { tx, uiLocale } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -96,7 +97,7 @@ const Analytics = () => {
         .from("feedings")
         .select("feeding_date")
         .eq("user_id", user!.id)
-        .gte("feeding_date", twelveMonthsAgo.toISOString().split('T')[0]);
+        .gte("feeding_date", toDayISO(twelveMonthsAgo));
 
       const feedingsByMonth: Record<string, number> = {};
       (feedings || []).forEach(f => {

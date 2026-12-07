@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { useEffect, useState, useCallback } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
@@ -100,7 +101,7 @@ export const useHealthDashboard = () => {
 
         // Overdue feeding check
         if (reptile.feeding_interval_days && lastFeeding) {
-          const lastDate = new Date(lastFeeding.feeding_date);
+          const lastDate = parseDay(lastFeeding.feeding_date);
           lastDate.setHours(0, 0, 0, 0);
           const nextDate = new Date(lastDate);
           nextDate.setDate(lastDate.getDate() + reptile.feeding_interval_days);
@@ -116,7 +117,7 @@ export const useHealthDashboard = () => {
               type: "overdue_feeding",
               severity: daysDiff > 7 ? "danger" : "warning",
                message: i18n.t("healthDashboard.feedingOverdue", { days: daysDiff }),
-              detail: i18n.t("healthDashboard.lastFeedingOn", { date: new Date(lastFeeding.feeding_date).toLocaleDateString(i18n.language) }),
+              detail: i18n.t("healthDashboard.lastFeedingOn", { date: parseDay(lastFeeding.feeding_date).toLocaleDateString(i18n.language) }),
               date: lastFeeding.feeding_date,
             });
           }
@@ -149,7 +150,7 @@ export const useHealthDashboard = () => {
         const lastShedding = reptileSheddings[0] || null;
 
         if (lastShedding) {
-          const lastSheddingDate = new Date(lastShedding.shedding_date);
+          const lastSheddingDate = parseDay(lastShedding.shedding_date);
           const daysSinceShedding = Math.floor((today.getTime() - lastSheddingDate.getTime()) / (1000 * 60 * 60 * 24));
           
           // Alert if no shedding in 90+ days (snakes typically shed every 4-8 weeks)
@@ -222,7 +223,7 @@ export const useHealthDashboard = () => {
               type: "health_issue",
               severity: "danger",
               message: i18n.t("healthDashboard.unresolvedIssues", { count: 1 }).replace("1 ", "") + `: ${issue.condition}`,
-              detail: new Date(issue.diagnosis_date).toLocaleDateString(i18n.language),
+              detail: parseDay(issue.diagnosis_date).toLocaleDateString(i18n.language),
               date: issue.diagnosis_date,
             });
           }

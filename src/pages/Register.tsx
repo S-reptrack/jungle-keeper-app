@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { tx } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
@@ -35,7 +36,7 @@ type Row = {
   exit_type: string | null; exit_date: string | null; exit_destination: string | null;
 };
 
-const fmt = (d: string | null) => (d ? format(new Date(d), "dd/MM/yyyy") : "—");
+const fmt = (d: string | null) => (d ? format(parseDay(d), "dd/MM/yyyy") : "—");
 
 export default function Register() {
   const { user } = useAuth();

@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
@@ -16,7 +17,7 @@ const HealthDashboard = () => {
   const { alerts, summaries, stats, loading, refresh } = useHealthDashboard();
 
   const formatLocalDate = (dateStr: string) => {
-    return new Date(dateStr).toLocaleDateString(i18n.language, { day: "numeric", month: "short" });
+    return parseDay(dateStr).toLocaleDateString(i18n.language, { day: "numeric", month: "short" });
   };
 
   if (!user) {
@@ -228,13 +229,13 @@ const ReptileSummaryCard = ({ summary, onNavigate }: { summary: ReptileHealthSum
           <div className="p-2 rounded-lg bg-muted/50">
             <p className="text-[10px] text-muted-foreground">{t("healthDashboard.lastMeal")}</p>
             <p className="text-xs font-medium text-foreground">
-              {summary.lastFeeding ? new Date(summary.lastFeeding).toLocaleDateString(i18n.language, { day: "numeric", month: "short" }) : "—"}
+              {summary.lastFeeding ? parseDay(summary.lastFeeding).toLocaleDateString(i18n.language, { day: "numeric", month: "short" }) : "—"}
             </p>
           </div>
           <div className="p-2 rounded-lg bg-muted/50">
             <p className="text-[10px] text-muted-foreground">{t("healthDashboard.lastShedding")}</p>
             <p className="text-xs font-medium text-foreground">
-              {summary.lastShedding ? new Date(summary.lastShedding).toLocaleDateString(i18n.language, { day: "numeric", month: "short" }) : "—"}
+              {summary.lastShedding ? parseDay(summary.lastShedding).toLocaleDateString(i18n.language, { day: "numeric", month: "short" }) : "—"}
             </p>
           </div>
           <div className="p-2 rounded-lg bg-muted/50">

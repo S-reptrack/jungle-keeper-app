@@ -1,3 +1,4 @@
+import { todayISO } from "@/lib/localDate";
 import { supabase } from "@/integrations/supabase/client";
 import { tx, txKey } from "@/lib/uiText";
 
@@ -71,7 +72,7 @@ export const exportUserDataToExcel = async (userId: string) => {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `s-reptrack-export-${new Date().toISOString().split("T")[0]}.xlsx`;
+  a.download = `s-reptrack-export-${todayISO()}.xlsx`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

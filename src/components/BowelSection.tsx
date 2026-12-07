@@ -1,3 +1,4 @@
+import { parseDay, todayISO } from "@/lib/localDate";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -36,7 +37,7 @@ const BowelSection = ({ reptileId, readOnly = false }: BowelSectionProps) => {
   const [records, setRecords] = useState<BowelRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [bowelDate, setBowelDate] = useState(new Date().toISOString().split("T")[0]);
+  const [bowelDate, setBowelDate] = useState(todayISO());
   const [consistency, setConsistency] = useState("normal");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -97,7 +98,7 @@ const BowelSection = ({ reptileId, readOnly = false }: BowelSectionProps) => {
 
       toast.success(t("bowel.success"));
       setDialogOpen(false);
-      setBowelDate(new Date().toISOString().split("T")[0]);
+      setBowelDate(todayISO());
       setConsistency("normal");
       setNotes("");
       fetchRecords();
@@ -147,8 +148,8 @@ const BowelSection = ({ reptileId, readOnly = false }: BowelSectionProps) => {
 
   const getInterval = (index: number): string | null => {
     if (index >= records.length - 1) return null;
-    const current = new Date(records[index].bowel_date);
-    const previous = new Date(records[index + 1].bowel_date);
+    const current = parseDay(records[index].bowel_date);
+    const previous = parseDay(records[index + 1].bowel_date);
     const diffDays = Math.floor((current.getTime() - previous.getTime()) / (1000 * 60 * 60 * 24));
     return `${diffDays} ${t("bowel.days")}`;
   };
@@ -190,7 +191,7 @@ const BowelSection = ({ reptileId, readOnly = false }: BowelSectionProps) => {
                     type="date"
                     value={bowelDate}
                     onChange={(e) => setBowelDate(e.target.value)}
-                    max={new Date().toISOString().split("T")[0]}
+                    max={todayISO()}
                   />
                 </div>
                 <div>

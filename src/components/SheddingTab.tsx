@@ -1,3 +1,4 @@
+import { parseDay, todayISO } from "@/lib/localDate";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -37,7 +38,7 @@ const SheddingTab = ({ reptileId, readOnly = false }: SheddingTabProps) => {
   const [records, setRecords] = useState<SheddingRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [sheddingDate, setSheddingDate] = useState(new Date().toISOString().split("T")[0]);
+  const [sheddingDate, setSheddingDate] = useState(todayISO());
   const [quality, setQuality] = useState("complete");
   const [notes, setNotes] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -97,7 +98,7 @@ const SheddingTab = ({ reptileId, readOnly = false }: SheddingTabProps) => {
 
       toast.success(t("shedding.success"));
       setDialogOpen(false);
-      setSheddingDate(new Date().toISOString().split("T")[0]);
+      setSheddingDate(todayISO());
       setQuality("complete");
       setNotes("");
       fetchRecords();
@@ -147,8 +148,8 @@ const SheddingTab = ({ reptileId, readOnly = false }: SheddingTabProps) => {
 
   const getInterval = (index: number): string | null => {
     if (index >= records.length - 1) return null;
-    const current = new Date(records[index].shedding_date);
-    const previous = new Date(records[index + 1].shedding_date);
+    const current = parseDay(records[index].shedding_date);
+    const previous = parseDay(records[index + 1].shedding_date);
     const diffDays = Math.floor((current.getTime() - previous.getTime()) / (1000 * 60 * 60 * 24));
     return `${diffDays} ${t("shedding.days")}`;
   };
@@ -191,7 +192,7 @@ const SheddingTab = ({ reptileId, readOnly = false }: SheddingTabProps) => {
                       type="date"
                       value={sheddingDate}
                       onChange={(e) => setSheddingDate(e.target.value)}
-                      max={new Date().toISOString().split("T")[0]}
+                      max={todayISO()}
                     />
                   </div>
                   <div>

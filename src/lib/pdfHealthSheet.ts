@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import i18n from "@/i18n/config";
 import { tx, uiLocale } from "@/lib/uiText";
 import { foodStageLabel, foodTypeLabel } from "./foodLabels";
@@ -53,7 +54,7 @@ export async function fetchReptilePDFData(reptileId: string): Promise<ReptilePDF
 
 function formatDate(d: string | null): string {
   if (!d) return "—";
-  return new Date(d).toLocaleDateString(uiLocale(), { day: "numeric", month: "long", year: "numeric" });
+  return parseDay(d).toLocaleDateString(uiLocale(), { day: "numeric", month: "long", year: "numeric" });
 }
 
 function sexLabel(sex: string | null): string {

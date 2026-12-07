@@ -1,3 +1,4 @@
+import { parseDay } from "@/lib/localDate";
 import { tx, uiLocale } from "@/lib/uiText";
 import { useTranslation } from "react-i18next";
 import { useSubscription, SUBSCRIPTION_TIERS } from "@/hooks/useSubscription";
@@ -37,7 +38,7 @@ const TesterTrialBanner = () => {
   // Calculer les jours restants
   const getDaysRemaining = () => {
     if (!testerTrialEnd) return null;
-    const endDate = new Date(testerTrialEnd);
+    const endDate = parseDay(testerTrialEnd);
     const today = new Date();
     const diffTime = endDate.getTime() - today.getTime();
     const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
@@ -127,7 +128,7 @@ const TesterTrialBanner = () => {
             </Badge>
           </div>
           <CardDescription>
-            {tx("Profitez de toutes les fonctionnalités Premium jusqu'au {{date}}.", { date: new Date(testerTrialEnd).toLocaleDateString(uiLocale(), { day: "numeric", month: "long", year: "numeric" }) })}
+            {tx("Profitez de toutes les fonctionnalités Premium jusqu'au {{date}}.", { date: parseDay(testerTrialEnd).toLocaleDateString(uiLocale(), { day: "numeric", month: "long", year: "numeric" }) })}
           </CardDescription>
         </CardHeader>
         {isUrgent && (

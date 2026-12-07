@@ -1,3 +1,4 @@
+import { parseDay, toDayISO } from "@/lib/localDate";
 import { tx, txKey } from "@/lib/uiText";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
@@ -351,10 +352,10 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
       const observationData: any = {
         user_id: user.id,
         action: data.action,
-        observation_date: data.date.toISOString().split('T')[0],
+        observation_date: toDayISO(data.date),
         notes,
         incubation_days: data.action === "laying" ? data.incubationDays : null,
-        expected_hatch_date: expectedHatchDate ? expectedHatchDate.toISOString().split('T')[0] : null,
+        expected_hatch_date: expectedHatchDate ? toDayISO(expectedHatchDate) : null,
         notification_days_before: data.action === "laying" ? data.notificationDaysBefore : null,
         fertilized_eggs: data.action === "laying" ? (data.fertilizedEggs || 0) : 0,
         unfertilized_eggs: data.action === "laying" ? (data.unfertilizedEggs || 0) : 0,
@@ -364,7 +365,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
       // Pour mise bas, clôturer directement avec les résultats
       if (data.action === "birth") {
         observationData.closed = true;
-        observationData.closed_at = data.date.toISOString().split('T')[0];
+        observationData.closed_at = toDayISO(data.date);
         observationData.hatched_eggs = data.liveBornCount || 0;
         observationData.unhatched_eggs = 0;
         observationData.stillborn_juveniles = data.stillbornCount || 0;
@@ -923,7 +924,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
             <div className="space-y-4">
               {observations.map((obs) => {
                 const daysRemaining = obs.expected_hatch_date 
-                  ? Math.ceil((new Date(obs.expected_hatch_date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
+                  ? Math.ceil((parseDay(obs.expected_hatch_date).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
                   : null;
                 const isNotificationTime = daysRemaining !== null && obs.notification_days_before 
                   ? daysRemaining <= obs.notification_days_before && daysRemaining > 0
@@ -946,7 +947,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                         <div className="flex items-center gap-2">
                           <div className="flex items-center gap-1 text-sm text-muted-foreground">
                             <Calendar className="w-3 h-3" />
-                            {format(new Date(obs.observation_date), "dd MMM yyyy", { locale: dateLocale })}
+                            {format(parseDay(obs.observation_date), "dd MMM yyyy", { locale: dateLocale })}
                           </div>
                           <Button
                             variant="ghost"
@@ -999,7 +1000,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                       {obs.action === "birth" && obs.closed && (
                         <div className="mt-3 pt-3 border-t border-border/50">
                           <p className="text-sm font-medium text-green-600">
-                            ✓ {t("reproduction.birthOn", { date: format(new Date(obs.closed_at!), "dd MMM yyyy", { locale: dateLocale }) })}
+                            ✓ {t("reproduction.birthOn", { date: format(parseDay(obs.closed_at!), "dd MMM yyyy", { locale: dateLocale }) })}
                           </p>
                           <div className="text-xs text-muted-foreground space-y-0.5 mt-1">
                             <p>👶 {t("reproduction.liveBorn")} {obs.hatched_eggs || 0}</p>
@@ -1026,7 +1027,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                           <div className="flex items-center justify-between">
                             <div className="flex-1">
                               <p className="text-sm font-medium">
-                                {t("reproduction.expectedHatch")} {format(new Date(obs.expected_hatch_date), "dd MMM yyyy", { locale: dateLocale })}
+                                {t("reproduction.expectedHatch")} {format(parseDay(obs.expected_hatch_date), "dd MMM yyyy", { locale: dateLocale })}
                               </p>
                               {daysRemaining !== null && !obs.closed && (
                                 <p className={cn(
@@ -1045,7 +1046,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                               {obs.closed && (
                                 <div className="mt-2 space-y-1">
                                   <p className="text-sm font-medium text-green-600">
-                                    ✓ {t("reproduction.closedOn", { date: format(new Date(obs.closed_at!), "dd MMM yyyy", { locale: dateLocale }) })}
+                                    ✓ {t("reproduction.closedOn", { date: format(parseDay(obs.closed_at!), "dd MMM yyyy", { locale: dateLocale }) })}
                                   </p>
                                   <div className="text-xs text-muted-foreground space-y-0.5">
                                     {obs.unhatched_eggs === 0 ? (
@@ -1131,7 +1132,7 @@ const ReproductionTab = ({ reptileId, reptileSex, reptileSpecies, reptileCategor
                         {partnerName ? ` ${t("reproduction.photos.withPartner", { name: partnerName })}` : ""}
                       </p>
                       <p className="text-xs text-muted-foreground">
-                        {format(new Date(photo.taken_at), "dd MMM yyyy", { locale: dateLocale })}
+                        {format(parseDay(photo.taken_at), "dd MMM yyyy", { locale: dateLocale })}
                       </p>
                     </div>
                   );
