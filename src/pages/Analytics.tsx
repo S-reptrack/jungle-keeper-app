@@ -1,4 +1,4 @@
-import { toDayISO } from "@/lib/localDate";
+import { parseDay, toDayISO } from "@/lib/localDate";
 import { tx, uiLocale } from "@/lib/uiText";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -108,7 +108,7 @@ const Analytics = () => {
       const feedingsPerMonth = Object.entries(feedingsByMonth)
         .sort((a, b) => a[0].localeCompare(b[0]))
         .map(([month, count]) => ({ 
-          month: new Date(month + "-01").toLocaleDateString(uiLocale(), { month: "short", year: "2-digit" }), 
+          month: parseDay(month + "-01").toLocaleDateString(uiLocale(), { month: "short", year: "2-digit" }), 
           count 
         }));
 
@@ -128,7 +128,7 @@ const Analytics = () => {
 
       const weightEvolution = Object.entries(weightsByMonth)
         .map(([date, weights]) => ({
-          date: new Date(date + "-01").toLocaleDateString(uiLocale(), { month: "short", year: "2-digit" }),
+          date: parseDay(date + "-01").toLocaleDateString(uiLocale(), { month: "short", year: "2-digit" }),
           avgWeight: Math.round(weights.reduce((a, b) => a + b, 0) / weights.length)
         }));
 
