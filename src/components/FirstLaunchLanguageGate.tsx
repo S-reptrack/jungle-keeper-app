@@ -37,7 +37,7 @@ const FirstLaunchLanguageGate = ({ children }: { children: ReactNode }) => {
           </p>
         </div>
 
-        <div role="radiogroup" aria-label={tx("Choisissez votre langue")} className="grid grid-cols-2 gap-3">
+        <div role="radiogroup" aria-label={tx("Choisissez votre langue")} className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
           {languages.map((lang) => {
             const selected = current === lang.code;
             return (
