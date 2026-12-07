@@ -64,6 +64,13 @@
       "when": 1796653266656,
       "tag": "0008_verify_transfer_recipient_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796671680432,
+      "tag": "0009_legacy_photo_access",
+      "breakpoints": true
     }
   ]
 }
