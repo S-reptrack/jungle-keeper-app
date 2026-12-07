@@ -603,5 +603,8 @@
   "pour qu'elles ne soient visibles que par les beta testers.": "使其仅对内测用户可见。",
   "{{count}} reptile avec des observations de reproduction": "{{count}} 只爬宠有繁殖观察记录",
   "{{count}} reptiles avec des observations de reproduction": "{{count}} 只爬宠有繁殖观察记录",
-  "Authentification impossible. Réessayez, ou déconnectez-vous pour retirer le verrou.": "验证失败。请重试，或退出登录以移除锁定。"
+  "Authentification impossible. Réessayez, ou déconnectez-vous pour retirer le verrou.": "验证失败。请重试，或退出登录以移除锁定。",
+  "Choisissez votre langue": "选择您的语言",
+  "Vous pourrez la changer à tout moment dans les réglages.": "您可以随时在设置中更改。",
+  "Continuer": "继续"
 }

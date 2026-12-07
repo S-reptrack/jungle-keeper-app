@@ -26,3 +26,4 @@
 - Dates shown to users take `uiLocale()` / `dateFnsLocale()` instead of a fixed `fr` locale, so they follow the chosen language.
 - The start language is the user's saved choice, else the device language, else French (`src/i18n/initialLanguage.ts`); never guess it from the network location, which showed the wrong language to French users abroad.
 - The iOS lock screen must always offer a way out: an unreadable keychain falls back to the legacy flag instead of locking, system prompts caused by Face ID itself are ignored, and after a failed attempt the user can sign out to remove the lock (a build once left every user stuck on it).
+- The first-launch language screen is `FirstLaunchLanguageGate`, shown only in the installed app while no language was picked (`shouldAskLanguage`); every user-driven language change goes through `setUserLanguage` so the screen never returns.

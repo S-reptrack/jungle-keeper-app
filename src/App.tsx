@@ -52,6 +52,7 @@ import Terrariums from "./pages/Terrariums";
 import { PremiumFeatureGate } from "./components/PremiumFeatureGate";
 import { AuthProvider } from "./hooks/useAuth";
 import BiometricLockGate from "./components/BiometricLockGate";
+import FirstLaunchLanguageGate from "./components/FirstLaunchLanguageGate";
 
 const queryClient = new QueryClient();
 
@@ -68,6 +69,7 @@ const App = () => {
           <Toaster />
           <Sonner />
           <BiometricLockGate>
+          <FirstLaunchLanguageGate>
           <Router>
             <TesterActivityTracker />
             
@@ -117,6 +119,7 @@ const App = () => {
             <Route path="*" element={<NotFound />} />
             </Routes>
           </Router>
+          </FirstLaunchLanguageGate>
           </BiometricLockGate>
         </TooltipProvider>
       </ThemeProvider>

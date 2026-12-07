@@ -24,3 +24,11 @@ export function pickInitialLanguage(
   }
   return 'fr';
 }
+
+/**
+ * The language screen is shown once, in the installed app only, until the
+ * user has picked a language; the website keeps its language menu instead.
+ */
+export function shouldAskLanguage(chosenByUser: boolean, installedApp: boolean): boolean {
+  return installedApp && !chosenByUser;
+}

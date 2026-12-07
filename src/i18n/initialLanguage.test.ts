@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { pickInitialLanguage } from "./initialLanguage";
+import { pickInitialLanguage, shouldAskLanguage } from "./initialLanguage";
 
 describe("language at launch", () => {
   it("is French on a French device, whatever was guessed before", () => {
@@ -15,5 +15,17 @@ describe("language at launch", () => {
   });
   it("keeps the language the user picked themselves", () => {
     expect(pickInitialLanguage("en", true, ["fr-FR"])).toBe("en");
+  });
+});
+
+describe("language screen at first launch", () => {
+  it("is shown in the installed app until a language is picked", () => {
+    expect(shouldAskLanguage(false, true)).toBe(true);
+  });
+  it("is never shown again once a language is picked", () => {
+    expect(shouldAskLanguage(true, true)).toBe(false);
+  });
+  it("is not shown on the website", () => {
+    expect(shouldAskLanguage(false, false)).toBe(false);
   });
 });
