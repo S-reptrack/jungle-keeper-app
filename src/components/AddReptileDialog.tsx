@@ -40,6 +40,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { Checkbox } from "@/components/ui/checkbox";
+import { PHOTO_ID, isPhotoId } from "@/lib/photoIdentification";
 import { cn } from "@/lib/utils";
 import { getAllSpecies, getSpeciesByAnnex } from "@/data/citesSpecies";
 import { getMorphsForSpecies } from "@/lib/morphUtils";
@@ -702,9 +703,13 @@ const AddReptileDialog = ({ onReptileAdded }: AddReptileDialogProps = {}) => {
             <div className="space-y-3 rounded-md border p-3">
               <p className="text-sm font-semibold">{tx("Registre des entrées (facultatif)")}</p>
               <div className="grid grid-cols-2 gap-2">
-                <Input placeholder={tx("N° d'identification")} value={regIdNumber} maxLength={100} onChange={(e) => setRegIdNumber(e.target.value)} />
+                <Input placeholder={tx("N° d'identification")} disabled={isPhotoId(regIdNumber)} value={isPhotoId(regIdNumber) ? tx("Photo") : regIdNumber} maxLength={100} onChange={(e) => setRegIdNumber(e.target.value)} />
                 <Input placeholder={tx("N° CITES")} value={regCites} maxLength={100} onChange={(e) => setRegCites(e.target.value)} />
               </div>
+              <label className="flex items-start gap-3 min-h-[44px] cursor-pointer">
+                <Checkbox className="mt-1" checked={isPhotoId(regIdNumber)} onCheckedChange={(c) => setRegIdNumber(c ? PHOTO_ID : "")} />
+                <span className="text-sm"><span className="font-medium">{tx("Identification par photo")}</span><span className="block text-muted-foreground">{tx("Pour un animal trop jeune pour recevoir une puce ou une bague.")}</span></span>
+              </label>
               <Select value={regEntryType || undefined} onValueChange={setRegEntryType}>
                 <SelectTrigger><SelectValue placeholder={tx("Type d'entrée")} /></SelectTrigger>
                 <SelectContent>

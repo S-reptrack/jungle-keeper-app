@@ -18,6 +18,8 @@ import { Switch } from "@/components/ui/switch";
 import { Link } from "react-router-dom";
 import { permitLabels } from "@/lib/breederPermits";
 import { sortRegisterRows } from "@/lib/registerOrder";
+import { PHOTO_ID, isPhotoId } from "@/lib/photoIdentification";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const ENTRY_TYPES: Record<string, string> = {
   purchase: "Achat", donation: "Don", placement: "Placement", birth: "Naissance à l'élevage",
@@ -134,7 +136,7 @@ export default function Register() {
                       <TableCell>{i + 1}</TableCell>
                       <TableCell><div className="font-medium">{r.name}</div><div className="text-xs text-muted-foreground italic">{r.species}</div></TableCell>
                       <TableCell>{r.sex === "male" ? `${tx("Mâle")} ♂` : r.sex === "female" ? `${tx("Femelle")} ♀` : tx("Indéterminé")}</TableCell>
-                      <TableCell>{r.identification_number || "—"}</TableCell>
+                      <TableCell>{isPhotoId(r.identification_number) ? tx("Photo") : r.identification_number || "—"}</TableCell>
                       <TableCell>{r.cites_number || "—"}</TableCell>
                       <TableCell><div>{fmt(r.purchase_date)}</div><div className="text-xs text-muted-foreground">{r.entry_type ? tx(ENTRY_TYPES[r.entry_type]) : ""}</div></TableCell>
                       <TableCell>{r.entry_origin || "—"}</TableCell>
@@ -157,9 +159,13 @@ export default function Register() {
           {edit && (
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
-                <div><Label>{tx("N° d'identification")}</Label><Input value={edit.identification_number || ""} onChange={(e) => set("identification_number", e.target.value)} placeholder={tx("Puce, bague…")} /></div>
+                <div><Label>{tx("N° d'identification")}</Label><Input disabled={isPhotoId(edit.identification_number)} value={isPhotoId(edit.identification_number) ? tx("Photo") : edit.identification_number || ""} onChange={(e) => set("identification_number", e.target.value)} placeholder={tx("Puce, bague…")} /></div>
                 <div><Label>{tx("N° CITES")}</Label><Input value={edit.cites_number || ""} onChange={(e) => set("cites_number", e.target.value)} /></div>
               </div>
+              <label className="flex items-start gap-3 min-h-[44px] cursor-pointer">
+                <Checkbox className="mt-1" checked={isPhotoId(edit.identification_number)} onCheckedChange={(c) => set("identification_number", c ? PHOTO_ID : "")} />
+                <span className="text-sm"><span className="font-medium">{tx("Identification par photo")}</span><span className="block text-muted-foreground">{tx("Pour un animal trop jeune pour recevoir une puce ou une bague.")}</span></span>
+              </label>
               <h3 className="font-semibold pt-2">{tx("Entrée")}</h3>
               <div className="grid grid-cols-2 gap-3">
                 <div><Label>{tx("Date d'entrée")}</Label><Input type="date" value={edit.purchase_date || ""} onChange={(e) => set("purchase_date", e.target.value)} /></div>
