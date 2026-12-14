@@ -12,7 +12,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { toast } from "sonner";
-import { BookOpen, Pencil, Printer } from "lucide-react";
+import { BookOpen, Pencil, Printer, Search } from "lucide-react";
 import { format } from "date-fns";
 import { Switch } from "@/components/ui/switch";
 import { Link } from "react-router-dom";
@@ -20,6 +20,7 @@ import { permitLabels } from "@/lib/breederPermits";
 import { sortRegisterRows } from "@/lib/registerOrder";
 import { PHOTO_ID, isPhotoId } from "@/lib/photoIdentification";
 import { Checkbox } from "@/components/ui/checkbox";
+import { filterReptiles } from "@/lib/reptileFilters";
 
 const ENTRY_TYPES: Record<string, string> = {
   purchase: "Achat", donation: "Don", placement: "Placement", birth: "Naissance à l'élevage",
@@ -46,6 +47,8 @@ export default function Register() {
   const [loading, setLoading] = useState(true);
   const [edit, setEdit] = useState<Row | null>(null);
   const [saving, setSaving] = useState(false);
+  const [search, setSearch] = useState("");
+  const [sex, setSex] = useState("all");
   const [breeder, setBreeder] = useState<{ breeder_name: string | null; cdc_number: string | null; aoe_number: string | null; breeder_address: string | null; breeder_country: string | null; permit1_label: string | null; permit2_label: string | null } | null>(null);
   const [showBreeder, setShowBreeder] = useState(localStorage.getItem("registerShowBreeder") === "true");
 
@@ -88,10 +91,14 @@ export default function Register() {
 
   const set = (k: keyof Row, v: string | null) => setEdit((e) => (e ? { ...e, [k]: v } : e));
 
+  // Le numéro de ligne reste celui du registre complet, même quand la recherche filtre.
+  const numbered = rows.map((r, i) => ({ ...r, line: i + 1 }));
+  const shown = filterReptiles(numbered, { search, species: "all", sex, status: "all" });
+
   return (
     <div className="min-h-screen bg-background notranslate" translate="no">
       <Navigation />
-      <main className="container mx-auto px-4 py-8 pb-32">
+      <main className="container mx-auto px-4 py-8 pb-32 md:pt-24 print:pt-0">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <h1 className="text-3xl font-bold flex items-center gap-2"><BookOpen className="w-7 h-7" />{tx("Registre des entrées et sorties")}</h1>
           <Button variant="outline" onClick={() => window.print()}><Printer className="w-4 h-4 mr-2" />{tx("Imprimer")}</Button>
@@ -99,6 +106,22 @@ export default function Register() {
         <div className="flex items-center gap-2 mb-4 print:hidden">
           <Switch id="show-breeder" checked={showBreeder} onCheckedChange={toggleBreeder} />
           <Label htmlFor="show-breeder" className="cursor-pointer">{tx("Afficher mes informations d'éleveur (autorisations)")}</Label>
+        </div>
+        <div className="flex flex-col sm:flex-row gap-3 mb-4 print:hidden">
+          <div className="relative flex-1 min-w-0">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+            <Input type="search" className="pl-9" value={search} onChange={(e) => setSearch(e.target.value)}
+              placeholder={tx("Rechercher un nom, une espèce, un n° d'identification…")} aria-label={tx("Rechercher un reptile")} />
+          </div>
+          <Select value={sex} onValueChange={setSex}>
+            <SelectTrigger className="sm:w-48" aria-label={tx("Sexe")}><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{tx("Tous les sexes")}</SelectItem>
+              <SelectItem value="male">{tx("Mâle")} ♂</SelectItem>
+              <SelectItem value="female">{tx("Femelle")} ♀</SelectItem>
+              <SelectItem value="unknown">{tx("Indéterminé")}</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
         {showBreeder && (
           <Card className="mb-4">
@@ -131,9 +154,9 @@ export default function Register() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {rows.map((r, i) => (
+                  {shown.map((r) => (
                     <TableRow key={r.id}>
-                      <TableCell>{i + 1}</TableCell>
+                      <TableCell>{r.line}</TableCell>
                       <TableCell><div className="font-medium">{r.name}</div><div className="text-xs text-muted-foreground italic">{r.species}</div></TableCell>
                       <TableCell>{r.sex === "male" ? `${tx("Mâle")} ♂` : r.sex === "female" ? `${tx("Femelle")} ♀` : tx("Indéterminé")}</TableCell>
                       <TableCell>{isPhotoId(r.identification_number) ? tx("Photo") : r.identification_number || "—"}</TableCell>
@@ -145,7 +168,7 @@ export default function Register() {
                       <TableCell><Button size="icon" variant="ghost" aria-label={tx("Modifier")} onClick={() => setEdit(r)}><Pencil className="w-4 h-4" /></Button></TableCell>
                     </TableRow>
                   ))}
-                  {rows.length === 0 && <TableRow><TableCell colSpan={10} className="text-center text-muted-foreground">{tx("Aucun animal")}</TableCell></TableRow>}
+                  {shown.length === 0 && <TableRow><TableCell colSpan={10} className="text-center text-muted-foreground">{tx("Aucun animal")}</TableCell></TableRow>}
                 </TableBody>
               </Table>
             )}
