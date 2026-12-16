@@ -29,3 +29,4 @@
 - The first-launch language screen is `FirstLaunchLanguageGate`, shown only in the installed app while no language was picked (`shouldAskLanguage`); every user-driven language change goes through `setUserLanguage` so the screen never returns.
 - Photo files may be read when a row of the signed-in user references their exact path (storage policies in `0009_legacy_photo_access.sql`), because early history photos sit under the animal's ID rather than the owner's; new uploads still use `reptilePhotoPath`.
 - Calendar days (meal, shed, birth dates…) are read with `parseDay` and written with `todayISO`/`toDayISO` from `src/lib/localDate.ts`, never `new Date("YYYY-MM-DD")` or `toISOString().split("T")[0]`, which shift the day by one outside the UTC time zone.
+- Technical timestamps that drive tester inactivity (`created_at` on feedings, weight and health records, `updated_at` on new reptiles) are set by database triggers, never by the client, so activity cannot be faked.

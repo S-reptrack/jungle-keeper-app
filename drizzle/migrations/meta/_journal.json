@@ -71,6 +71,13 @@
       "when": 1796671680432,
       "tag": "0009_legacy_photo_access",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797399651481,
+      "tag": "0010_server_set_activity_timestamps",
+      "breakpoints": true
     }
   ]
 }
