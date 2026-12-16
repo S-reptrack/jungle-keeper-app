@@ -1081,6 +1081,29 @@ export type Database = {
         Args: { response: string; transfer_id: string }
         Returns: undefined
       }
+      save_stripe_entitlement: {
+        Args: {
+          p_price_id: string
+          p_product_id: string
+          p_subscribed: boolean
+          p_subscription_end: string
+          p_user_id: string
+        }
+        Returns: {
+          checked_at: string
+          price_id: string | null
+          product_id: string | null
+          subscribed: boolean
+          subscription_end: string | null
+          user_id: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "subscription_entitlements"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       validate_referral_code: { Args: { p_code: string }; Returns: Json }
     }
     Enums: {

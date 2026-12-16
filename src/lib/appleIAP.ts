@@ -1,18 +1,12 @@
 /**
  * Service Apple In-App Purchase pour iOS natif
- * 
- * Ce module utilise l'API globale CdvPurchase injectée par le plugin Cordova
- * dans l'environnement natif. Sur le web, toutes les fonctions retournent
- * des valeurs par défaut (pas de crash).
- * 
- * Plugin requis (à installer dans le projet natif):
- *   cordova-plugin-purchase
- *   ou via: npx cap sync après ajout dans package.json
- * 
- * IMPORTANT: Les Product IDs doivent correspondre à ceux créés dans App Store Connect
+ *
+ * Le plugin transmet chaque reçu à notre serveur. C'est le résultat vérifié
+ * auprès d'Apple qui enregistre les droits Premium dans la base.
  */
 
-// Product IDs Apple (à configurer dans App Store Connect)
+import { supabase } from "@/integrations/supabase/client";
+
 export const APPLE_PRODUCT_IDS = {
   monthly: "com.sreptrack.app.premium.monthly",
   yearly: "com.sreptrack.app.premium.yearly",
@@ -33,7 +27,6 @@ export interface ApplePurchaseResult {
   error?: string;
 }
 
-// Accès au store global CdvPurchase (injecté par le plugin natif)
 const getStore = (): any => {
   const win = window as any;
   return win?.CdvPurchase?.store;
@@ -44,27 +37,72 @@ const getCdvPurchase = (): any => {
   return win?.CdvPurchase;
 };
 
-/**
- * Vérifie si le plugin IAP est disponible
- */
 export const isAppleIAPAvailable = (): boolean => {
   return !!getStore();
 };
 
-/**
- * Initialise le store IAP et charge les produits
- */
-export const initializeAppleIAP = async (): Promise<void> => {
+let initializationPromise: Promise<void> | null = null;
+let receiptVerifiedHandler: (() => void) | null = null;
+
+const installReceiptValidator = (store: any, CdvPurchase: any) => {
+  store.validator = (body: any, callback: (payload: any) => void) => {
+    void (async () => {
+      try {
+        const { data: sessionData } = await supabase.auth.getSession();
+        const accessToken = sessionData.session?.access_token;
+        if (!accessToken) {
+          callback({
+            ok: false,
+            code: CdvPurchase.ErrorCode.CLIENT_INVALID,
+            message: "Sign in before validating an Apple receipt",
+            data: { latest_receipt: false },
+          });
+          return;
+        }
+
+        const { data, error } = await supabase.functions.invoke("validate-apple-receipt", {
+          body,
+          headers: { Authorization: `Bearer ${accessToken}` },
+        });
+
+        if (error || !data?.ok) {
+          callback({
+            ok: false,
+            code: data?.code ?? CdvPurchase.ErrorCode.VERIFICATION_FAILED,
+            message: "Apple receipt validation is temporarily unavailable",
+            data: data?.data ?? { latest_receipt: false },
+          });
+          return;
+        }
+
+        callback(data);
+      } catch {
+        callback({
+          ok: false,
+          code: CdvPurchase.ErrorCode.COMMUNICATION,
+          message: "Apple receipt validation is temporarily unavailable",
+          data: { latest_receipt: false },
+        });
+      }
+    })();
+  };
+};
+
+export const initializeAppleIAP = (onReceiptVerified?: () => void): Promise<void> => {
+  if (onReceiptVerified) receiptVerifiedHandler = onReceiptVerified;
+  if (initializationPromise) return initializationPromise;
+
   const store = getStore();
   const CdvPurchase = getCdvPurchase();
-  
+
   if (!store || !CdvPurchase) {
     console.warn("[Apple IAP] Plugin not available - running on web?");
-    return;
+    return Promise.resolve();
   }
 
-  try {
-    // Enregistrer les produits
+  initializationPromise = (async () => {
+    installReceiptValidator(store, CdvPurchase);
+
     store.register([
       {
         id: APPLE_PRODUCT_IDS.monthly,
@@ -78,22 +116,44 @@ export const initializeAppleIAP = async (): Promise<void> => {
       },
     ]);
 
-    // Initialiser le store
-    await store.initialize([CdvPurchase.Platform.APPLE_APPSTORE]);
+    store.when()
+      .approved((transaction: any) => transaction.verify())
+      .verified((receipt: any) => {
+        void receipt.finish()
+          .catch(() => undefined)
+          .then(() => receiptVerifiedHandler?.());
+      });
+
+    await store.initialize([{
+      platform: CdvPurchase.Platform.APPLE_APPSTORE,
+      options: { needAppReceipt: true },
+    }]);
     console.log("[Apple IAP] Store initialized successfully");
-  } catch (error) {
+  })().catch((error) => {
+    initializationPromise = null;
     console.error("[Apple IAP] Failed to initialize:", error);
     throw error;
+  });
+
+  return initializationPromise;
+};
+
+export const verifyAppleReceipts = (): void => {
+  const store = getStore();
+  const CdvPurchase = getCdvPurchase();
+  if (!store || !CdvPurchase) return;
+
+  for (const receipt of store.receipts ?? []) {
+    if (receipt.platform === CdvPurchase.Platform.APPLE_APPSTORE) {
+      void receipt.verify();
+    }
   }
 };
 
-/**
- * Récupère les infos des produits depuis App Store Connect
- */
 export const getAppleProducts = async (): Promise<AppleProduct[]> => {
   const store = getStore();
   const CdvPurchase = getCdvPurchase();
-  
+
   if (!store || !CdvPurchase) return [];
 
   try {
@@ -123,15 +183,12 @@ export const getAppleProducts = async (): Promise<AppleProduct[]> => {
   }
 };
 
-/**
- * Lance l'achat d'un produit Apple
- */
 export const purchaseAppleProduct = async (
   productId: string
 ): Promise<ApplePurchaseResult> => {
   const store = getStore();
   const CdvPurchase = getCdvPurchase();
-  
+
   if (!store || !CdvPurchase) {
     return { success: false, error: "IAP plugin not available" };
   }
@@ -159,15 +216,13 @@ export const purchaseAppleProduct = async (
   }
 };
 
-/**
- * Restaure les achats précédents (requis par Apple)
- */
 export const restoreApplePurchases = async (): Promise<boolean> => {
   const store = getStore();
   if (!store) return false;
 
   try {
     await store.restorePurchases();
+    verifyAppleReceipts();
     console.log("[Apple IAP] Purchases restored");
     return true;
   } catch (error) {
@@ -176,16 +231,13 @@ export const restoreApplePurchases = async (): Promise<boolean> => {
   }
 };
 
-/**
- * Vérifie si l'utilisateur a un abonnement Apple actif
- */
 export const checkAppleSubscriptionStatus = async (): Promise<{
   subscribed: boolean;
   productId?: string;
 }> => {
   const store = getStore();
   const CdvPurchase = getCdvPurchase();
-  
+
   if (!store || !CdvPurchase) return { subscribed: false };
 
   try {

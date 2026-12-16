@@ -1,18 +1,19 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.2";
+import { summarizeAppleReceipts } from "../_shared/appleEntitlements.ts";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const logStep = (step: string, details?: any) => {
+const logStep = (step: string) => {
   console.log(`[VALIDATE-APPLE-RECEIPT] ${step}`);
 };
 
-// Apple verifyReceipt endpoints
 const APPLE_PRODUCTION_URL = "https://buy.itunes.apple.com/verifyReceipt";
 const APPLE_SANDBOX_URL = "https://sandbox.itunes.apple.com/verifyReceipt";
+const VERIFICATION_FAILED = 6777017;
 
 serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -28,7 +29,6 @@ serve(async (req) => {
   try {
     logStep("Function started");
 
-    // Authenticate user
     const authHeader = req.headers.get("Authorization");
     if (!authHeader) throw new Error("No authorization header provided");
 
@@ -39,18 +39,18 @@ serve(async (req) => {
     if (!user?.email) throw new Error("User not authenticated");
     logStep("User authenticated");
 
-    const { receiptData, transactionId } = await req.json();
-    if (!receiptData) {
-      throw new Error("Receipt data required");
-    }
-    logStep("Receipt received", { hasReceipt: !!receiptData, transactionId });
+    const requestPayload = await req.json();
+    const receiptData = requestPayload.receiptData
+      ?? (requestPayload.transaction?.type === "ios-appstore"
+        ? requestPayload.transaction.appStoreReceipt
+        : null);
+    const transactionId = requestPayload.transactionId ?? requestPayload.transaction?.id ?? null;
+    if (!receiptData) throw new Error("Receipt data required");
+    logStep("Receipt received");
 
     const sharedSecret = Deno.env.get("APPLE_SHARED_SECRET");
-    if (!sharedSecret) {
-      throw new Error("APPLE_SHARED_SECRET not configured");
-    }
+    if (!sharedSecret) throw new Error("APPLE_SHARED_SECRET not configured");
 
-    // Validate with Apple Production first
     const requestBody = {
       "receipt-data": receiptData,
       password: sharedSecret,
@@ -65,9 +65,8 @@ serve(async (req) => {
     });
 
     let appleData = await appleResponse.json();
-    logStep("Production response", { status: appleData.status });
+    logStep("Production response");
 
-    // Status 21007 means sandbox receipt sent to production - retry with sandbox
     if (appleData.status === 21007) {
       logStep("Sandbox receipt detected, retrying with sandbox endpoint");
       appleResponse = await fetch(APPLE_SANDBOX_URL, {
@@ -76,35 +75,33 @@ serve(async (req) => {
         body: JSON.stringify(requestBody),
       });
       appleData = await appleResponse.json();
-      logStep("Sandbox response", { status: appleData.status });
+      logStep("Sandbox response");
     }
 
-    // Status 0 = valid receipt
     if (appleData.status !== 0) {
-      logStep("Invalid receipt", { status: appleData.status });
+      logStep("Invalid receipt");
       return new Response(JSON.stringify({
+        ok: false,
+        code: VERIFICATION_FAILED,
+        message: "Apple receipt could not be validated",
+        data: { latest_receipt: true },
         valid: false,
         subscribed: false,
-        error: `Apple validation failed with status ${appleData.status}`,
       }), {
         headers: { ...corsHeaders, "Content-Type": "application/json" },
         status: 200,
       });
     }
 
-    // Check for active subscription in latest_receipt_info
-    const latestReceiptInfo = appleData.latest_receipt_info || [];
-    const now = Date.now();
-
-    const activeSubscription = latestReceiptInfo.find((receipt: any) => {
-      const expiresDateMs = parseInt(receipt.expires_date_ms, 10);
-      return expiresDateMs > now;
-    });
-
-    const isSubscribed = !!activeSubscription;
+    const latestReceiptInfo = Array.isArray(appleData.latest_receipt_info)
+      ? appleData.latest_receipt_info
+      : [];
+    const { activeSubscription, collection } = summarizeAppleReceipts(latestReceiptInfo);
+    const isSubscribed = Boolean(activeSubscription);
     const expiresAt = activeSubscription?.expires_date_ms
       ? new Date(Number(activeSubscription.expires_date_ms)).toISOString()
       : null;
+
     const { error: entitlementError } = await supabaseClient
       .from("subscription_entitlements")
       .upsert({
@@ -118,7 +115,19 @@ serve(async (req) => {
     if (entitlementError) throw new Error("Could not save subscription status");
     logStep("Subscription status saved");
 
+    const nativeTransaction = appleData.receipt && typeof appleData.receipt === "object"
+      ? { ...appleData.receipt, type: "ios-appstore" }
+      : { type: "ios-appstore", id: transactionId };
+
     return new Response(JSON.stringify({
+      ok: true,
+      data: {
+        id: appleData.receipt?.bundle_id || requestPayload.id || "com.sreptrack.app",
+        latest_receipt: true,
+        transaction: nativeTransaction,
+        collection,
+        date: new Date().toISOString(),
+      },
       valid: true,
       subscribed: isSubscribed,
       productId: activeSubscription?.product_id || null,
@@ -128,11 +137,17 @@ serve(async (req) => {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 200,
     });
-
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : String(error);
-    logStep("ERROR", { message: errorMessage });
-    return new Response(JSON.stringify({ error: errorMessage, valid: false }), {
+    logStep("ERROR");
+    return new Response(JSON.stringify({
+      ok: false,
+      code: VERIFICATION_FAILED,
+      message: errorMessage,
+      data: { latest_receipt: false },
+      error: errorMessage,
+      valid: false,
+    }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
       status: 500,
     });

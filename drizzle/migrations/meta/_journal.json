@@ -78,6 +78,13 @@
       "when": 1797399651481,
       "tag": "0010_server_set_activity_timestamps",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1797400113758,
+      "tag": "0011_preserve_apple_entitlements",
+      "breakpoints": true
     }
   ]
 }

@@ -9,6 +9,7 @@ import {
   purchaseAppleProduct,
   restoreApplePurchases,
   isAppleIAPAvailable,
+  verifyAppleReceipts,
   APPLE_PRODUCT_IDS,
 } from "@/lib/appleIAP";
 import { isInWelcomeTrial, getWelcomeTrialEnd } from "@/lib/welcomeTrial";
@@ -52,15 +53,6 @@ export const useSubscription = () => {
   const { isTester, isAdmin, loading: roleLoading } = useUserRole();
   const [state, setState] = useState<SubscriptionState>(defaultState);
   const [appleIAPInitialized, setAppleIAPInitialized] = useState(false);
-
-  // Initialize Apple IAP on iOS
-  useEffect(() => {
-    if (paymentProvider === "apple" && !appleIAPInitialized) {
-      initializeAppleIAP()
-        .then(() => setAppleIAPInitialized(true))
-        .catch((err) => console.error("[Apple IAP] Init failed:", err));
-    }
-  }, [appleIAPInitialized]);
 
   const checkSubscription = useCallback(async () => {
     if (!user) {
@@ -183,6 +175,24 @@ export const useSubscription = () => {
       }));
     }
   }, [user, isTester, isAdmin]);
+
+  // L'initialisation et la vérification Apple nécessitent un compte connecté.
+  useEffect(() => {
+    if (user && paymentProvider === "apple" && !appleIAPInitialized) {
+      initializeAppleIAP(() => {
+        void checkSubscription();
+      })
+        .then(() => setAppleIAPInitialized(true))
+        .catch((err) => console.error("[Apple IAP] Init failed:", err));
+    }
+  }, [user, appleIAPInitialized, checkSubscription]);
+
+  // Une nouvelle connexion sur le même iPhone doit revérifier le reçu pour ce compte.
+  useEffect(() => {
+    if (user && paymentProvider === "apple" && appleIAPInitialized) {
+      verifyAppleReceipts();
+    }
+  }, [user, appleIAPInitialized]);
 
   /**
    * Vérifie l'abonnement réel (Stripe ou Apple IAP selon la plateforme)
