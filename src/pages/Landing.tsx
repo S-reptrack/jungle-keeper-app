@@ -15,20 +15,30 @@ import {
   Mail,
   ArrowUpRight,
   MessageCircle,
-  Smartphone,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import ThemeToggle from "@/components/ThemeToggle";
 import LanguageSelector from "@/components/LanguageSelector";
 import sreptrackLogo from "@/assets/sreptrack-logo.png";
+import appStoreFr from "@/assets/app-store-fr.svg.asset.json";
+import appStoreEn from "@/assets/app-store-en.svg.asset.json";
+import appStoreEs from "@/assets/app-store-es.svg.asset.json";
+import appStoreDe from "@/assets/app-store-de.svg.asset.json";
+import appStorePt from "@/assets/app-store-pt.svg.asset.json";
+import appStoreNl from "@/assets/app-store-nl.svg.asset.json";
+import appStorePl from "@/assets/app-store-pl.svg.asset.json";
+import appStoreJa from "@/assets/app-store-ja.svg.asset.json";
+import appStoreZh from "@/assets/app-store-zh.svg.asset.json";
 import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 
 const Landing = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const appStoreBadges = { fr: appStoreFr, en: appStoreEn, es: appStoreEs, de: appStoreDe, pt: appStorePt, nl: appStoreNl, pl: appStorePl, ja: appStoreJa, zh: appStoreZh };
+  const appStoreBadge = appStoreBadges[i18n.language.slice(0, 2) as keyof typeof appStoreBadges] ?? appStoreFr;
   const navigate = useNavigate();
   const { user, loading: authLoading } = useAuth();
   const { isAdmin, loading: roleLoading } = useUserRole();
@@ -152,10 +162,14 @@ const Landing = () => {
               {t("landing.discoverFeatures")}
             </Button>
           </div>
-          <p className="inline-flex items-center justify-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-medium text-primary">
-            <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>{tx("Disponible sur l’App Store pour iPhone et iPad")}</span>
-          </p>
+          <div className="flex flex-col items-center gap-3 pt-2">
+            <img
+              src={appStoreBadge.url}
+              alt={tx("Disponible sur l’App Store pour iPhone et iPad")}
+              className="h-12 w-auto max-w-full"
+            />
+            <p className="text-sm text-muted-foreground">{tx("Disponible sur l’App Store pour iPhone et iPad")}</p>
+          </div>
         </div>
       </section>
 
