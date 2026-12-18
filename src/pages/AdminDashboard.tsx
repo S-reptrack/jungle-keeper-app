@@ -4,12 +4,13 @@ import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
-import { Users, Database, Activity, TrendingUp, MessageSquare, FlaskConical, Sparkles } from "lucide-react";
+import { Users, Database, Activity, TrendingUp, MessageSquare, FlaskConical, Sparkles, Smartphone } from "lucide-react";
 import { toast } from "sonner";
 import TesterManagement from "@/components/TesterManagement";
 import TesterActivityDashboard from "@/components/TesterActivityDashboard";
 import { BetaTesterManagement } from "@/components/BetaTesterManagement";
 import MarketingAIStudio from "@/components/MarketingAIStudio";
+import AndroidSignups from "@/components/AndroidSignups";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 interface AdminStats {
@@ -158,7 +159,7 @@ const AdminDashboard = () => {
 
         <div className="mt-8">
           <Tabs defaultValue="testers" className="w-full">
-            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 mb-6 sm:grid-cols-4">
+            <TabsList className="grid h-auto w-full grid-cols-2 gap-1 mb-6 sm:grid-cols-5">
               <TabsTrigger value="testers" className="flex items-center gap-2">
                 <Users className="h-4 w-4" />
                 {tx("Testeurs")}
@@ -174,6 +175,10 @@ const AdminDashboard = () => {
               <TabsTrigger value="marketing" className="flex items-center gap-2">
                 <Sparkles className="h-4 w-4" />
                 {tx("Marketing IA")}
+              </TabsTrigger>
+              <TabsTrigger value="android" className="flex items-center gap-2">
+                <Smartphone className="h-4 w-4" />
+                Android
               </TabsTrigger>
             </TabsList>
 
@@ -205,6 +210,10 @@ const AdminDashboard = () => {
 
             <TabsContent value="marketing">
               <MarketingAIStudio />
+            </TabsContent>
+
+            <TabsContent value="android">
+              <AndroidSignups />
             </TabsContent>
           </Tabs>
         </div>

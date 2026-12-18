@@ -81,6 +81,11 @@ Deno.serve(async (req) => {
       }
     }
 
+    // Android waiting list entries are keyed by e-mail, not by account
+    if (user.email) {
+      await supabaseAdmin.from("android_signups").delete().eq("email", user.email.toLowerCase());
+    }
+
     // Also delete transfers where user is recipient
     await supabaseAdmin
       .from("animal_transfers")

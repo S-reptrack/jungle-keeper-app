@@ -34,6 +34,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useUserRole } from "@/hooks/useUserRole";
 import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
+import AndroidSignup from "@/components/AndroidSignup";
 
 const Landing = () => {
   const { t, i18n } = useTranslation();
@@ -197,6 +198,8 @@ const Landing = () => {
           </div>
         </div>
       </section>
+
+      <AndroidSignup />
 
       {/* Extras + Pricing */}
       <section className="py-16 px-4">

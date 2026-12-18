@@ -14,6 +14,40 @@ export type Database = {
   }
   public: {
     Tables: {
+      android_signups: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          language: string
+          phone_model: string | null
+          updated_at: string
+          wants_announcement: boolean
+          wants_testing: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          language?: string
+          phone_model?: string | null
+          updated_at?: string
+          wants_announcement?: boolean
+          wants_testing?: boolean
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          language?: string
+          phone_model?: string | null
+          updated_at?: string
+          wants_announcement?: boolean
+          wants_testing?: boolean
+        }
+        Relationships: []
+      }
       animal_transfers: {
         Row: {
           created_at: string

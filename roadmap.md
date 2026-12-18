@@ -103,3 +103,7 @@
 - [x] Restreindre les tarifs de paiement et utiliser l’adresse officielle pour les invitations de testeurs.
 - [x] Conserver le verrouillage biométrique dans le trousseau sécurisé et exiger une authentification pour le désactiver ; essai iPhone toujours nécessaire.
 - [ ] Terminer le contrôle de sécurité approfondi avant d’autoriser le build 36 — analyse relancée, résultat en attente ; contrôle rapide sans problème et 62 tests réussis.
+
+## 19. Liste d’attente Android
+- [x] Encart d’inscription sur l’accueil (tester, être prévenu, ou les deux) en neuf langues
+- [x] Liste des inscriptions dans l’espace administrateur, onglet « Android »
