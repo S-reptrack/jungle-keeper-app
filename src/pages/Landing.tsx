@@ -210,6 +210,10 @@ const Landing = () => {
                 </li>
               ))}
             </ul>
+            <Link to="/morphs" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary underline-offset-4 hover:underline">
+              {tx("Calculateur génétique de reptiles")}
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
           </div>
           <div className="bg-gradient-to-br from-primary/15 to-primary/5 rounded-2xl p-8 text-center space-y-4">
             <p className="text-sm text-muted-foreground">{t("landing.premiumSubscription")}</p>

@@ -1,5 +1,10 @@
 # Roadmap
 
+## Page publique du calculateur génétique
+- [x] Ajouter une présentation publique et les liens d'inscription et Premium, sans ouvrir le calculateur.
+- [x] Relier la présentation à l'accueil et au sitemap, avec une adresse de référencement propre.
+- [x] Fournir et vérifier les neuf langues sur quatre largeurs (320, 390, 822 et 1280 px), l'inscription et le lien Premium ; cinq tests de traduction réussis.
+
 ## Sécurité — audit du 27/10/2026
 - [x] Protéger les envois aux testeurs et le générateur marketing par un contrôle administrateur.
 - [x] Désactiver les anciens envois d’authentification et récompenses de parrainage.

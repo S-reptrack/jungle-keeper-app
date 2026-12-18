@@ -44,6 +44,7 @@ import TesterSuspensionGuard from "./components/TesterSuspensionGuard";
 import OfflineIndicator from "./components/OfflineIndicator";
 import Support from "./pages/Support";
 import MorphCalculator from "./pages/MorphCalculator";
+import Morphs from "./pages/Morphs";
 import HealthDashboard from "./pages/HealthDashboard";
 import Register from "./pages/Register";
 import Upgrade from "./pages/Upgrade";
@@ -84,6 +85,7 @@ const App = () => {
             <Route path="/legal" element={<Legal />} />
             <Route path="/support" element={<Support />} />
             <Route path="/upgrade" element={<Upgrade />} />
+            <Route path="/morphs" element={<Morphs />} />
 
             {/* Route Admin - priorité haute */}
             <Route path="/admin" element={<TesterSuspensionGuard><AdminRoute><AdminDashboard /></AdminRoute></TesterSuspensionGuard>} />
