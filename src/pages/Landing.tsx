@@ -50,7 +50,7 @@ const Landing = () => {
   }, [user, isAdmin, authLoading, roleLoading, navigate]);
 
   const features = [
-    { icon: Nfc, title: t("landing.featureNfcTitle"), description: t("landing.featureNfcDescription") },
+    { icon: Nfc, title: t("landing.featureNfcTitle"), description: t("landing.featureNfcDescription"), annotation: tx("Uniquement sur l’App Store") },
     { icon: Calendar, title: t("landing.featureFeedingTitle"), description: t("landing.featureFeedingDescription") },
     { icon: Heart, title: t("landing.featureHealthTitle"), description: t("landing.featureHealthDescription") },
     { icon: TrendingUp, title: t("landing.featureReproTitle"), description: t("landing.featureReproDescription") },
@@ -187,6 +187,9 @@ const Landing = () => {
                     <feature.icon className="w-5 h-5 text-primary" />
                   </div>
                   <h3 className="font-semibold text-foreground mb-1">{feature.title}</h3>
+                  {feature.annotation && (
+                    <p className="mb-2 inline-flex rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">{feature.annotation}</p>
+                  )}
                   <p className="text-sm text-muted-foreground">{feature.description}</p>
                 </CardContent>
               </Card>
