@@ -653,5 +653,9 @@
   "Annonce de sortie": "发布通知",
   "Inscriptions : {{count}}": "登记数：{{count}}",
   "Supprimer cette inscription": "删除此登记",
-  "Les inscriptions n’ont pas pu être chargées.": "无法加载登记信息。"
+  "Les inscriptions n’ont pas pu être chargées.": "无法加载登记信息。",
+  "Testeurs Android recherchés": "招募Android测试者",
+  "Participez aux tests de S-reptrack sur Android": "参与S-reptrack的Android版测试",
+  "Vous utilisez Android et vous vous intéressez aux reptiles ? Aidez-nous à préparer la sortie de S-reptrack : testez l’application et partagez vos retours pour l’améliorer.": "您使用Android手机，并对爬行动物感兴趣吗？欢迎帮助我们筹备S-reptrack的发布：试用应用并分享反馈，帮助我们改进。",
+  "Débutants, passionnés ou éleveurs : tous les profils sont les bienvenus, sur différents modèles de téléphones. Vous pouvez aussi choisir d’être simplement prévenu de la sortie.": "无论是新手、爱好者还是繁育者，我们都欢迎您使用不同型号的手机参与。您也可以选择仅接收发布通知。"
 }

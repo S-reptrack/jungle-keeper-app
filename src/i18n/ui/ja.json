@@ -653,5 +653,9 @@
   "Annonce de sortie": "リリースのお知らせ",
   "Inscriptions : {{count}}": "登録数：{{count}}",
   "Supprimer cette inscription": "この登録を削除",
-  "Les inscriptions n’ont pas pu être chargées.": "登録を読み込めませんでした。"
+  "Les inscriptions n’ont pas pu être chargées.": "登録を読み込めませんでした。",
+  "Testeurs Android recherchés": "Android版テスター募集中",
+  "Participez aux tests de S-reptrack sur Android": "S-reptrackのAndroid版テストに参加しませんか",
+  "Vous utilisez Android et vous vous intéressez aux reptiles ? Aidez-nous à préparer la sortie de S-reptrack : testez l’application et partagez vos retours pour l’améliorer.": "Androidをお使いで、爬虫類に興味がありますか？S-reptrackのリリース準備にご協力ください。アプリをテストし、改善のためのご意見をお寄せください。",
+  "Débutants, passionnés ou éleveurs : tous les profils sont les bienvenus, sur différents modèles de téléphones. Vous pouvez aussi choisir d’être simplement prévenu de la sortie.": "初心者、愛好家、ブリーダーなど、さまざまな方の参加を歓迎します。いろいろな機種でお試しください。リリースのお知らせのみを受け取ることもできます。"
 }

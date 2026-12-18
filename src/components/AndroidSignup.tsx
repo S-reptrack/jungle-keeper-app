@@ -52,13 +52,16 @@ const AndroidSignup = () => {
         <div className="min-w-0 space-y-4">
           <div className="flex items-center gap-2 text-sm font-semibold text-primary">
             <Smartphone className="h-4 w-4" aria-hidden="true" />
-            <span>{tx("Bientôt sur Android")}</span>
+            <span>{tx("Testeurs Android recherchés")}</span>
           </div>
           <h2 id="android-title" className="text-2xl font-bold leading-tight text-foreground md:text-3xl">
-            {tx("S-reptrack arrive sur Android")}
+            {tx("Participez aux tests de S-reptrack sur Android")}
           </h2>
           <p className="leading-relaxed text-muted-foreground">
-            {tx("Inscrivez-vous pour tester l’application avant sa sortie, être prévenu de sa disponibilité, ou les deux.")}
+            {tx("Vous utilisez Android et vous vous intéressez aux reptiles ? Aidez-nous à préparer la sortie de S-reptrack : testez l’application et partagez vos retours pour l’améliorer.")}
+          </p>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            {tx("Débutants, passionnés ou éleveurs : tous les profils sont les bienvenus, sur différents modèles de téléphones. Vous pouvez aussi choisir d’être simplement prévenu de la sortie.")}
           </p>
         </div>
 

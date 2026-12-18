@@ -653,5 +653,9 @@
   "Annonce de sortie": "Aankondiging van de release",
   "Inscriptions : {{count}}": "Inschrijvingen: {{count}}",
   "Supprimer cette inscription": "Deze inschrijving verwijderen",
-  "Les inscriptions n’ont pas pu être chargées.": "De inschrijvingen konden niet worden geladen."
+  "Les inscriptions n’ont pas pu être chargées.": "De inschrijvingen konden niet worden geladen.",
+  "Testeurs Android recherchés": "Android-testers gezocht",
+  "Participez aux tests de S-reptrack sur Android": "Help S-reptrack op Android te testen",
+  "Vous utilisez Android et vous vous intéressez aux reptiles ? Aidez-nous à préparer la sortie de S-reptrack : testez l’application et partagez vos retours pour l’améliorer.": "Gebruik je Android en ben je geïnteresseerd in reptielen? Help ons de release van S-reptrack voor te bereiden: test de app en deel je feedback om deze te verbeteren.",
+  "Débutants, passionnés ou éleveurs : tous les profils sont les bienvenus, sur différents modèles de téléphones. Vous pouvez aussi choisir d’être simplement prévenu de la sortie.": "Beginners, liefhebbers en kwekers: iedereen is welkom, met verschillende telefoonmodellen. Je kunt er ook voor kiezen alleen een bericht over de release te ontvangen."
 }

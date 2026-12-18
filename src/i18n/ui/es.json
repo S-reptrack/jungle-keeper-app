@@ -653,5 +653,9 @@
   "Annonce de sortie": "Aviso de lanzamiento",
   "Inscriptions : {{count}}": "Inscripciones: {{count}}",
   "Supprimer cette inscription": "Eliminar esta inscripción",
-  "Les inscriptions n’ont pas pu être chargées.": "No se pudieron cargar las inscripciones."
+  "Les inscriptions n’ont pas pu être chargées.": "No se pudieron cargar las inscripciones.",
+  "Testeurs Android recherchés": "Buscamos probadores para Android",
+  "Participez aux tests de S-reptrack sur Android": "Participa en las pruebas de S-reptrack en Android",
+  "Vous utilisez Android et vous vous intéressez aux reptiles ? Aidez-nous à préparer la sortie de S-reptrack : testez l’application et partagez vos retours pour l’améliorer.": "¿Usas Android y te interesan los reptiles? Ayúdanos a preparar el lanzamiento de S-reptrack: prueba la aplicación y comparte tus comentarios para mejorarla.",
+  "Débutants, passionnés ou éleveurs : tous les profils sont les bienvenus, sur différents modèles de téléphones. Vous pouvez aussi choisir d’être simplement prévenu de la sortie.": "Principiantes, aficionados o criadores: todos los perfiles son bienvenidos, con distintos modelos de teléfono. También puedes elegir recibir únicamente un aviso del lanzamiento."
 }
