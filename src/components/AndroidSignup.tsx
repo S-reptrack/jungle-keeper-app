@@ -55,7 +55,7 @@ const AndroidSignup = ({ showPageLink = true }: { showPageLink?: boolean }) => {
             <span>{tx("Testeurs Android recherchés")}</span>
           </div>
           <h2 id="android-title" className="text-2xl font-bold leading-tight text-foreground md:text-3xl">
-            {tx("Participez aux tests de S-reptrack sur Android")}
+            {showPageLink ? tx("Participez aux tests de S-reptrack sur Android") : tx("Inscription aux tests Android")}
           </h2>
           <p className="leading-relaxed text-muted-foreground">
             {tx("Vous utilisez Android et vous vous intéressez aux reptiles ? Aidez-nous à préparer la sortie de S-reptrack : testez l’application et partagez vos retours pour l’améliorer.")}

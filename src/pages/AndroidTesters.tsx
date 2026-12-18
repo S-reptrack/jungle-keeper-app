@@ -11,17 +11,21 @@ import { isNativeAndroid, isNativeIOS } from "@/lib/platformUtils";
 import sreptrackLogo from "@/assets/sreptrack-logo.png";
 
 export default function AndroidTesters() {
-  const { t } = useTranslation();
-  const title = `${tx("Testeurs Android recherchés")} | S-reptrack`;
+  const { t, i18n } = useTranslation();
+  const language = i18n.language.slice(0, 2);
+  const locale = ({ fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_PT", nl: "nl_NL", pl: "pl_PL", ja: "ja_JP", zh: "zh_CN" } as Record<string, string>)[language] ?? "fr_FR";
+  const title = `${tx("Testeurs Android : application de suivi des reptiles")} | S-reptrack`;
   const description = tx("Participez aux tests Android de S-reptrack, l’application de suivi des reptiles. Inscrivez-vous pour partager vos retours ou être prévenu de sa sortie.");
   useEffect(() => {
     // Helmet owns only tagged nodes; temporarily remove static fallbacks for
     // this page's overridden tags, and restore them when leaving /android.
-    const selectors = ["name=title", "name=description", "name=twitter:title", "name=twitter:description", "name=twitter:url", "property=og:title", "property=og:description", "property=og:url", "property=og:type"];
+    const selectors = ["name=title", "name=description", "name=twitter:title", "name=twitter:description", "name=twitter:url", "property=og:title", "property=og:description", "property=og:url", "property=og:type", "property=og:locale", "property=og:locale:alternate"];
     const fallbacks = selectors.flatMap((selector) => {
       const [attribute, value] = selector.split("=");
       return Array.from(document.head.querySelectorAll(`meta[${attribute}="${value}"]:not([data-rh])`));
     });
+    // The website has one language-selectable URL, not separate locale URLs.
+    fallbacks.push(...Array.from(document.head.querySelectorAll('link[hreflang]:not([data-rh])')));
     fallbacks.forEach((node) => node.remove());
     return () => { fallbacks.forEach((node) => document.head.appendChild(node)); };
   }, []);
@@ -29,7 +33,7 @@ export default function AndroidTesters() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Helmet>
+      <Helmet htmlAttributes={{ lang: language }}>
         <title>{title}</title>
         <meta name="title" content={title} />
         <meta name="description" content={description} />
@@ -38,6 +42,7 @@ export default function AndroidTesters() {
         <meta property="og:description" content={description} />
         <meta property="og:url" content="https://s-reptrack.app/android" />
         <meta property="og:type" content="website" />
+        <meta property="og:locale" content={locale} />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta name="twitter:url" content="https://s-reptrack.app/android" />
@@ -57,8 +62,19 @@ export default function AndroidTesters() {
           </p>
           <h1 className="max-w-3xl text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{tx("Participez aux tests de S-reptrack sur Android")}</h1>
           <p className="max-w-3xl text-lg leading-relaxed text-muted-foreground">{tx("S-reptrack vous aide à suivre vos reptiles, leurs repas, leur croissance et leur santé. Contribuez à préparer sa version Android avec vos retours d’utilisation.")}</p>
+          <a href="#android-email" className="inline-flex min-h-11 items-center rounded-md bg-primary px-6 py-3 font-semibold text-primary-foreground">{tx("Rejoindre les tests Android")}</a>
         </section>
         <AndroidSignup showPageLink={false} />
+        <section className="mx-auto grid max-w-4xl gap-8 px-5 pb-12 md:grid-cols-2">
+          <div className="min-w-0 space-y-3">
+            <h2 className="text-2xl font-bold">{tx("Qui peut devenir testeur Android ?")}</h2>
+            <p className="leading-relaxed text-muted-foreground">{tx("Vous suivez un premier reptile ou un élevage ? Votre expérience nous intéresse. Le modèle de téléphone est facultatif : indiquez-le si vous le connaissez pour nous aider à varier les appareils testés.")}</p>
+          </div>
+          <div className="min-w-0 space-y-3">
+            <h2 className="text-2xl font-bold">{tx("Quels retours nous aideront ?")}</h2>
+            <p className="leading-relaxed text-muted-foreground">{tx("L’ajout d’un reptile, la saisie d’un repas et le suivi du poids ou de la santé sont des exemples de parcours à essayer. Dites-nous ce qui est clair, ce qui vous bloque et ce qui s’affiche mal sur votre téléphone.")}</p>
+          </div>
+        </section>
         <section className="border-y border-border bg-muted/30 px-5 py-12">
           <div className="mx-auto max-w-4xl">
             <h2 className="mb-8 text-2xl font-bold">{tx("Comment participer aux tests ?")}</h2>

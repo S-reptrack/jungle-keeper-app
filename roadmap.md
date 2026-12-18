@@ -113,3 +113,5 @@
 - [x] Traduire les nouveaux textes dans les neuf langues ; vérifier quatre largeurs, le lien depuis l’accueil et les erreurs du formulaire (sans nouvel envoi réel).
 - [x] Ajouter la description SEO Android et vérifier les métadonnées dans les neuf langues ; retour à l’accueil également vérifié.
 - [x] Relancer les contrôles SEO et lire leurs résultats : neuf contrôles de base réussis.
+- [x] Analyse approfondie Android : clarifier les profils et retours attendus, faciliter l’inscription et corriger les informations de langue.
+- [x] Vérifier les neuf langues, les métadonnées et l’affichage, puis relancer les contrôles de base : huit tests, douze parcours et neuf contrôles de base réussis.
