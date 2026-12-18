@@ -24,4 +24,4 @@ Du 17 novembre au 14 décembre 2026 : 9 impressions et 2 clics, position moyenne
 
 ## Limites
 
-Le contrôle technique de base est actualisé. L'analyse approfondie du contenu et des opportunités date encore du 30 septembre 2026 ; elle ne permet pas de confirmer que toute la stratégie SEO est à jour. Aucune modification du site n'a été effectuée.
+L'analyse approfondie du contenu et des opportunités date encore du 30 septembre 2026 ; elle ne permet pas de confirmer que toute la stratégie SEO est à jour. La description de /android et ses titres et descriptions de partage ont été ajoutés et vérifiés dans le navigateur dans les neuf langues. La publication reste nécessaire pour rendre ces modifications publiques. L’indexation de /android dans Google n’a pas été vérifiée.

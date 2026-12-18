@@ -111,3 +111,5 @@
 ## 20. Page publique Android
 - [x] Créer /android, réutiliser l’inscription et ajouter le lien depuis l’accueil.
 - [x] Traduire les nouveaux textes dans les neuf langues ; vérifier quatre largeurs, le lien depuis l’accueil et les erreurs du formulaire (sans nouvel envoi réel).
+- [x] Ajouter la description SEO Android et vérifier les métadonnées dans les neuf langues ; retour à l’accueil également vérifié.
+- [x] Relancer les contrôles SEO et lire leurs résultats : neuf contrôles de base réussis.

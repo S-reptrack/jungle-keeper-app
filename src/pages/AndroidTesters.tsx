@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
@@ -11,13 +12,35 @@ import sreptrackLogo from "@/assets/sreptrack-logo.png";
 
 export default function AndroidTesters() {
   const { t } = useTranslation();
+  const title = `${tx("Testeurs Android recherchés")} | S-reptrack`;
+  const description = tx("Participez aux tests Android de S-reptrack, l’application de suivi des reptiles. Inscrivez-vous pour partager vos retours ou être prévenu de sa sortie.");
+  useEffect(() => {
+    // Helmet owns only tagged nodes; temporarily remove static fallbacks for
+    // this page's overridden tags, and restore them when leaving /android.
+    const selectors = ["name=title", "name=description", "name=twitter:title", "name=twitter:description", "name=twitter:url", "property=og:title", "property=og:description", "property=og:url", "property=og:type"];
+    const fallbacks = selectors.flatMap((selector) => {
+      const [attribute, value] = selector.split("=");
+      return Array.from(document.head.querySelectorAll(`meta[${attribute}="${value}"]:not([data-rh])`));
+    });
+    fallbacks.forEach((node) => node.remove());
+    return () => { fallbacks.forEach((node) => document.head.appendChild(node)); };
+  }, []);
   if (isNativeAndroid() || isNativeIOS()) return <Navigate to="/" replace />;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Helmet>
-        <title>{tx("Testeurs Android recherchés")} | S-reptrack</title>
+        <title>{title}</title>
+        <meta name="title" content={title} />
+        <meta name="description" content={description} />
         <link rel="canonical" href="https://s-reptrack.app/android" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content="https://s-reptrack.app/android" />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:url" content="https://s-reptrack.app/android" />
       </Helmet>
       <header className="border-b border-border bg-background/90 pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex min-h-16 max-w-5xl items-center justify-between gap-2 px-4">
