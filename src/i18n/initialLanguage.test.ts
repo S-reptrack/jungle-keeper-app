@@ -6,8 +6,15 @@ describe("language at launch", () => {
     expect(pickInitialLanguage("pt", false, ["fr-FR", "en-US"])).toBe("fr");
     expect(pickInitialLanguage(null, false, ["fr"])).toBe("fr");
   });
-  it("follows a supported device language", () => {
-    expect(pickInitialLanguage(null, false, ["de-DE"])).toBe("de");
+  it.each([
+    ["fr-FR", "fr"], ["en-US", "en"], ["es-ES", "es"],
+    ["de-DE", "de"], ["pt-BR", "pt"], ["nl-NL", "nl"],
+    ["pl-PL", "pl"], ["ja-JP", "ja"], ["zh-CN", "zh"],
+  ])("uses browser language %s as %s on a first visit", (browser, expected) => {
+    expect(pickInitialLanguage(null, false, [browser])).toBe(expected);
+  });
+  it("uses the first supported language in the browser preference order", () => {
+    expect(pickInitialLanguage(null, false, ["it-IT", "es-MX", "en-US"])).toBe("es");
   });
   it("falls back to French when the device language is not supported", () => {
     expect(pickInitialLanguage(null, false, ["it-IT"])).toBe("fr");
