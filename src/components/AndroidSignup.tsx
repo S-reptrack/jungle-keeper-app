@@ -13,7 +13,7 @@ import { androidSignupSchema } from "@/lib/androidSignup";
 import { isNativeAndroid, isNativeIOS } from "@/lib/platformUtils";
 
 /** Waiting list for the Android release, shown on the public home page (never inside the installed apps). */
-const AndroidSignup = () => {
+const AndroidSignup = ({ showPageLink = true }: { showPageLink?: boolean }) => {
   const { t, i18n } = useTranslation();
   const [email, setEmail] = useState("");
   const [phoneModel, setPhoneModel] = useState("");
@@ -63,6 +63,7 @@ const AndroidSignup = () => {
           <p className="text-sm leading-relaxed text-muted-foreground">
             {tx("Débutants, passionnés ou éleveurs : tous les profils sont les bienvenus, sur différents modèles de téléphones. Vous pouvez aussi choisir d’être simplement prévenu de la sortie.")}
           </p>
+          {showPageLink && <Link to="/android" className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">{tx("Comment participer aux tests ?")}</Link>}
         </div>
 
         {signup.isSuccess ? (

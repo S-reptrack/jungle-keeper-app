@@ -45,6 +45,7 @@ import OfflineIndicator from "./components/OfflineIndicator";
 import Support from "./pages/Support";
 import MorphCalculator from "./pages/MorphCalculator";
 import Morphs from "./pages/Morphs";
+import AndroidTesters from "./pages/AndroidTesters";
 import HealthDashboard from "./pages/HealthDashboard";
 import Register from "./pages/Register";
 import Upgrade from "./pages/Upgrade";
@@ -86,6 +87,7 @@ const App = () => {
             <Route path="/support" element={<Support />} />
             <Route path="/upgrade" element={<Upgrade />} />
             <Route path="/morphs" element={<Morphs />} />
+            <Route path="/android" element={<AndroidTesters />} />
 
             {/* Route Admin - priorité haute */}
             <Route path="/admin" element={<TesterSuspensionGuard><AdminRoute><AdminDashboard /></AdminRoute></TesterSuspensionGuard>} />

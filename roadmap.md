@@ -107,3 +107,7 @@
 ## 19. Liste d’attente Android
 - [x] Encart d’inscription sur l’accueil (tester, être prévenu, ou les deux) en neuf langues
 - [x] Liste des inscriptions dans l’espace administrateur, onglet « Android »
+
+## 20. Page publique Android
+- [x] Créer /android, réutiliser l’inscription et ajouter le lien depuis l’accueil.
+- [x] Traduire les nouveaux textes dans les neuf langues ; vérifier quatre largeurs, le lien depuis l’accueil et les erreurs du formulaire (sans nouvel envoi réel).
