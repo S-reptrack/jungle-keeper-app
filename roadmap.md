@@ -115,3 +115,6 @@
 - [x] Relancer les contrôles SEO et lire leurs résultats : neuf contrôles de base réussis.
 - [x] Analyse approfondie Android : clarifier les profils et retours attendus, faciliter l’inscription et corriger les informations de langue.
 - [x] Vérifier les neuf langues, les métadonnées et l’affichage, puis relancer les contrôles de base : huit tests, douze parcours et neuf contrôles de base réussis.
+
+## 21. Rappel sécurité — à partir du 4 janvier 2027
+- [ ] Sortir les fichiers de construction du site public (`public/`) et réinitialiser la clé de signature de téléchargement dans Play Console — rappel demandé par l'utilisateur le 29/12/2026 pour le 04/01/2027.
