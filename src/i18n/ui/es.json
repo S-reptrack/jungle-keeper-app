@@ -673,5 +673,19 @@
   "Vous suivez un premier reptile ou un élevage ? Votre expérience nous intéresse. Le modèle de téléphone est facultatif : indiquez-le si vous le connaissez pour nous aider à varier les appareils testés.": "¿Cuidas tu primer reptil o gestionas un criadero? Nos interesa tu experiencia. El modelo de teléfono es opcional: indícalo si lo conoces para ayudarnos a probar distintos dispositivos.",
   "Quels retours nous aideront ?": "¿Qué comentarios nos ayudarán?",
   "L’ajout d’un reptile, la saisie d’un repas et le suivi du poids ou de la santé sont des exemples de parcours à essayer. Dites-nous ce qui est clair, ce qui vous bloque et ce qui s’affiche mal sur votre téléphone.": "Añadir un reptil, registrar una comida y seguir su peso o salud son ejemplos de acciones que puedes probar. Cuéntanos qué está claro, qué te bloquea y qué se ve mal en tu teléfono.",
-  "Inscription aux tests Android": "Inscripción a las pruebas Android"
+  "Inscription aux tests Android": "Inscripción a las pruebas Android",
+  "Plus qu’une étape : confirmez votre adresse": "Un paso más: confirma tu dirección",
+  "Si votre adresse n’est pas encore confirmée, vous allez recevoir un e-mail avec un lien de confirmation. Pensez à vérifier vos courriers indésirables.": "Si tu dirección aún no está confirmada, recibirás un correo con un enlace de confirmación. Revisa también la carpeta de spam.",
+  "Confirmez votre adresse e-mail": "Confirma tu correo electrónico",
+  "Appuyez sur le bouton pour valider votre inscription à la liste Android.": "Pulsa el botón para validar tu inscripción en la lista de Android.",
+  "Confirmer mon adresse": "Confirmar mi dirección",
+  "Adresse confirmée": "Dirección confirmada",
+  "Merci ! Votre inscription est validée. Nous vous écrirons au sujet de la version Android.": "¡Gracias! Tu inscripción está validada. Te escribiremos sobre la versión para Android.",
+  "Ce lien n’est plus valable. Inscrivez-vous de nouveau ci-dessous pour en recevoir un autre.": "Este enlace ya no es válido. Inscríbete de nuevo abajo para recibir otro.",
+  "La confirmation n’a pas abouti. Réessayez dans un instant.": "No se pudo completar la confirmación. Inténtalo de nuevo en un momento.",
+  "À confirmer": "Por confirmar",
+  "Confirmé": "Confirmado",
+  "Envoyer l’e-mail de confirmation": "Enviar el correo de confirmación",
+  "E-mail de confirmation envoyé.": "Correo de confirmación enviado.",
+  "L’e-mail de confirmation n’a pas pu être envoyé.": "No se pudo enviar el correo de confirmación."
 }

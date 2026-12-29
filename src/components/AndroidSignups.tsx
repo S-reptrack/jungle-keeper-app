@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Trash2 } from "lucide-react";
+import { Mail, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { Badge } from "@/components/ui/badge";
@@ -15,7 +15,7 @@ const AndroidSignups = () => {
     queryFn: async () => {
       const { data, error, count } = await supabase
         .from("android_signups")
-        .select("id, email, phone_model, wants_testing, wants_announcement, language, created_at", { count: "exact" })
+        .select("id, email, phone_model, wants_testing, wants_announcement, language, created_at, email_confirmed_at", { count: "exact" })
         .order("created_at", { ascending: false })
         .order("id")
         .limit(500);
@@ -31,6 +31,15 @@ const AndroidSignups = () => {
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["android-signups"] }),
     onError: () => toast.error(tx("Erreur")),
+  });
+
+  const resend = useMutation({
+    mutationFn: async (id: string) => {
+      const { data, error } = await supabase.functions.invoke("android-confirmation", { body: { resendId: id } });
+      if (error || !data?.ok) throw new Error("resend_failed");
+    },
+    onSuccess: () => toast.success(tx("E-mail de confirmation envoyé.")),
+    onError: () => toast.error(tx("L’e-mail de confirmation n’a pas pu être envoyé.")),
   });
 
   return (
@@ -55,9 +64,15 @@ const AndroidSignups = () => {
                     {row.phone_model ? ` · ${row.phone_model}` : ""}
                   </p>
                   <div className="flex flex-wrap gap-1">
+                    <Badge variant={row.email_confirmed_at ? "default" : "outline"}>{row.email_confirmed_at ? tx("Confirmé") : tx("À confirmer")}</Badge>
                     {row.wants_testing && <Badge variant="secondary">{tx("Test avant sortie")}</Badge>}
                     {row.wants_announcement && <Badge variant="outline">{tx("Annonce de sortie")}</Badge>}
                   </div>
+                  {!row.email_confirmed_at && (
+                    <Button variant="link" className="h-auto min-h-11 whitespace-normal px-0 text-left" disabled={resend.isPending} onClick={() => resend.mutate(row.id)}>
+                      <Mail className="mr-2 h-4 w-4 shrink-0" aria-hidden="true" />{tx("Envoyer l’e-mail de confirmation")}
+                    </Button>
+                  )}
                 </div>
                 <Button variant="ghost" size="icon" className="h-11 w-11 shrink-0" aria-label={tx("Supprimer cette inscription")} disabled={remove.isPending} onClick={() => remove.mutate(row.id)}>
                   <Trash2 className="h-4 w-4" />

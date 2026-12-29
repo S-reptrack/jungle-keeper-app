@@ -28,6 +28,7 @@ const AndroidSignup = ({ showPageLink = true }: { showPageLink?: boolean }) => {
         body: { ...input, language: i18n.language.slice(0, 2).toLowerCase(), website },
       });
       if (error || !data?.ok) throw new Error("signup_failed");
+      return { emailSent: data.emailSent === true };
     },
     onError: () => setError(txKey("L’inscription n’a pas pu être enregistrée. Réessayez dans un instant.")),
   });
@@ -69,8 +70,12 @@ const AndroidSignup = ({ showPageLink = true }: { showPageLink?: boolean }) => {
         {signup.isSuccess ? (
           <div role="status" className="flex min-w-0 flex-col items-start justify-center gap-3">
             <CheckCircle2 className="h-8 w-8 text-primary" aria-hidden="true" />
-            <p className="text-lg font-semibold text-foreground">{tx("Inscription enregistrée")}</p>
-            <p className="text-sm text-muted-foreground">{tx("Merci ! Nous vous écrirons au sujet de la version Android.")}</p>
+            <p className="text-lg font-semibold text-foreground">{signup.data.emailSent ? tx("Plus qu’une étape : confirmez votre adresse") : tx("Inscription enregistrée")}</p>
+            <p className="text-sm text-muted-foreground">
+              {signup.data.emailSent
+                ? tx("Si votre adresse n’est pas encore confirmée, vous allez recevoir un e-mail avec un lien de confirmation. Pensez à vérifier vos courriers indésirables.")
+                : tx("Merci ! Nous vous écrirons au sujet de la version Android.")}
+            </p>
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="min-w-0 space-y-4">

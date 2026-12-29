@@ -673,5 +673,19 @@
   "Vous suivez un premier reptile ou un élevage ? Votre expérience nous intéresse. Le modèle de téléphone est facultatif : indiquez-le si vous le connaissez pour nous aider à varier les appareils testés.": "Cuida do seu primeiro réptil ou gere uma criação? A sua experiência interessa-nos. O modelo de telemóvel é facultativo: indique-o se o conhecer para nos ajudar a testar diferentes dispositivos.",
   "Quels retours nous aideront ?": "Que comentários nos ajudarão?",
   "L’ajout d’un reptile, la saisie d’un repas et le suivi du poids ou de la santé sont des exemples de parcours à essayer. Dites-nous ce qui est clair, ce qui vous bloque et ce qui s’affiche mal sur votre téléphone.": "Adicionar um réptil, registar uma refeição e acompanhar o peso ou a saúde são exemplos de ações a experimentar. Diga-nos o que é claro, o que o impede de avançar e o que aparece mal no seu telemóvel.",
-  "Inscription aux tests Android": "Inscrição nos testes Android"
+  "Inscription aux tests Android": "Inscrição nos testes Android",
+  "Plus qu’une étape : confirmez votre adresse": "Só falta um passo: confirme o seu endereço",
+  "Si votre adresse n’est pas encore confirmée, vous allez recevoir un e-mail avec un lien de confirmation. Pensez à vérifier vos courriers indésirables.": "Se o seu endereço ainda não estiver confirmado, receberá um e-mail com um link de confirmação. Verifique também a pasta de spam.",
+  "Confirmez votre adresse e-mail": "Confirme o seu e-mail",
+  "Appuyez sur le bouton pour valider votre inscription à la liste Android.": "Toque no botão para validar a sua inscrição na lista Android.",
+  "Confirmer mon adresse": "Confirmar o meu endereço",
+  "Adresse confirmée": "Endereço confirmado",
+  "Merci ! Votre inscription est validée. Nous vous écrirons au sujet de la version Android.": "Obrigado! A sua inscrição está validada. Iremos escrever-lhe sobre a versão Android.",
+  "Ce lien n’est plus valable. Inscrivez-vous de nouveau ci-dessous pour en recevoir un autre.": "Este link já não é válido. Inscreva-se novamente abaixo para receber outro.",
+  "La confirmation n’a pas abouti. Réessayez dans un instant.": "A confirmação não foi concluída. Tente novamente dentro de momentos.",
+  "À confirmer": "Por confirmar",
+  "Confirmé": "Confirmado",
+  "Envoyer l’e-mail de confirmation": "Enviar o e-mail de confirmação",
+  "E-mail de confirmation envoyé.": "E-mail de confirmação enviado.",
+  "L’e-mail de confirmation n’a pas pu être envoyé.": "Não foi possível enviar o e-mail de confirmação."
 }

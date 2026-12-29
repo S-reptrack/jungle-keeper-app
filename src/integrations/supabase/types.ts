@@ -16,8 +16,11 @@ export type Database = {
     Tables: {
       android_signups: {
         Row: {
+          confirmation_sent_at: string | null
+          confirmation_token_hash: string | null
           created_at: string
           email: string
+          email_confirmed_at: string | null
           id: string
           language: string
           phone_model: string | null
@@ -27,8 +30,11 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          confirmation_sent_at?: string | null
+          confirmation_token_hash?: string | null
           created_at?: string
           email: string
+          email_confirmed_at?: string | null
           id?: string
           language?: string
           phone_model?: string | null
@@ -37,8 +43,11 @@ export type Database = {
           wants_testing?: boolean
         }
         Update: {
+          confirmation_sent_at?: string | null
+          confirmation_token_hash?: string | null
           created_at?: string
           email?: string
+          email_confirmed_at?: string | null
           id?: string
           language?: string
           phone_model?: string | null

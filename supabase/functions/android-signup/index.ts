@@ -2,6 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { z } from 'npm:zod@3';
 import { notifyOwner } from 'npm:@lovable.dev/email-js@^0.12.0';
+import { sendConfirmation, shouldSendConfirmation } from '../_shared/androidConfirmation.ts';
 
 // Same rules as src/lib/androidSignup.ts: a valid e-mail and at least one wish.
 const schema = z.object({
@@ -41,22 +42,26 @@ Deno.serve(async (req) => {
     if (wantsTesting) patch.wants_testing = true;
     if (wantsAnnouncement) patch.wants_announcement = true;
     if (phoneModel) patch.phone_model = phoneModel;
-    const { error: updateError } = await admin.from('android_signups').update(patch).eq('email', email);
+    const { data: row, error: updateError } = await admin.from('android_signups').update(patch).eq('email', email)
+      .select('id, email, language, email_confirmed_at, confirmation_sent_at').maybeSingle();
     if (updateError) { console.error('android-signup update failed'); return json({ error: 'storage_failed' }, 500); }
-    return json({ ok: true });
+    // A failed e-mail never loses the signup: it stays "to confirm" and the page promises no message.
+    const emailSent = !website && row && shouldSendConfirmation(row) ? await sendConfirmation(admin, row) : true;
+    return json({ ok: true, emailSent });
   }
   if (error) { console.error('android-signup insert failed'); return json({ error: 'storage_failed' }, 500); }
   if (website) return json({ ok: true }); // a bot: stored, not emailed
 
+  const emailSent = await sendConfirmation(admin, { id, email, language });
   const wishes = [wantsTesting && 'tester avant la sortie', wantsAnnouncement && 'être prévenu de la sortie'].filter(Boolean).join(' + ');
   const result = await notifyOwner(
     {
       subject: 'Nouvelle inscription Android S-reptrack',
-      text: `E-mail : ${email}\nTéléphone : ${phoneModel || 'non précisé'}\nSouhait : ${wishes}\nLangue : ${language}`,
+      text: `E-mail : ${email}\nStatut : à confirmer (${emailSent ? 'e-mail de confirmation envoyé' : 'l’e-mail de confirmation n’a pas pu partir'})\nTéléphone : ${phoneModel || 'non précisé'}\nSouhait : ${wishes}\nLangue : ${language}`,
       replyTo: email,
     },
     { apiKey: Deno.env.get('LOVABLE_API_KEY'), idempotencyKey: `android-signup-${id}` },
   );
   console.log('owner notification', JSON.stringify({ sent: result.sent, reason: (result as { reason?: string }).reason }));
-  return json({ ok: true });
+  return json({ ok: true, emailSent });
 });

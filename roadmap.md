@@ -118,3 +118,7 @@
 
 ## 21. Rappel sécurité — à partir du 4 janvier 2027
 - [ ] Sortir les fichiers de construction du site public (`public/`) et réinitialiser la clé de signature de téléchargement dans Play Console — rappel demandé par l'utilisateur le 29/12/2026 pour le 04/01/2027.
+
+## 22. Confirmation des adresses Android
+- [x] E-mail avec lien unique (9 langues), statut « À confirmer » / « Confirmé » et renvoi depuis l’espace administrateur.
+- [ ] Choisir et valider le domaine d’envoi des e-mails : l’ancien service refuse s-reptrack.app (réglages retirés le 22/04/2026) — attend l’utilisateur ; ensuite brancher l’envoi et tester un vrai e-mail. Les invitations de testeurs utilisent le même envoi.

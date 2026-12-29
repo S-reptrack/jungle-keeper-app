@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Helmet } from "react-helmet-async";
@@ -6,6 +6,7 @@ import { Smartphone, MessageSquare, ClipboardList } from "lucide-react";
 import LanguageSelector from "@/components/LanguageSelector";
 import ThemeToggle from "@/components/ThemeToggle";
 import AndroidSignup from "@/components/AndroidSignup";
+import AndroidConfirm from "@/components/AndroidConfirm";
 import { tx } from "@/lib/uiText";
 import { isNativeAndroid, isNativeIOS } from "@/lib/platformUtils";
 import sreptrackLogo from "@/assets/sreptrack-logo.png";
@@ -16,6 +17,11 @@ export default function AndroidTesters() {
   const locale = ({ fr: "fr_FR", en: "en_US", es: "es_ES", de: "de_DE", pt: "pt_PT", nl: "nl_NL", pl: "pl_PL", ja: "ja_JP", zh: "zh_CN" } as Record<string, string>)[language] ?? "fr_FR";
   const title = `${tx("Testeurs Android : application de suivi des reptiles")} | S-reptrack`;
   const description = tx("Participez aux tests Android de S-reptrack, l’application de suivi des reptiles. Inscrivez-vous pour partager vos retours ou être prévenu de sa sortie.");
+  const [confirmToken] = useState(() => window.location.hash.match(/^#confirm=([0-9a-f]{64})$/)?.[1]);
+  useEffect(() => {
+    // Keep the secret out of the address bar once it has been read.
+    if (confirmToken) window.history.replaceState(window.history.state, "", window.location.pathname + window.location.search);
+  }, [confirmToken]);
   useEffect(() => {
     // Helmet owns only tagged nodes; temporarily remove static fallbacks for
     // this page's overridden tags, and restore them when leaving /android.
@@ -56,6 +62,7 @@ export default function AndroidTesters() {
         </div>
       </header>
       <main>
+        {confirmToken && <AndroidConfirm token={confirmToken} />}
         <section className="mx-auto max-w-4xl space-y-6 px-5 pb-2 pt-14 sm:pt-20">
           <p className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-semibold text-primary">
             <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />{tx("Testeurs Android recherchés")}

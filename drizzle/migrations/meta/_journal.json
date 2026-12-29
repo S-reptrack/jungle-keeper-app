@@ -92,6 +92,13 @@
       "when": 1797565243460,
       "tag": "0012_create_android_signups",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798567191971,
+      "tag": "0013_android_signup_email_confirmation",
+      "breakpoints": true
     }
   ]
 }

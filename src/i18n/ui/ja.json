@@ -673,5 +673,19 @@
   "Vous suivez un premier reptile ou un élevage ? Votre expérience nous intéresse. Le modèle de téléphone est facultatif : indiquez-le si vous le connaissez pour nous aider à varier les appareils testés.": "初めての爬虫類を飼育している方も、繁殖を行っている方も、ぜひ体験をお聞かせください。スマートフォンの機種は任意です。分かる場合は入力していただくと、さまざまな端末でのテストに役立ちます。",
   "Quels retours nous aideront ?": "どのような感想が役立ちますか？",
   "L’ajout d’un reptile, la saisie d’un repas et le suivi du poids ou de la santé sont des exemples de parcours à essayer. Dites-nous ce qui est clair, ce qui vous bloque et ce qui s’affiche mal sur votre téléphone.": "爬虫類の追加、食事の記録、体重や健康の管理などをお試しください。分かりやすい点、操作で困った点、スマートフォンで表示がおかしい点を教えてください。",
-  "Inscription aux tests Android": "Android版テストへの登録"
+  "Inscription aux tests Android": "Android版テストへの登録",
+  "Plus qu’une étape : confirmez votre adresse": "あと一歩です：メールアドレスを確認してください",
+  "Si votre adresse n’est pas encore confirmée, vous allez recevoir un e-mail avec un lien de confirmation. Pensez à vérifier vos courriers indésirables.": "メールアドレスがまだ確認されていない場合は、確認用リンクを記載したメールが届きます。迷惑メールフォルダもご確認ください。",
+  "Confirmez votre adresse e-mail": "メールアドレスを確認してください",
+  "Appuyez sur le bouton pour valider votre inscription à la liste Android.": "ボタンを押して、Androidリストへの登録を完了してください。",
+  "Confirmer mon adresse": "メールアドレスを確認する",
+  "Adresse confirmée": "メールアドレスを確認しました",
+  "Merci ! Votre inscription est validée. Nous vous écrirons au sujet de la version Android.": "ありがとうございます。登録が完了しました。Android版についてメールでご連絡します。",
+  "Ce lien n’est plus valable. Inscrivez-vous de nouveau ci-dessous pour en recevoir un autre.": "このリンクは無効になりました。下のフォームから再度登録すると、新しいリンクが届きます。",
+  "La confirmation n’a pas abouti. Réessayez dans un instant.": "確認できませんでした。しばらくしてからもう一度お試しください。",
+  "À confirmer": "確認待ち",
+  "Confirmé": "確認済み",
+  "Envoyer l’e-mail de confirmation": "確認メールを送信",
+  "E-mail de confirmation envoyé.": "確認メールを送信しました。",
+  "L’e-mail de confirmation n’a pas pu être envoyé.": "確認メールを送信できませんでした。"
 }
